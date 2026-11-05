@@ -1,0 +1,16 @@
+flowchart TD
+    subgraph Admin
+        A1([Mulai]) --> A2[Membuka /admin]
+        A3[Mengisi email dan password] --> A4[Klik Masuk]
+        A7[Mengakses panel admin] --> A8([Selesai])
+    end
+    subgraph Sistem
+        S1[Menampilkan halaman login]
+        S2{Kredensial benar?}
+        S2 -- Tidak --> S3[Menampilkan pesan<br/>kredensial tidak cocok]
+        S2 -- Ya --> S4[Membuat sesi dan membuka dasbor admin]
+    end
+    A2 --> S1 --> A3
+    A4 --> S2
+    S3 --> A3
+    S4 --> A7

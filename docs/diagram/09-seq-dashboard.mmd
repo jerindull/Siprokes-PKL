@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor Pengunjung
+    participant V as dashboard.blade.php
+    participant C as DashboardController
+    participant I as Model Indikator
+    participant D as Model DataKesehatan
+    participant P as Model Puskesmas
+    Pengunjung->>C: GET /?menu=&tahun=&indikator=
+    C->>D: daftarTahun()
+    D-->>C: [2025, 2024, 2023]
+    C->>I: Indikator pada menu terpilih
+    I-->>C: Daftar indikator per sub menu
+    C->>D: SUM(nilai) per indikator tahun ini & tahun lalu
+    D-->>C: Total per indikator
+    C->>D: Nilai per puskesmas untuk indikator pilihan
+    C->>P: Daftar puskesmas
+    C->>C: Hitung perubahan %, total kelompok, urutkan
+    C->>V: Kirim data kelompok & grafik
+    V-->>Pengunjung: Halaman dashboard

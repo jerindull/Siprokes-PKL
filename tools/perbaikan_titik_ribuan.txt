@@ -1,0 +1,153 @@
+Angka yang titik ribuannya terbaca sebagai desimal dan diperbaiki otomatis (x1000):
+
+KB PASCA PERSALINAN / Bangetayu / 2025: 1.355 → 1355
+KB PASCA PERSALINAN / Kedungmundu / 2025: 1.33 → 1330
+PADA IBU HAMIL, IBU BERSALIN / Bangetayu / 2025: 1.364 → 1364
+PADA IBU HAMIL, IBU BERSALIN / Kedungmundu / 2025: 1.348 → 1348
+PADA IBU HAMIL, IBU BERSALIN / Bangetayu / 2025: 1.304 → 1304
+PADA IBU HAMIL, IBU BERSALIN / Kedungmundu / 2025: 1.335 → 1335
+PESERTA KB AKTIF / Bangetayu / 2025: 1.013 → 1013
+PESERTA KB AKTIF / Mijen / 2025: 1.395 → 1395
+Jumlah Usia Lanjut (60Tahun+) menurut / Poncol / 2025: 5.575 → 5575
+Jumlah Usia Lanjut (60Tahun+) menurut / Miroto / 2025: 7.03 → 7030
+Jumlah Usia Lanjut (60Tahun+) menurut / Bandarharjo / 2025: 5.227 → 5227
+Jumlah Usia Lanjut (60Tahun+) menurut / Bulu Lor / 2025: 8.226 → 8226
+Jumlah Usia Lanjut (60Tahun+) menurut / Halmahera / 2025: 5.156 → 5156
+Jumlah Usia Lanjut (60Tahun+) menurut / Bugangan / 2025: 2.941 → 2941
+Jumlah Usia Lanjut (60Tahun+) menurut / Karangdoro / 2025: 3.533 → 3533
+Jumlah Usia Lanjut (60Tahun+) menurut / Pandanaran / 2025: 6.257 → 6257
+Jumlah Usia Lanjut (60Tahun+) menurut / Lamper Tengah / 2025: 3.72 → 3720
+Jumlah Usia Lanjut (60Tahun+) menurut / Karangayu / 2025: 2.052 → 2052
+Jumlah Usia Lanjut (60Tahun+) menurut / Lebdosari / 2025: 3.591 → 3591
+Jumlah Usia Lanjut (60Tahun+) menurut / Manyaran / 2025: 1.923 → 1923
+Jumlah Usia Lanjut (60Tahun+) menurut / Krobokan / 2025: 1.786 → 1786
+Jumlah Usia Lanjut (60Tahun+) menurut / Ngemplak Simongan / 2025: 2.61 → 2610
+Jumlah Usia Lanjut (60Tahun+) menurut / Gayamsari / 2025: 5.463 → 5463
+Jumlah Usia Lanjut (60Tahun+) menurut / Candilama / 2025: 4.764 → 4764
+Jumlah Usia Lanjut (60Tahun+) menurut / Kagok / 2025: 5.146 → 5146
+Jumlah Usia Lanjut (60Tahun+) menurut / Pegandan / 2025: 6.737 → 6737
+Jumlah Usia Lanjut (60Tahun+) menurut / Bangetayu / 2025: 6.416 → 6416
+Jumlah Usia Lanjut (60Tahun+) menurut / Tlogosari Kulon / 2025: 9.281 → 9281
+Jumlah Usia Lanjut (60Tahun+) menurut / Tlogosari Wetan / 2025: 7.796 → 7796
+Jumlah Usia Lanjut (60Tahun+) menurut / Plamongan Sari / 2025: 4.578 → 4578
+Jumlah Usia Lanjut (60Tahun+) menurut / Kedungmundu / 2025: 17.103 → 17103
+Jumlah Usia Lanjut (60Tahun+) menurut / Rowosari / 2025: 4.056 → 4056
+Jumlah Usia Lanjut (60Tahun+) menurut / Bulusan / 2025: 2.031 → 2031
+Jumlah Usia Lanjut (60Tahun+) menurut / Ngesrep / 2025: 4.638 → 4638
+Jumlah Usia Lanjut (60Tahun+) menurut / Padangsari / 2025: 4.431 → 4431
+Jumlah Usia Lanjut (60Tahun+) menurut / Srondol / 2025: 9.913 → 9913
+Jumlah Usia Lanjut (60Tahun+) menurut / Pudak Payung / 2025: 4.022 → 4022
+Jumlah Usia Lanjut (60Tahun+) menurut / Gunungpati / 2025: 2.897 → 2897
+Jumlah Usia Lanjut (60Tahun+) menurut / Sekaran / 2025: 4.284 → 4284
+Jumlah Usia Lanjut (60Tahun+) menurut / Mijen / 2025: 6.949 → 6949
+Jumlah Usia Lanjut (60Tahun+) menurut / Karangmalang / 2025: 1.426 → 1426
+Jumlah Usia Lanjut (60Tahun+) menurut / Tambakaji / 2025: 3.864 → 3864
+Jumlah Usia Lanjut (60Tahun+) menurut / Purwoyoso / 2025: 4.867 → 4867
+Jumlah Usia Lanjut (60Tahun+) menurut / Ngaliyan / 2025: 6.516 → 6516
+Jumlah Usia Lanjut (60Tahun+) menurut / Mangkang / 2025: 1.472 → 1472
+Jumlah Usia Lanjut (60Tahun+) menurut / Karanganyar / 2025: 1.859 → 1859
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Poncol / 2025: 5.575 → 5575
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Miroto / 2025: 7.03 → 7030
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Bandarharjo / 2025: 5.276 → 5276
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Bulu Lor / 2025: 8.226 → 8226
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Halmahera / 2025: 5.156 → 5156
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Bugangan / 2025: 2.941 → 2941
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Karangdoro / 2025: 3.533 → 3533
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Pandanaran / 2025: 6.257 → 6257
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Lamper Tengah / 2025: 3.72 → 3720
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Karangayu / 2025: 2.052 → 2052
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Lebdosari / 2025: 3.591 → 3591
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Manyaran / 2025: 1.923 → 1923
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Krobokan / 2025: 1.786 → 1786
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Ngemplak Simongan / 2025: 2.61 → 2610
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Gayamsari / 2025: 5.463 → 5463
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Candilama / 2025: 4.764 → 4764
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Kagok / 2025: 5.146 → 5146
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Pegandan / 2025: 6.737 → 6737
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Bangetayu / 2025: 6.416 → 6416
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Tlogosari Kulon / 2025: 9.281 → 9281
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Tlogosari Wetan / 2025: 7.796 → 7796
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Plamongan Sari / 2025: 4.578 → 4578
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Kedungmundu / 2025: 17.103 → 17103
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Rowosari / 2025: 4.056 → 4056
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Bulusan / 2025: 2.031 → 2031
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Ngesrep / 2025: 4.638 → 4638
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Padangsari / 2025: 4.431 → 4431
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Srondol / 2025: 9.913 → 9913
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Pudak Payung / 2025: 4.022 → 4022
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Gunungpati / 2025: 2.897 → 2897
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Sekaran / 2025: 4.284 → 4284
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Mijen / 2025: 6.949 → 6949
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Karangmalang / 2025: 1.426 → 1426
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Tambakaji / 2025: 3.864 → 3864
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Purwoyoso / 2025: 4.867 → 4867
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Ngaliyan / 2025: 6.516 → 6516
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Mangkang / 2025: 1.472 → 1472
+Jumlah Usia Lanjut (60Tahun+) yang mendapat / Karanganyar / 2025: 1.859 → 1859
+Kelompok Umur / Laki-Laki 0–4 Tahun / 2025: 48.814 → 48814
+Kelompok Umur / Laki-Laki 5–9 Tahun / 2025: 64.655 → 64655
+Kelompok Umur / Laki-Laki 10–14 Tahun / 2025: 68.928 → 68928
+Kelompok Umur / Laki-Laki 15–19 Tahun / 2025: 68.807 → 68807
+Kelompok Umur / Laki-Laki 20–24 Tahun / 2025: 66.159 → 66159
+Kelompok Umur / Laki-Laki 25–29 Tahun / 2025: 64.848 → 64848
+Kelompok Umur / Laki-Laki 30–34 Tahun / 2025: 64.182 → 64182
+Kelompok Umur / Laki-Laki 35–39 Tahun / 2025: 61.215 → 61215
+Kelompok Umur / Laki-Laki 40–44 Tahun / 2025: 66.876 → 66876
+Kelompok Umur / Laki-Laki 45–49 Tahun / 2025: 64.679 → 64679
+Kelompok Umur / Laki-Laki 50–54 Tahun / 2025: 54.863 → 54863
+Kelompok Umur / Laki-Laki 55–59 Tahun / 2025: 47.851 → 47851
+Kelompok Umur / Laki-Laki 60–64 Tahun / 2025: 38.412 → 38412
+Kelompok Umur / Laki-Laki 65–69 Tahun / 2025: 29.964 → 29964
+Kelompok Umur / Laki-Laki 70–74 Tahun / 2025: 18.42 → 18420
+Kelompok Umur / Laki-Laki 75+ Tahun / 2025: 13.131 → 13131
+Kelompok Umur / Perempuan 0–4 Tahun / 2025: 45.68 → 45680
+Kelompok Umur / Perempuan 5–9 Tahun / 2025: 60.658 → 60658
+Kelompok Umur / Perempuan 10–14 Tahun / 2025: 64.969 → 64969
+Kelompok Umur / Perempuan 15–19 Tahun / 2025: 64.904 → 64904
+Kelompok Umur / Perempuan 20–24 Tahun / 2025: 62.973 → 62973
+Kelompok Umur / Perempuan 25–29 Tahun / 2025: 62.941 → 62941
+Kelompok Umur / Perempuan 30–34 Tahun / 2025: 63.491 → 63491
+Kelompok Umur / Perempuan 35–39 Tahun / 2025: 62.183 → 62183
+Kelompok Umur / Perempuan 40–44 Tahun / 2025: 69.096 → 69096
+Kelompok Umur / Perempuan 45–49 Tahun / 2025: 67.387 → 67387
+Kelompok Umur / Perempuan 50–54 Tahun / 2025: 59.972 → 59972
+Kelompok Umur / Perempuan 55–59 Tahun / 2025: 54.447 → 54447
+Kelompok Umur / Perempuan 60–64 Tahun / 2025: 45.917 → 45917
+Kelompok Umur / Perempuan 65–69 Tahun / 2025: 34.975 → 34975
+Kelompok Umur / Perempuan 70–74 Tahun / 2025: 20.987 → 20987
+Kelompok Umur / Perempuan 75+ Tahun / 2025: 20.384 → 20384
+
+Indikator yang dibuang karena nilainya 0 di semua tahun:
+Neonatal: Tetanus Neonatorum
+Neonatal: COVID-19
+Post Neonatal: Meningitis
+Post Neonatal: Penyakit Saraf
+Post Neonatal: Demam Berdarah
+Anak Balita: Demam Berdarah
+Anak Balita: PD3I
+Anak Balita: Penyakit Saraf
+Anak Balita: Infeksi Parasit
+Anak Balita: COVID-19
+Kematian Ibu Bersalin
+Penyebab: Gangguan Corebrovaskular
+Penyebab: COVID-19
+Puskesmas Keliling
+Griya Sehat
+Industri Farmasi
+Industri Obat Tradisional/Ekstrak Bahan Alam (IOT/IEBA)
+Produksi Alat Kesehatan
+Industri Kosmetika
+Pedagang Besar Farmasi (PBF)
+Penyalur Alat Kesehatan (PAK)
+Belanja Tidak Terduga
+Belanja Transfer
+Dana Dekonsentrasi
+Laki-Laki: Tidak Memiliki Ijazah SD
+Laki-Laki: Sekolah Menengah Kejuruan
+Perempuan: Tidak Memiliki Ijazah SD
+Perempuan: Sekolah Menengah Kejuruan
+Dokter Spesialis
+Dokter Gigi Spesialis
+Tenaga Psikologi Klinis
+Tenaga Kesehatan Tradisional
+Tenaga Kesehatan Tradisional di Rumah Sakit

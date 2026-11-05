@@ -1,0 +1,13 @@
+flowchart TD
+    A([Mulai]) --> B[Bidang terkait mengirim<br/>spreadsheet data tahun baru]
+    B --> C[Petugas menyalin data ke<br/>spreadsheet format Tableau]
+    C --> D[Merapikan kolom, nama puskesmas,<br/>dan format angka secara manual]
+    D --> E[Membuka workbook Tableau<br/>dan memperbarui data source]
+    E --> F[Menambahkan tahun baru<br/>pada filter Tahun]
+    F --> G[Memeriksa setiap sheet<br/>dan grafik satu per satu]
+    G --> H{Grafik kosong<br/>atau angka janggal?}
+    H -- Ya --> D
+    H -- Tidak --> I[Publikasi ulang ke Tableau Public]
+    I --> J([Selesai])
+    K[/Tidak ada pemeriksaan otomatis:<br/>salah ketik dan angka keliru<br/>dapat lolos ke dashboard/]:::catatan -.- G
+    classDef catatan fill:#fff7ed,stroke:#f59e0b,color:#7c2d12

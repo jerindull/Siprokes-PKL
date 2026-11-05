@@ -1,0 +1,64 @@
+classDiagram
+    direction LR
+    class Puskesmas {
+        +int id
+        +string nama
+        +string kecamatan
+        +dataKesehatan() HasMany
+    }
+    class Indikator {
+        +int id
+        +string menu
+        +string sub_menu
+        +string nama
+        +string satuan
+        +string tingkat
+        +int urutan
+        +MENU$ array
+        +SATUAN_BISA_DIJUMLAH$ array
+        +dataKesehatan() HasMany
+        +isPerPuskesmas() bool
+    }
+    class DataKesehatan {
+        +int id
+        +int indikator_id
+        +int puskesmas_id
+        +int tahun
+        +float nilai
+        +indikator() BelongsTo
+        +puskesmas() BelongsTo
+        +daftarTahun()$ array
+    }
+    class DashboardController {
+        +index(Request) View
+    }
+    class DataKesehatanImporter {
+        +getColumns()$ array
+        +resolveRecord() DataKesehatan
+        #afterValidate() void
+        +getCompletedNotificationBody()$ string
+    }
+    class DataKesehatanExporter {
+        +getColumns()$ array
+    }
+    class Angka {
+        +bulat(float)$ string
+        +singkat(float)$ string
+        +dengan(float, string)$ string
+        +perubahan(float, float)$ float
+    }
+    class User {
+        +string name
+        +string email
+        +canAccessPanel(Panel) bool
+    }
+    Puskesmas "1" --> "*" DataKesehatan
+    Indikator "1" --> "*" DataKesehatan
+    DashboardController ..> DataKesehatan
+    DashboardController ..> Indikator
+    DashboardController ..> Puskesmas
+    DashboardController ..> Angka
+    DataKesehatanImporter ..> DataKesehatan
+    DataKesehatanImporter ..> Indikator
+    DataKesehatanImporter ..> Puskesmas
+    DataKesehatanExporter ..> DataKesehatan

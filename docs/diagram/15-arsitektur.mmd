@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph Klien [Peramban]
+        P[Pengunjung]
+        A[Admin Dinkes]
+    end
+    subgraph App [Aplikasi Laravel 12]
+        R[Routes web.php]
+        DC[DashboardController]
+        BV[View Blade + CSS<br/>grafik HTML/CSS]
+        subgraph F [Panel Admin Filament 3 + Livewire]
+            RES[Resources: Data Kesehatan,<br/>Puskesmas, Indikator]
+            IMP[Importer & Exporter CSV/XLSX]
+            WG[Widget dasbor]
+        end
+        M[Model Eloquent:<br/>Puskesmas, Indikator, DataKesehatan]
+    end
+    DB[(MySQL)]
+    FS[(Penyimpanan file<br/>impor/ekspor)]
+    SP[Skrip konversi Python<br/>49 spreadsheet → CSV] -->|database/data/*.csv + seeder| DB
+    P -->|GET /| R --> DC --> M
+    DC --> BV --> P
+    A -->|/admin| F
+    RES --> M
+    IMP --> M
+    IMP --> FS
+    WG --> M
+    M --> DB

@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor Admin
+    participant UI as Form Data Kesehatan
+    participant R as DataKesehatanResource
+    participant V as Validator
+    participant M as Model DataKesehatan
+    participant DB as Basis Data
+    Admin->>UI: Klik Tambah Data, isi form
+    UI->>R: Simpan
+    R->>V: Validasi wajib isi, angka, unik
+    alt Valid
+        R->>M: create(indikator, puskesmas, tahun, nilai)
+        M->>DB: INSERT
+        DB-->>M: OK
+        R-->>UI: Notifikasi tersimpan
+    else Tidak valid
+        V-->>UI: Pesan kesalahan per kolom
+    end

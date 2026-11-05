@@ -1,0 +1,537 @@
+indikator;puskesmas;tahun;nilai
+"Lahir Hidup";Poncol;2026;316
+"Lahir Mati";Poncol;2026;3
+"Kunjungan Neonatal Pertama (KN1)";Poncol;2026;308
+"Kunjungan Neonatal Lengkap";Poncol;2026;281
+"Bayi Berat Badan Lahir Rendah (BBLR)";Poncol;2026;7
+"Bayi Baru Lahir Mendapat IMD";Poncol;2026;224
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Poncol;2026;175
+"Imunisasi Dasar Lengkap";Poncol;2026;314
+"Balita Gizi Kurang (BB/TB)";Poncol;2026;15
+"Balita Pendek (TB/U)";Poncol;2026;11
+"Jumlah Ibu Hamil";Poncol;2026;387
+"Ibu Hamil Mendapat Pelayanan K6";Poncol;2026;342
+"Persalinan di Fasilitas Kesehatan";Poncol;2026;318
+"Kematian Ibu";Poncol;2026;1
+"Lahir Hidup";Miroto;2026;159
+"Lahir Mati";Miroto;2026;2
+"Kunjungan Neonatal Pertama (KN1)";Miroto;2026;165
+"Kunjungan Neonatal Lengkap";Miroto;2026;141
+"Bayi Berat Badan Lahir Rendah (BBLR)";Miroto;2026;6
+"Bayi Baru Lahir Mendapat IMD";Miroto;2026;139
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Miroto;2026;106
+"Imunisasi Dasar Lengkap";Miroto;2026;172
+"Balita Gizi Kurang (BB/TB)";Miroto;2026;8
+"Balita Pendek (TB/U)";Miroto;2026;9
+"Jumlah Ibu Hamil";Miroto;2026;175
+"Ibu Hamil Mendapat Pelayanan K6";Miroto;2026;160
+"Persalinan di Fasilitas Kesehatan";Miroto;2026;163
+"Kematian Ibu";Miroto;2026;1
+"Lahir Hidup";Bandarharjo;2026;352
+"Lahir Mati";Bandarharjo;2026;2
+"Kunjungan Neonatal Pertama (KN1)";Bandarharjo;2026;303
+"Kunjungan Neonatal Lengkap";Bandarharjo;2026;302
+"Bayi Berat Badan Lahir Rendah (BBLR)";Bandarharjo;2026;13
+"Bayi Baru Lahir Mendapat IMD";Bandarharjo;2026;313
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Bandarharjo;2026;230
+"Imunisasi Dasar Lengkap";Bandarharjo;2026;317
+"Balita Gizi Kurang (BB/TB)";Bandarharjo;2026;21
+"Balita Pendek (TB/U)";Bandarharjo;2026;39
+"Jumlah Ibu Hamil";Bandarharjo;2026;389
+"Ibu Hamil Mendapat Pelayanan K6";Bandarharjo;2026;304
+"Persalinan di Fasilitas Kesehatan";Bandarharjo;2026;349
+"Kematian Ibu";Bandarharjo;2026;1
+"Lahir Hidup";"Bulu Lor";2026;1185
+"Lahir Mati";"Bulu Lor";2026;4
+"Kunjungan Neonatal Pertama (KN1)";"Bulu Lor";2026;1064
+"Kunjungan Neonatal Lengkap";"Bulu Lor";2026;1123
+"Bayi Berat Badan Lahir Rendah (BBLR)";"Bulu Lor";2026;43
+"Bayi Baru Lahir Mendapat IMD";"Bulu Lor";2026;671
+"Bayi <6 Bulan Mendapat ASI Eksklusif";"Bulu Lor";2026;918
+"Imunisasi Dasar Lengkap";"Bulu Lor";2026;1107
+"Balita Gizi Kurang (BB/TB)";"Bulu Lor";2026;32
+"Balita Pendek (TB/U)";"Bulu Lor";2026;42
+"Jumlah Ibu Hamil";"Bulu Lor";2026;1375
+"Ibu Hamil Mendapat Pelayanan K6";"Bulu Lor";2026;977
+"Persalinan di Fasilitas Kesehatan";"Bulu Lor";2026;1175
+"Kematian Ibu";"Bulu Lor";2026;1
+"Lahir Hidup";Halmahera;2026;1506
+"Lahir Mati";Halmahera;2026;14
+"Kunjungan Neonatal Pertama (KN1)";Halmahera;2026;1426
+"Kunjungan Neonatal Lengkap";Halmahera;2026;1504
+"Bayi Berat Badan Lahir Rendah (BBLR)";Halmahera;2026;52
+"Bayi Baru Lahir Mendapat IMD";Halmahera;2026;1263
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Halmahera;2026;1105
+"Imunisasi Dasar Lengkap";Halmahera;2026;1317
+"Balita Gizi Kurang (BB/TB)";Halmahera;2026;81
+"Balita Pendek (TB/U)";Halmahera;2026;99
+"Jumlah Ibu Hamil";Halmahera;2026;1695
+"Ibu Hamil Mendapat Pelayanan K6";Halmahera;2026;1421
+"Persalinan di Fasilitas Kesehatan";Halmahera;2026;1477
+"Kematian Ibu";Halmahera;2026;1
+"Lahir Hidup";Bugangan;2026;991
+"Lahir Mati";Bugangan;2026;3
+"Kunjungan Neonatal Pertama (KN1)";Bugangan;2026;929
+"Kunjungan Neonatal Lengkap";Bugangan;2026;877
+"Bayi Berat Badan Lahir Rendah (BBLR)";Bugangan;2026;27
+"Bayi Baru Lahir Mendapat IMD";Bugangan;2026;851
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Bugangan;2026;719
+"Imunisasi Dasar Lengkap";Bugangan;2026;851
+"Balita Gizi Kurang (BB/TB)";Bugangan;2026;73
+"Balita Pendek (TB/U)";Bugangan;2026;50
+"Jumlah Ibu Hamil";Bugangan;2026;1119
+"Ibu Hamil Mendapat Pelayanan K6";Bugangan;2026;944
+"Persalinan di Fasilitas Kesehatan";Bugangan;2026;997
+"Kematian Ibu";Bugangan;2026;1
+"Lahir Hidup";Karangdoro;2026;431
+"Lahir Mati";Karangdoro;2026;4
+"Kunjungan Neonatal Pertama (KN1)";Karangdoro;2026;411
+"Kunjungan Neonatal Lengkap";Karangdoro;2026;375
+"Bayi Berat Badan Lahir Rendah (BBLR)";Karangdoro;2026;5
+"Bayi Baru Lahir Mendapat IMD";Karangdoro;2026;297
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Karangdoro;2026;275
+"Imunisasi Dasar Lengkap";Karangdoro;2026;364
+"Balita Gizi Kurang (BB/TB)";Karangdoro;2026;14
+"Balita Pendek (TB/U)";Karangdoro;2026;20
+"Jumlah Ibu Hamil";Karangdoro;2026;466
+"Ibu Hamil Mendapat Pelayanan K6";Karangdoro;2026;394
+"Persalinan di Fasilitas Kesehatan";Karangdoro;2026;431
+"Kematian Ibu";Karangdoro;2026;1
+"Lahir Hidup";Pandanaran;2026;526
+"Lahir Mati";Pandanaran;2026;2
+"Kunjungan Neonatal Pertama (KN1)";Pandanaran;2026;478
+"Kunjungan Neonatal Lengkap";Pandanaran;2026;416
+"Bayi Berat Badan Lahir Rendah (BBLR)";Pandanaran;2026;19
+"Bayi Baru Lahir Mendapat IMD";Pandanaran;2026;284
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Pandanaran;2026;451
+"Imunisasi Dasar Lengkap";Pandanaran;2026;469
+"Balita Gizi Kurang (BB/TB)";Pandanaran;2026;23
+"Balita Pendek (TB/U)";Pandanaran;2026;42
+"Jumlah Ibu Hamil";Pandanaran;2026;596
+"Ibu Hamil Mendapat Pelayanan K6";Pandanaran;2026;491
+"Persalinan di Fasilitas Kesehatan";Pandanaran;2026;553
+"Kematian Ibu";Pandanaran;2026;1
+"Lahir Hidup";"Lamper Tengah";2026;818
+"Lahir Mati";"Lamper Tengah";2026;3
+"Kunjungan Neonatal Pertama (KN1)";"Lamper Tengah";2026;797
+"Kunjungan Neonatal Lengkap";"Lamper Tengah";2026;744
+"Bayi Berat Badan Lahir Rendah (BBLR)";"Lamper Tengah";2026;31
+"Bayi Baru Lahir Mendapat IMD";"Lamper Tengah";2026;646
+"Bayi <6 Bulan Mendapat ASI Eksklusif";"Lamper Tengah";2026;401
+"Imunisasi Dasar Lengkap";"Lamper Tengah";2026;747
+"Balita Gizi Kurang (BB/TB)";"Lamper Tengah";2026;59
+"Balita Pendek (TB/U)";"Lamper Tengah";2026;72
+"Jumlah Ibu Hamil";"Lamper Tengah";2026;888
+"Ibu Hamil Mendapat Pelayanan K6";"Lamper Tengah";2026;668
+"Persalinan di Fasilitas Kesehatan";"Lamper Tengah";2026;776
+"Kematian Ibu";"Lamper Tengah";2026;1
+"Lahir Hidup";Karangayu;2026;587
+"Lahir Mati";Karangayu;2026;2
+"Kunjungan Neonatal Pertama (KN1)";Karangayu;2026;540
+"Kunjungan Neonatal Lengkap";Karangayu;2026;522
+"Bayi Berat Badan Lahir Rendah (BBLR)";Karangayu;2026;9
+"Bayi Baru Lahir Mendapat IMD";Karangayu;2026;375
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Karangayu;2026;369
+"Imunisasi Dasar Lengkap";Karangayu;2026;563
+"Balita Gizi Kurang (BB/TB)";Karangayu;2026;32
+"Balita Pendek (TB/U)";Karangayu;2026;44
+"Jumlah Ibu Hamil";Karangayu;2026;658
+"Ibu Hamil Mendapat Pelayanan K6";Karangayu;2026;592
+"Persalinan di Fasilitas Kesehatan";Karangayu;2026;572
+"Kematian Ibu";Karangayu;2026;1
+"Lahir Hidup";Lebdosari;2026;1050
+"Lahir Mati";Lebdosari;2026;4
+"Kunjungan Neonatal Pertama (KN1)";Lebdosari;2026;1017
+"Kunjungan Neonatal Lengkap";Lebdosari;2026;897
+"Bayi Berat Badan Lahir Rendah (BBLR)";Lebdosari;2026;27
+"Bayi Baru Lahir Mendapat IMD";Lebdosari;2026;750
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Lebdosari;2026;768
+"Imunisasi Dasar Lengkap";Lebdosari;2026;931
+"Balita Gizi Kurang (BB/TB)";Lebdosari;2026;41
+"Balita Pendek (TB/U)";Lebdosari;2026;36
+"Jumlah Ibu Hamil";Lebdosari;2026;1171
+"Ibu Hamil Mendapat Pelayanan K6";Lebdosari;2026;1003
+"Persalinan di Fasilitas Kesehatan";Lebdosari;2026;969
+"Kematian Ibu";Lebdosari;2026;1
+"Lahir Hidup";Manyaran;2026;1094
+"Lahir Mati";Manyaran;2026;5
+"Kunjungan Neonatal Pertama (KN1)";Manyaran;2026;1183
+"Kunjungan Neonatal Lengkap";Manyaran;2026;1087
+"Bayi Berat Badan Lahir Rendah (BBLR)";Manyaran;2026;47
+"Bayi Baru Lahir Mendapat IMD";Manyaran;2026;892
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Manyaran;2026;760
+"Imunisasi Dasar Lengkap";Manyaran;2026;1067
+"Balita Gizi Kurang (BB/TB)";Manyaran;2026;41
+"Balita Pendek (TB/U)";Manyaran;2026;86
+"Jumlah Ibu Hamil";Manyaran;2026;1254
+"Ibu Hamil Mendapat Pelayanan K6";Manyaran;2026;1046
+"Persalinan di Fasilitas Kesehatan";Manyaran;2026;1095
+"Kematian Ibu";Manyaran;2026;1
+"Lahir Hidup";Krobokan;2026;198
+"Lahir Mati";Krobokan;2026;2
+"Kunjungan Neonatal Pertama (KN1)";Krobokan;2026;194
+"Kunjungan Neonatal Lengkap";Krobokan;2026;182
+"Bayi Berat Badan Lahir Rendah (BBLR)";Krobokan;2026;6
+"Bayi Baru Lahir Mendapat IMD";Krobokan;2026;163
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Krobokan;2026;166
+"Imunisasi Dasar Lengkap";Krobokan;2026;204
+"Balita Gizi Kurang (BB/TB)";Krobokan;2026;5
+"Balita Pendek (TB/U)";Krobokan;2026;18
+"Jumlah Ibu Hamil";Krobokan;2026;203
+"Ibu Hamil Mendapat Pelayanan K6";Krobokan;2026;178
+"Persalinan di Fasilitas Kesehatan";Krobokan;2026;187
+"Kematian Ibu";Krobokan;2026;2
+"Lahir Hidup";"Ngemplak Simongan";2026;1056
+"Lahir Mati";"Ngemplak Simongan";2026;6
+"Kunjungan Neonatal Pertama (KN1)";"Ngemplak Simongan";2026;923
+"Kunjungan Neonatal Lengkap";"Ngemplak Simongan";2026;933
+"Bayi Berat Badan Lahir Rendah (BBLR)";"Ngemplak Simongan";2026;25
+"Bayi Baru Lahir Mendapat IMD";"Ngemplak Simongan";2026;649
+"Bayi <6 Bulan Mendapat ASI Eksklusif";"Ngemplak Simongan";2026;768
+"Imunisasi Dasar Lengkap";"Ngemplak Simongan";2026;910
+"Balita Gizi Kurang (BB/TB)";"Ngemplak Simongan";2026;52
+"Balita Pendek (TB/U)";"Ngemplak Simongan";2026;92
+"Jumlah Ibu Hamil";"Ngemplak Simongan";2026;1160
+"Ibu Hamil Mendapat Pelayanan K6";"Ngemplak Simongan";2026;1086
+"Persalinan di Fasilitas Kesehatan";"Ngemplak Simongan";2026;994
+"Kematian Ibu";"Ngemplak Simongan";2026;1
+"Lahir Hidup";Gayamsari;2026;807
+"Lahir Mati";Gayamsari;2026;6
+"Kunjungan Neonatal Pertama (KN1)";Gayamsari;2026;776
+"Kunjungan Neonatal Lengkap";Gayamsari;2026;760
+"Bayi Berat Badan Lahir Rendah (BBLR)";Gayamsari;2026;27
+"Bayi Baru Lahir Mendapat IMD";Gayamsari;2026;772
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Gayamsari;2026;515
+"Imunisasi Dasar Lengkap";Gayamsari;2026;728
+"Balita Gizi Kurang (BB/TB)";Gayamsari;2026;44
+"Balita Pendek (TB/U)";Gayamsari;2026;40
+"Jumlah Ibu Hamil";Gayamsari;2026;955
+"Ibu Hamil Mendapat Pelayanan K6";Gayamsari;2026;869
+"Persalinan di Fasilitas Kesehatan";Gayamsari;2026;772
+"Kematian Ibu";Gayamsari;2026;1
+"Lahir Hidup";Candilama;2026;380
+"Lahir Mati";Candilama;2026;3
+"Kunjungan Neonatal Pertama (KN1)";Candilama;2026;362
+"Kunjungan Neonatal Lengkap";Candilama;2026;365
+"Bayi Berat Badan Lahir Rendah (BBLR)";Candilama;2026;7
+"Bayi Baru Lahir Mendapat IMD";Candilama;2026;247
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Candilama;2026;295
+"Imunisasi Dasar Lengkap";Candilama;2026;355
+"Balita Gizi Kurang (BB/TB)";Candilama;2026;15
+"Balita Pendek (TB/U)";Candilama;2026;27
+"Jumlah Ibu Hamil";Candilama;2026;402
+"Ibu Hamil Mendapat Pelayanan K6";Candilama;2026;393
+"Persalinan di Fasilitas Kesehatan";Candilama;2026;371
+"Kematian Ibu";Candilama;2026;0
+"Lahir Hidup";Kagok;2026;1255
+"Lahir Mati";Kagok;2026;12
+"Kunjungan Neonatal Pertama (KN1)";Kagok;2026;1258
+"Kunjungan Neonatal Lengkap";Kagok;2026;1074
+"Bayi Berat Badan Lahir Rendah (BBLR)";Kagok;2026;26
+"Bayi Baru Lahir Mendapat IMD";Kagok;2026;1058
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Kagok;2026;857
+"Imunisasi Dasar Lengkap";Kagok;2026;1295
+"Balita Gizi Kurang (BB/TB)";Kagok;2026;85
+"Balita Pendek (TB/U)";Kagok;2026;75
+"Jumlah Ibu Hamil";Kagok;2026;1429
+"Ibu Hamil Mendapat Pelayanan K6";Kagok;2026;1209
+"Persalinan di Fasilitas Kesehatan";Kagok;2026;1286
+"Kematian Ibu";Kagok;2026;0
+"Lahir Hidup";Pegandan;2026;1423
+"Lahir Mati";Pegandan;2026;6
+"Kunjungan Neonatal Pertama (KN1)";Pegandan;2026;1381
+"Kunjungan Neonatal Lengkap";Pegandan;2026;1179
+"Bayi Berat Badan Lahir Rendah (BBLR)";Pegandan;2026;45
+"Bayi Baru Lahir Mendapat IMD";Pegandan;2026;983
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Pegandan;2026;803
+"Imunisasi Dasar Lengkap";Pegandan;2026;1279
+"Balita Gizi Kurang (BB/TB)";Pegandan;2026;30
+"Balita Pendek (TB/U)";Pegandan;2026;71
+"Jumlah Ibu Hamil";Pegandan;2026;1570
+"Ibu Hamil Mendapat Pelayanan K6";Pegandan;2026;1227
+"Persalinan di Fasilitas Kesehatan";Pegandan;2026;1316
+"Kematian Ibu";Pegandan;2026;2
+"Lahir Hidup";Genuk;2026;1329
+"Lahir Mati";Genuk;2026;13
+"Kunjungan Neonatal Pertama (KN1)";Genuk;2026;1237
+"Kunjungan Neonatal Lengkap";Genuk;2026;1280
+"Bayi Berat Badan Lahir Rendah (BBLR)";Genuk;2026;45
+"Bayi Baru Lahir Mendapat IMD";Genuk;2026;1050
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Genuk;2026;774
+"Imunisasi Dasar Lengkap";Genuk;2026;1334
+"Balita Gizi Kurang (BB/TB)";Genuk;2026;104
+"Balita Pendek (TB/U)";Genuk;2026;148
+"Jumlah Ibu Hamil";Genuk;2026;1512
+"Ibu Hamil Mendapat Pelayanan K6";Genuk;2026;1320
+"Persalinan di Fasilitas Kesehatan";Genuk;2026;1415
+"Kematian Ibu";Genuk;2026;1
+"Lahir Hidup";Bangetayu;2026;537
+"Lahir Mati";Bangetayu;2026;3
+"Kunjungan Neonatal Pertama (KN1)";Bangetayu;2026;516
+"Kunjungan Neonatal Lengkap";Bangetayu;2026;461
+"Bayi Berat Badan Lahir Rendah (BBLR)";Bangetayu;2026;12
+"Bayi Baru Lahir Mendapat IMD";Bangetayu;2026;468
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Bangetayu;2026;395
+"Imunisasi Dasar Lengkap";Bangetayu;2026;452
+"Balita Gizi Kurang (BB/TB)";Bangetayu;2026;28
+"Balita Pendek (TB/U)";Bangetayu;2026;41
+"Jumlah Ibu Hamil";Bangetayu;2026;564
+"Ibu Hamil Mendapat Pelayanan K6";Bangetayu;2026;451
+"Persalinan di Fasilitas Kesehatan";Bangetayu;2026;530
+"Kematian Ibu";Bangetayu;2026;1
+"Lahir Hidup";"Tlogosari Wetan";2026;1368
+"Lahir Mati";"Tlogosari Wetan";2026;8
+"Kunjungan Neonatal Pertama (KN1)";"Tlogosari Wetan";2026;1245
+"Kunjungan Neonatal Lengkap";"Tlogosari Wetan";2026;1095
+"Bayi Berat Badan Lahir Rendah (BBLR)";"Tlogosari Wetan";2026;14
+"Bayi Baru Lahir Mendapat IMD";"Tlogosari Wetan";2026;789
+"Bayi <6 Bulan Mendapat ASI Eksklusif";"Tlogosari Wetan";2026;676
+"Imunisasi Dasar Lengkap";"Tlogosari Wetan";2026;1225
+"Balita Gizi Kurang (BB/TB)";"Tlogosari Wetan";2026;55
+"Balita Pendek (TB/U)";"Tlogosari Wetan";2026;79
+"Jumlah Ibu Hamil";"Tlogosari Wetan";2026;1573
+"Ibu Hamil Mendapat Pelayanan K6";"Tlogosari Wetan";2026;1124
+"Persalinan di Fasilitas Kesehatan";"Tlogosari Wetan";2026;1272
+"Kematian Ibu";"Tlogosari Wetan";2026;0
+"Lahir Hidup";"Tlogosari Kulon";2026;354
+"Lahir Mati";"Tlogosari Kulon";2026;3
+"Kunjungan Neonatal Pertama (KN1)";"Tlogosari Kulon";2026;353
+"Kunjungan Neonatal Lengkap";"Tlogosari Kulon";2026;323
+"Bayi Berat Badan Lahir Rendah (BBLR)";"Tlogosari Kulon";2026;10
+"Bayi Baru Lahir Mendapat IMD";"Tlogosari Kulon";2026;283
+"Bayi <6 Bulan Mendapat ASI Eksklusif";"Tlogosari Kulon";2026;272
+"Imunisasi Dasar Lengkap";"Tlogosari Kulon";2026;364
+"Balita Gizi Kurang (BB/TB)";"Tlogosari Kulon";2026;21
+"Balita Pendek (TB/U)";"Tlogosari Kulon";2026;19
+"Jumlah Ibu Hamil";"Tlogosari Kulon";2026;386
+"Ibu Hamil Mendapat Pelayanan K6";"Tlogosari Kulon";2026;308
+"Persalinan di Fasilitas Kesehatan";"Tlogosari Kulon";2026;345
+"Kematian Ibu";"Tlogosari Kulon";2026;1
+"Lahir Hidup";Kedungmundu;2026;1330
+"Lahir Mati";Kedungmundu;2026;3
+"Kunjungan Neonatal Pertama (KN1)";Kedungmundu;2026;1253
+"Kunjungan Neonatal Lengkap";Kedungmundu;2026;1199
+"Bayi Berat Badan Lahir Rendah (BBLR)";Kedungmundu;2026;33
+"Bayi Baru Lahir Mendapat IMD";Kedungmundu;2026;790
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Kedungmundu;2026;675
+"Imunisasi Dasar Lengkap";Kedungmundu;2026;1195
+"Balita Gizi Kurang (BB/TB)";Kedungmundu;2026;27
+"Balita Pendek (TB/U)";Kedungmundu;2026;140
+"Jumlah Ibu Hamil";Kedungmundu;2026;1487
+"Ibu Hamil Mendapat Pelayanan K6";Kedungmundu;2026;1350
+"Persalinan di Fasilitas Kesehatan";Kedungmundu;2026;1330
+"Kematian Ibu";Kedungmundu;2026;1
+"Lahir Hidup";Rowosari;2026;1314
+"Lahir Mati";Rowosari;2026;11
+"Kunjungan Neonatal Pertama (KN1)";Rowosari;2026;1293
+"Kunjungan Neonatal Lengkap";Rowosari;2026;1128
+"Bayi Berat Badan Lahir Rendah (BBLR)";Rowosari;2026;28
+"Bayi Baru Lahir Mendapat IMD";Rowosari;2026;965
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Rowosari;2026;676
+"Imunisasi Dasar Lengkap";Rowosari;2026;1040
+"Balita Gizi Kurang (BB/TB)";Rowosari;2026;80
+"Balita Pendek (TB/U)";Rowosari;2026;138
+"Jumlah Ibu Hamil";Rowosari;2026;1267
+"Ibu Hamil Mendapat Pelayanan K6";Rowosari;2026;1164
+"Persalinan di Fasilitas Kesehatan";Rowosari;2026;1154
+"Kematian Ibu";Rowosari;2026;0
+"Lahir Hidup";Ngesrep;2026;1056
+"Lahir Mati";Ngesrep;2026;7
+"Kunjungan Neonatal Pertama (KN1)";Ngesrep;2026;1052
+"Kunjungan Neonatal Lengkap";Ngesrep;2026;976
+"Bayi Berat Badan Lahir Rendah (BBLR)";Ngesrep;2026;12
+"Bayi Baru Lahir Mendapat IMD";Ngesrep;2026;786
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Ngesrep;2026;639
+"Imunisasi Dasar Lengkap";Ngesrep;2026;1009
+"Balita Gizi Kurang (BB/TB)";Ngesrep;2026;31
+"Balita Pendek (TB/U)";Ngesrep;2026;36
+"Jumlah Ibu Hamil";Ngesrep;2026;1145
+"Ibu Hamil Mendapat Pelayanan K6";Ngesrep;2026;972
+"Persalinan di Fasilitas Kesehatan";Ngesrep;2026;1010
+"Kematian Ibu";Ngesrep;2026;1
+"Lahir Hidup";Padangsari;2026;935
+"Lahir Mati";Padangsari;2026;4
+"Kunjungan Neonatal Pertama (KN1)";Padangsari;2026;859
+"Kunjungan Neonatal Lengkap";Padangsari;2026;782
+"Bayi Berat Badan Lahir Rendah (BBLR)";Padangsari;2026;23
+"Bayi Baru Lahir Mendapat IMD";Padangsari;2026;538
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Padangsari;2026;446
+"Imunisasi Dasar Lengkap";Padangsari;2026;945
+"Balita Gizi Kurang (BB/TB)";Padangsari;2026;56
+"Balita Pendek (TB/U)";Padangsari;2026;97
+"Jumlah Ibu Hamil";Padangsari;2026;1045
+"Ibu Hamil Mendapat Pelayanan K6";Padangsari;2026;791
+"Persalinan di Fasilitas Kesehatan";Padangsari;2026;890
+"Kematian Ibu";Padangsari;2026;1
+"Lahir Hidup";Srondol;2026;1445
+"Lahir Mati";Srondol;2026;4
+"Kunjungan Neonatal Pertama (KN1)";Srondol;2026;1403
+"Kunjungan Neonatal Lengkap";Srondol;2026;1226
+"Bayi Berat Badan Lahir Rendah (BBLR)";Srondol;2026;28
+"Bayi Baru Lahir Mendapat IMD";Srondol;2026;1115
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Srondol;2026;1044
+"Imunisasi Dasar Lengkap";Srondol;2026;1311
+"Balita Gizi Kurang (BB/TB)";Srondol;2026;98
+"Balita Pendek (TB/U)";Srondol;2026;63
+"Jumlah Ibu Hamil";Srondol;2026;1672
+"Ibu Hamil Mendapat Pelayanan K6";Srondol;2026;1521
+"Persalinan di Fasilitas Kesehatan";Srondol;2026;1459
+"Kematian Ibu";Srondol;2026;1
+"Lahir Hidup";Pudakpayung;2026;1027
+"Lahir Mati";Pudakpayung;2026;9
+"Kunjungan Neonatal Pertama (KN1)";Pudakpayung;2026;1038
+"Kunjungan Neonatal Lengkap";Pudakpayung;2026;896
+"Bayi Berat Badan Lahir Rendah (BBLR)";Pudakpayung;2026;29
+"Bayi Baru Lahir Mendapat IMD";Pudakpayung;2026;699
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Pudakpayung;2026;660
+"Imunisasi Dasar Lengkap";Pudakpayung;2026;1028
+"Balita Gizi Kurang (BB/TB)";Pudakpayung;2026;30
+"Balita Pendek (TB/U)";Pudakpayung;2026;51
+"Jumlah Ibu Hamil";Pudakpayung;2026;1129
+"Ibu Hamil Mendapat Pelayanan K6";Pudakpayung;2026;1079
+"Persalinan di Fasilitas Kesehatan";Pudakpayung;2026;1041
+"Kematian Ibu";Pudakpayung;2026;2
+"Lahir Hidup";Gunungpati;2026;314
+"Lahir Mati";Gunungpati;2026;1
+"Kunjungan Neonatal Pertama (KN1)";Gunungpati;2026;309
+"Kunjungan Neonatal Lengkap";Gunungpati;2026;265
+"Bayi Berat Badan Lahir Rendah (BBLR)";Gunungpati;2026;11
+"Bayi Baru Lahir Mendapat IMD";Gunungpati;2026;277
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Gunungpati;2026;264
+"Imunisasi Dasar Lengkap";Gunungpati;2026;336
+"Balita Gizi Kurang (BB/TB)";Gunungpati;2026;15
+"Balita Pendek (TB/U)";Gunungpati;2026;23
+"Jumlah Ibu Hamil";Gunungpati;2026;343
+"Ibu Hamil Mendapat Pelayanan K6";Gunungpati;2026;282
+"Persalinan di Fasilitas Kesehatan";Gunungpati;2026;318
+"Kematian Ibu";Gunungpati;2026;1
+"Lahir Hidup";Sekaran;2026;348
+"Lahir Mati";Sekaran;2026;2
+"Kunjungan Neonatal Pertama (KN1)";Sekaran;2026;318
+"Kunjungan Neonatal Lengkap";Sekaran;2026;287
+"Bayi Berat Badan Lahir Rendah (BBLR)";Sekaran;2026;4
+"Bayi Baru Lahir Mendapat IMD";Sekaran;2026;225
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Sekaran;2026;167
+"Imunisasi Dasar Lengkap";Sekaran;2026;312
+"Balita Gizi Kurang (BB/TB)";Sekaran;2026;15
+"Balita Pendek (TB/U)";Sekaran;2026;15
+"Jumlah Ibu Hamil";Sekaran;2026;404
+"Ibu Hamil Mendapat Pelayanan K6";Sekaran;2026;379
+"Persalinan di Fasilitas Kesehatan";Sekaran;2026;331
+"Kematian Ibu";Sekaran;2026;0
+"Lahir Hidup";Mijen;2026;293
+"Lahir Mati";Mijen;2026;1
+"Kunjungan Neonatal Pertama (KN1)";Mijen;2026;283
+"Kunjungan Neonatal Lengkap";Mijen;2026;278
+"Bayi Berat Badan Lahir Rendah (BBLR)";Mijen;2026;5
+"Bayi Baru Lahir Mendapat IMD";Mijen;2026;213
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Mijen;2026;180
+"Imunisasi Dasar Lengkap";Mijen;2026;282
+"Balita Gizi Kurang (BB/TB)";Mijen;2026;16
+"Balita Pendek (TB/U)";Mijen;2026;28
+"Jumlah Ibu Hamil";Mijen;2026;345
+"Ibu Hamil Mendapat Pelayanan K6";Mijen;2026;327
+"Persalinan di Fasilitas Kesehatan";Mijen;2026;282
+"Kematian Ibu";Mijen;2026;0
+"Lahir Hidup";Karangmalang;2026;850
+"Lahir Mati";Karangmalang;2026;4
+"Kunjungan Neonatal Pertama (KN1)";Karangmalang;2026;836
+"Kunjungan Neonatal Lengkap";Karangmalang;2026;819
+"Bayi Berat Badan Lahir Rendah (BBLR)";Karangmalang;2026;22
+"Bayi Baru Lahir Mendapat IMD";Karangmalang;2026;587
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Karangmalang;2026;401
+"Imunisasi Dasar Lengkap";Karangmalang;2026;764
+"Balita Gizi Kurang (BB/TB)";Karangmalang;2026;24
+"Balita Pendek (TB/U)";Karangmalang;2026;65
+"Jumlah Ibu Hamil";Karangmalang;2026;948
+"Ibu Hamil Mendapat Pelayanan K6";Karangmalang;2026;727
+"Persalinan di Fasilitas Kesehatan";Karangmalang;2026;873
+"Kematian Ibu";Karangmalang;2026;1
+"Lahir Hidup";Tambakaji;2026;609
+"Lahir Mati";Tambakaji;2026;2
+"Kunjungan Neonatal Pertama (KN1)";Tambakaji;2026;560
+"Kunjungan Neonatal Lengkap";Tambakaji;2026;555
+"Bayi Berat Badan Lahir Rendah (BBLR)";Tambakaji;2026;17
+"Bayi Baru Lahir Mendapat IMD";Tambakaji;2026;354
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Tambakaji;2026;514
+"Imunisasi Dasar Lengkap";Tambakaji;2026;552
+"Balita Gizi Kurang (BB/TB)";Tambakaji;2026;50
+"Balita Pendek (TB/U)";Tambakaji;2026;63
+"Jumlah Ibu Hamil";Tambakaji;2026;692
+"Ibu Hamil Mendapat Pelayanan K6";Tambakaji;2026;568
+"Persalinan di Fasilitas Kesehatan";Tambakaji;2026;608
+"Kematian Ibu";Tambakaji;2026;1
+"Lahir Hidup";Purwoyoso;2026;748
+"Lahir Mati";Purwoyoso;2026;4
+"Kunjungan Neonatal Pertama (KN1)";Purwoyoso;2026;677
+"Kunjungan Neonatal Lengkap";Purwoyoso;2026;610
+"Bayi Berat Badan Lahir Rendah (BBLR)";Purwoyoso;2026;28
+"Bayi Baru Lahir Mendapat IMD";Purwoyoso;2026;592
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Purwoyoso;2026;347
+"Imunisasi Dasar Lengkap";Purwoyoso;2026;687
+"Balita Gizi Kurang (BB/TB)";Purwoyoso;2026;29
+"Balita Pendek (TB/U)";Purwoyoso;2026;69
+"Jumlah Ibu Hamil";Purwoyoso;2026;815
+"Ibu Hamil Mendapat Pelayanan K6";Purwoyoso;2026;638
+"Persalinan di Fasilitas Kesehatan";Purwoyoso;2026;706
+"Kematian Ibu";Purwoyoso;2026;0
+"Lahir Hidup";Ngaliyan;2026;820
+"Lahir Mati";Ngaliyan;2026;2
+"Kunjungan Neonatal Pertama (KN1)";Ngaliyan;2026;782
+"Kunjungan Neonatal Lengkap";Ngaliyan;2026;768
+"Bayi Berat Badan Lahir Rendah (BBLR)";Ngaliyan;2026;31
+"Bayi Baru Lahir Mendapat IMD";Ngaliyan;2026;529
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Ngaliyan;2026;521
+"Imunisasi Dasar Lengkap";Ngaliyan;2026;745
+"Balita Gizi Kurang (BB/TB)";Ngaliyan;2026;25
+"Balita Pendek (TB/U)";Ngaliyan;2026;89
+"Jumlah Ibu Hamil";Ngaliyan;2026;835
+"Ibu Hamil Mendapat Pelayanan K6";Ngaliyan;2026;750
+"Persalinan di Fasilitas Kesehatan";Ngaliyan;2026;802
+"Kematian Ibu";Ngaliyan;2026;0
+"Lahir Hidup";Mangkang;2026;352
+"Lahir Mati";Mangkang;2026;1
+"Kunjungan Neonatal Pertama (KN1)";Mangkang;2026;340
+"Kunjungan Neonatal Lengkap";Mangkang;2026;332
+"Bayi Berat Badan Lahir Rendah (BBLR)";Mangkang;2026;5
+"Bayi Baru Lahir Mendapat IMD";Mangkang;2026;293
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Mangkang;2026;164
+"Imunisasi Dasar Lengkap";Mangkang;2026;300
+"Balita Gizi Kurang (BB/TB)";Mangkang;2026;14
+"Balita Pendek (TB/U)";Mangkang;2026;24
+"Jumlah Ibu Hamil";Mangkang;2026;371
+"Ibu Hamil Mendapat Pelayanan K6";Mangkang;2026;366
+"Persalinan di Fasilitas Kesehatan";Mangkang;2026;333
+"Kematian Ibu";Mangkang;2026;1
+"Lahir Hidup";Karanganyar;2026;1086
+"Lahir Mati";Karanganyar;2026;7
+"Kunjungan Neonatal Pertama (KN1)";Karanganyar;2026;910
+"Kunjungan Neonatal Lengkap";Karanganyar;2026;789
+"Bayi Berat Badan Lahir Rendah (BBLR)";Karanganyar;2026;24
+"Bayi Baru Lahir Mendapat IMD";Karanganyar;2026;748
+"Bayi <6 Bulan Mendapat ASI Eksklusif";Karanganyar;2026;750
+"Imunisasi Dasar Lengkap";Karanganyar;2026;1011
+"Balita Gizi Kurang (BB/TB)";Karanganyar;2026;56
+"Balita Pendek (TB/U)";Karanganyar;2026;47
+"Jumlah Ibu Hamil";Karanganyar;2026;1101
+"Ibu Hamil Mendapat Pelayanan K6";Karanganyar;2026;1065
+"Persalinan di Fasilitas Kesehatan";Karanganyar;2026;1047
+"Kematian Ibu";Karanganyar;2026;1
+Apotek;;2026;418
+"Klinik Pratama";;2026;285
+"Klinik Utama";;2026;95
+"Rumah Sakit Umum";;2026;27
+"Rumah Sakit Khusus";;2026;12
+"Puskesmas Rawat Inap";;2026;10
+"Puskesmas Non Rawat Inap";;2026;26
+"Puskesmas Pembantu";;2026;37
+"Kunjungan Rawat Jalan";;2026;3536455
+"Kunjungan Rawat Inap";;2026;344010
+"Anggaran APBD Kab/Kota";;2026;1031987401639
+"Anggaran APBD Provinsi";;2026;6252323569
+"Anggaran APBN";;2026;237011287601
+"Peserta PBI APBN";;2026;688359
+"Peserta PBI APBD";;2026;281607
+"Peserta Non PBI PPU";;2026;1056846
+"Peserta Non PBI PBPU";;2026;433784
+"Peserta Non PBI BP";;2026;87688

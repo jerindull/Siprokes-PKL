@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor Admin
+    participant UI as Halaman Data Kesehatan
+    participant IA as ImportAction (Filament)
+    participant J as ImportCsvJob
+    participant IM as DataKesehatanImporter
+    participant DB as Basis Data
+    Admin->>UI: Klik Import CSV, pilih file
+    UI->>IA: Unggah file
+    IA-->>UI: Pemetaan kolom (otomatis)
+    Admin->>UI: Klik Impor
+    IA->>DB: Simpan catatan impor (imports)
+    IA->>J: Proses baris per 100
+    loop Setiap baris
+        J->>IM: __invoke(baris)
+        IM->>DB: Cari indikator, puskesmas, data lama
+        alt Data valid
+            IM->>DB: Simpan / perbarui data_kesehatans
+        else Data tidak valid
+            IM->>DB: Simpan ke failed_import_rows + alasan
+        end
+    end
+    J->>DB: Perbarui jumlah baris berhasil
+    J-->>Admin: Notifikasi "N baris berhasil, M gagal"

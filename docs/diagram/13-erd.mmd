@@ -1,0 +1,56 @@
+erDiagram
+    PUSKESMAS ||--o{ DATA_KESEHATANS : "memiliki"
+    INDIKATORS ||--o{ DATA_KESEHATANS : "diukur oleh"
+    USERS ||--o{ IMPORTS : "melakukan"
+    USERS ||--o{ EXPORTS : "melakukan"
+    IMPORTS ||--o{ FAILED_IMPORT_ROWS : "mencatat"
+    PUSKESMAS {
+        bigint id PK
+        varchar nama UK
+        varchar kecamatan
+        timestamp created_at
+        timestamp updated_at
+    }
+    INDIKATORS {
+        bigint id PK
+        varchar menu
+        varchar sub_menu
+        varchar nama UK
+        varchar satuan
+        varchar tingkat
+        smallint urutan
+    }
+    DATA_KESEHATANS {
+        bigint id PK
+        bigint indikator_id FK
+        bigint puskesmas_id FK "null = tingkat kota"
+        smallint tahun
+        decimal nilai
+    }
+    USERS {
+        bigint id PK
+        varchar name
+        varchar email UK
+        varchar password
+    }
+    IMPORTS {
+        bigint id PK
+        bigint user_id FK
+        varchar file_name
+        int total_rows
+        int successful_rows
+        timestamp completed_at
+    }
+    FAILED_IMPORT_ROWS {
+        bigint id PK
+        bigint import_id FK
+        json data
+        text validation_error
+    }
+    EXPORTS {
+        bigint id PK
+        bigint user_id FK
+        varchar file_name
+        int total_rows
+        timestamp completed_at
+    }

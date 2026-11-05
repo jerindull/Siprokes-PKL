@@ -1,0 +1,12 @@
+flowchart TD
+    A([Mulai]) --> B[Membaca 49 spreadsheet<br/>Profil Kesehatan]
+    B --> C[Menyeragamkan nama puskesmas<br/>dan kecamatan]
+    C --> D{Angka pecahan dengan<br/>tiga digit desimal?}
+    D -- Ya --> E[Mengalikan 1.000<br/>dan mencatat perbaikan]
+    D -- Tidak --> F[Memakai nilai apa adanya]
+    E --> G[Menggabungkan kategori<br/>yang berganti nama]
+    F --> G
+    G --> H[Membuang kategori yang<br/>bernilai 0 di semua tahun]
+    H --> I[Menulis puskesmas.csv, indikator.csv,<br/>dan profil_kesehatan.csv]
+    I --> J[Menjalankan migrate --seed]
+    J --> K([Selesai])

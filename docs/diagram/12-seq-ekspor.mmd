@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor Admin
+    participant UI as Halaman Data Kesehatan
+    participant EA as ExportAction (Filament)
+    participant J as ExportCsvJob
+    participant DB as Basis Data
+    participant FS as Penyimpanan File
+    Admin->>UI: Klik Ekspor, pilih kolom & format
+    UI->>EA: Mulai ekspor (sesuai filter aktif)
+    EA->>DB: Simpan catatan ekspor (exports)
+    EA->>J: Proses data per bagian
+    J->>DB: Ambil data kesehatan
+    J->>FS: Tulis file CSV/XLSX
+    J-->>Admin: Notifikasi berisi tautan unduh
+    Admin->>FS: Unduh file

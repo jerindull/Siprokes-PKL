@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor Admin
+    participant UI as Halaman Login (Filament)
+    participant Auth as Guard Autentikasi
+    participant DB as Basis Data
+    Admin->>UI: Buka /admin
+    UI-->>Admin: Form email & password
+    Admin->>UI: Isi kredensial, klik Masuk
+    UI->>Auth: attempt(email, password)
+    Auth->>DB: Cari user berdasarkan email
+    DB-->>Auth: Data user
+    alt Password cocok
+        Auth-->>UI: Berhasil, buat sesi
+        UI-->>Admin: Arahkan ke Dasbor admin
+    else Password salah
+        Auth-->>UI: Gagal
+        UI-->>Admin: Pesan kredensial tidak cocok
+    end

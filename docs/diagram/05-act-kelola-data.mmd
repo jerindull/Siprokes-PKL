@@ -1,0 +1,24 @@
+flowchart TD
+    subgraph Admin
+        A1([Mulai]) --> A2[Membuka menu Data Kesehatan]
+        A2 --> A3{Aksi}
+        A3 -- Tambah --> A4[Mengisi indikator, puskesmas,<br/>tahun, dan nilai]
+        A3 -- Ubah --> A5[Memilih baris lalu mengubah nilai]
+        A3 -- Hapus --> A6[Memilih baris lalu konfirmasi hapus]
+        A4 --> A7[Klik Simpan]
+        A5 --> A7
+        A9[Memperbaiki isian] --> A7
+        A11([Selesai])
+    end
+    subgraph Sistem
+        S1{Isian valid dan<br/>tidak duplikat?}
+        S1 -- Tidak --> S2[Menampilkan pesan kesalahan]
+        S1 -- Ya --> S3[Menyimpan ke basis data]
+        S4[Menghapus data]
+        S3 --> S5[Menampilkan notifikasi berhasil]
+        S4 --> S5
+    end
+    A7 --> S1
+    S2 --> A9
+    A6 --> S4
+    S5 --> A11

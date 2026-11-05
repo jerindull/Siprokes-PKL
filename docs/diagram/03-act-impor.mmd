@@ -1,0 +1,30 @@
+flowchart TD
+    subgraph Admin
+        A1([Mulai]) --> A2[Membuka menu Data Kesehatan]
+        A2 --> A3[Klik Import CSV]
+        A3 --> A4[Memilih file CSV]
+        A6[Memeriksa pemetaan kolom] --> A7[Klik Impor]
+        A12[Membaca notifikasi hasil impor]
+        A12 --> A13{Ada baris gagal?}
+        A13 -- Ya --> A14[Mengunduh file baris gagal<br/>dan memperbaiki data]
+        A14 --> A3
+        A13 -- Tidak --> A15([Selesai])
+    end
+    subgraph Sistem
+        S1[Membaca header dan mendeteksi<br/>pemisah kolom , atau ;]
+        S1 --> S2[Mencocokkan kolom otomatis]
+        S3[Membaca baris berikutnya] --> S4{Indikator & puskesmas terdaftar,<br/>tahun dan nilai valid?}
+        S4 -- Tidak --> S5[Menyimpan baris ke daftar gagal<br/>beserta alasan]
+        S4 -- Ya --> S6{Data indikator + puskesmas<br/>+ tahun sudah ada?}
+        S6 -- Ya --> S7[Memperbarui nilai lama]
+        S6 -- Tidak --> S8[Menyimpan data baru]
+        S5 --> S9{Masih ada baris?}
+        S7 --> S9
+        S8 --> S9
+        S9 -- Ya --> S3
+        S9 -- Tidak --> S10[Mengirim notifikasi jumlah<br/>baris berhasil dan gagal]
+    end
+    A4 --> S1
+    S2 --> A6
+    A7 --> S3
+    S10 --> A12

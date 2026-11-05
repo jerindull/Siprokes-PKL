@@ -1,0 +1,286 @@
+menu,sub_menu,nama,satuan,tingkat
+kesehatan_anak,Kelahiran,Lahir Hidup,bayi,puskesmas
+kesehatan_anak,Kelahiran,Lahir Mati,bayi,puskesmas
+kesehatan_anak,Kematian Bayi menurut Jenis Kelamin,Kematian Bayi Laki-Laki,kasus,kota
+kesehatan_anak,Kematian Bayi menurut Jenis Kelamin,Kematian Bayi Perempuan,kasus,kota
+kesehatan_anak,Penyebab Kematian Neonatal (0–28 Hari),Neonatal: BBLR dan Prematuritas,kasus,kota
+kesehatan_anak,Penyebab Kematian Neonatal (0–28 Hari),Neonatal: Asfiksia,kasus,kota
+kesehatan_anak,Penyebab Kematian Neonatal (0–28 Hari),Neonatal: Infeksi,kasus,kota
+kesehatan_anak,Penyebab Kematian Neonatal (0–28 Hari),Neonatal: Kelainan Kongenital/Malformasi,kasus,kota
+kesehatan_anak,Penyebab Kematian Neonatal (0–28 Hari),Neonatal: Kelainan Kardiovaskular dan Respiratori,kasus,kota
+kesehatan_anak,Penyebab Kematian Neonatal (0–28 Hari),Neonatal: Lain-lain,kasus,kota
+kesehatan_anak,Penyebab Kematian Post Neonatal (29 Hari–11 Bulan),Post Neonatal: Kondisi Perinatal,kasus,kota
+kesehatan_anak,Penyebab Kematian Post Neonatal (29 Hari–11 Bulan),Post Neonatal: Pneumonia,kasus,kota
+kesehatan_anak,Penyebab Kematian Post Neonatal (29 Hari–11 Bulan),Post Neonatal: Diare,kasus,kota
+kesehatan_anak,Penyebab Kematian Post Neonatal (29 Hari–11 Bulan),Post Neonatal: Kelainan Kongenital Jantung,kasus,kota
+kesehatan_anak,Penyebab Kematian Post Neonatal (29 Hari–11 Bulan),Post Neonatal: Kelainan Kongenital Lainnya,kasus,kota
+kesehatan_anak,Penyebab Kematian Post Neonatal (29 Hari–11 Bulan),Post Neonatal: Lain-lain,kasus,kota
+kesehatan_anak,Penyebab Kematian Anak Balita (12–59 Bulan),Anak Balita: Diare,kasus,kota
+kesehatan_anak,Penyebab Kematian Anak Balita (12–59 Bulan),Anak Balita: Pneumonia,kasus,kota
+kesehatan_anak,Penyebab Kematian Anak Balita (12–59 Bulan),Anak Balita: Kelainan Kongenital Jantung,kasus,kota
+kesehatan_anak,Penyebab Kematian Anak Balita (12–59 Bulan),Anak Balita: Kelainan Kongenital Lainnya,kasus,kota
+kesehatan_anak,Penyebab Kematian Anak Balita (12–59 Bulan),"Anak Balita: Tenggelam, Cedera, Kecelakaan",kasus,kota
+kesehatan_anak,Penyebab Kematian Anak Balita (12–59 Bulan),Anak Balita: Lain-lain,kasus,kota
+kesehatan_anak,Bayi Baru Lahir,Bayi Berat Badan Lahir Rendah (BBLR),bayi,puskesmas
+kesehatan_anak,Bayi Baru Lahir,Bayi Prematur,bayi,puskesmas
+kesehatan_anak,Bayi Baru Lahir,Bayi Baru Lahir Mendapat IMD,bayi,puskesmas
+kesehatan_anak,Bayi Baru Lahir,Bayi <6 Bulan Mendapat ASI Eksklusif,bayi,puskesmas
+kesehatan_anak,Kunjungan Neonatal,Kunjungan Neonatal Pertama (KN1),bayi,puskesmas
+kesehatan_anak,Kunjungan Neonatal,Kunjungan Neonatal Lengkap,bayi,puskesmas
+kesehatan_anak,Imunisasi Bayi,Imunisasi DPT-HB-Hib3,bayi,puskesmas
+kesehatan_anak,Imunisasi Bayi,Imunisasi Polio 4,bayi,puskesmas
+kesehatan_anak,Imunisasi Bayi,Imunisasi Campak Rubela,bayi,puskesmas
+kesehatan_anak,Imunisasi Bayi,Imunisasi Dasar Lengkap,bayi,puskesmas
+kesehatan_anak,Imunisasi Bayi,Imunisasi Campak Rubela 2,bayi,puskesmas
+kesehatan_anak,Pelayanan Kesehatan Balita,Balita Memiliki Buku KIA,balita,puskesmas
+kesehatan_anak,Pelayanan Kesehatan Balita,Balita Dipantau Pertumbuhan dan Perkembangan,balita,puskesmas
+kesehatan_anak,Pelayanan Kesehatan Balita,Balita Dilayani SDIDTK,balita,puskesmas
+kesehatan_anak,Pelayanan Kesehatan Balita,Balita Dilayani MTBS,balita,puskesmas
+kesehatan_anak,Pemberian Vitamin A,Vitamin A Bayi 6–11 Bulan,anak,puskesmas
+kesehatan_anak,Pemberian Vitamin A,Vitamin A Anak Balita 12–59 Bulan,anak,puskesmas
+kesehatan_anak,Pemberian Vitamin A,Vitamin A Balita 6–59 Bulan,anak,puskesmas
+kesehatan_anak,Status Gizi Balita,Balita Berat Badan Kurang (BB/U),balita,puskesmas
+kesehatan_anak,Status Gizi Balita,Balita Pendek (TB/U),balita,puskesmas
+kesehatan_anak,Status Gizi Balita,Balita Gizi Kurang (BB/TB),balita,puskesmas
+kesehatan_anak,Status Gizi Balita,Balita Gizi Buruk (BB/TB),balita,puskesmas
+kesehatan_anak,Pelayanan Kesehatan Usia Pendidikan,Pelayanan Kesehatan SD/MI,siswa,puskesmas
+kesehatan_anak,Pelayanan Kesehatan Usia Pendidikan,Pelayanan Kesehatan SMP/MTs,siswa,puskesmas
+kesehatan_anak,Pelayanan Kesehatan Usia Pendidikan,Pelayanan Kesehatan SMA/MA,siswa,puskesmas
+kesehatan_ibu,Sasaran Ibu,Jumlah Ibu Hamil,orang,puskesmas
+kesehatan_ibu,Sasaran Ibu,Jumlah Ibu Bersalin,orang,puskesmas
+kesehatan_ibu,"Pelayanan Ibu Hamil, Bersalin, dan Nifas",Ibu Hamil K1,orang,puskesmas
+kesehatan_ibu,"Pelayanan Ibu Hamil, Bersalin, dan Nifas",Ibu Hamil K4,orang,puskesmas
+kesehatan_ibu,"Pelayanan Ibu Hamil, Bersalin, dan Nifas",Ibu Hamil K6,orang,puskesmas
+kesehatan_ibu,"Pelayanan Ibu Hamil, Bersalin, dan Nifas",Persalinan di Fasyankes,orang,puskesmas
+kesehatan_ibu,"Pelayanan Ibu Hamil, Bersalin, dan Nifas",Ibu Nifas KF1,orang,puskesmas
+kesehatan_ibu,"Pelayanan Ibu Hamil, Bersalin, dan Nifas",Ibu Nifas KF Lengkap,orang,puskesmas
+kesehatan_ibu,"Pelayanan Ibu Hamil, Bersalin, dan Nifas",Ibu Nifas Mendapat Vitamin A,orang,puskesmas
+kesehatan_ibu,Imunisasi Td Ibu Hamil,Imunisasi Td1,orang,puskesmas
+kesehatan_ibu,Imunisasi Td Ibu Hamil,Imunisasi Td2,orang,puskesmas
+kesehatan_ibu,Imunisasi Td Ibu Hamil,Imunisasi Td3,orang,puskesmas
+kesehatan_ibu,Imunisasi Td Ibu Hamil,Imunisasi Td4,orang,puskesmas
+kesehatan_ibu,Imunisasi Td Ibu Hamil,Imunisasi Td5,orang,puskesmas
+kesehatan_ibu,Imunisasi Td Ibu Hamil,Imunisasi Td2+,orang,puskesmas
+kesehatan_ibu,Tablet Tambah Darah (TTD),Ibu Hamil Mendapat TTD,orang,puskesmas
+kesehatan_ibu,Tablet Tambah Darah (TTD),Ibu Hamil Mengonsumsi TTD,orang,puskesmas
+kesehatan_ibu,Penanganan Komplikasi Kebidanan,Perkiraan Ibu Hamil dengan Komplikasi,orang,puskesmas
+kesehatan_ibu,Penanganan Komplikasi Kebidanan,Ibu Hamil dengan Komplikasi Ditangani,orang,puskesmas
+kesehatan_ibu,Jenis Komplikasi Kebidanan,Komplikasi KEK,kasus,puskesmas
+kesehatan_ibu,Jenis Komplikasi Kebidanan,Komplikasi Anemia,kasus,puskesmas
+kesehatan_ibu,Jenis Komplikasi Kebidanan,Komplikasi Perdarahan,kasus,puskesmas
+kesehatan_ibu,Jenis Komplikasi Kebidanan,Komplikasi Tuberkulosis,kasus,puskesmas
+kesehatan_ibu,Jenis Komplikasi Kebidanan,Komplikasi Malaria,kasus,puskesmas
+kesehatan_ibu,Jenis Komplikasi Kebidanan,Komplikasi Infeksi,kasus,puskesmas
+kesehatan_ibu,Jenis Komplikasi Kebidanan,Komplikasi Preeklamsia/Eklamsia,kasus,puskesmas
+kesehatan_ibu,Jenis Komplikasi Kebidanan,Komplikasi Diabetes Melitus,kasus,puskesmas
+kesehatan_ibu,Jenis Komplikasi Kebidanan,Komplikasi Penyakit Jantung,kasus,puskesmas
+kesehatan_ibu,Jenis Komplikasi Kebidanan,Komplikasi COVID-19,kasus,puskesmas
+kesehatan_ibu,Jenis Komplikasi Kebidanan,Komplikasi Penyebab Lainnya,kasus,puskesmas
+kesehatan_ibu,Kematian Ibu,Kematian Ibu Hamil,kasus,puskesmas
+kesehatan_ibu,Kematian Ibu,Kematian Ibu Nifas,kasus,puskesmas
+kesehatan_ibu,Penyebab Kematian Ibu,Penyebab: Perdarahan,kasus,kota
+kesehatan_ibu,Penyebab Kematian Ibu,Penyebab: Gangguan Hipertensi,kasus,kota
+kesehatan_ibu,Penyebab Kematian Ibu,Penyebab: Infeksi,kasus,kota
+kesehatan_ibu,Penyebab Kematian Ibu,Penyebab: Kelainan Jantung dan Pembuluh Darah,kasus,kota
+kesehatan_ibu,Penyebab Kematian Ibu,Penyebab: Gangguan Autoimun,kasus,kota
+kesehatan_ibu,Penyebab Kematian Ibu,Penyebab: Komplikasi Pasca Keguguran,kasus,kota
+kesehatan_ibu,Penyebab Kematian Ibu,Penyebab: Lain-lain,kasus,kota
+kesehatan_ibu,KB Pasca Persalinan,KB Pasca Persalinan Kondom,peserta,puskesmas
+kesehatan_ibu,KB Pasca Persalinan,KB Pasca Persalinan Suntik,peserta,puskesmas
+kesehatan_ibu,KB Pasca Persalinan,KB Pasca Persalinan Pil,peserta,puskesmas
+kesehatan_ibu,KB Pasca Persalinan,KB Pasca Persalinan AKDR,peserta,puskesmas
+kesehatan_ibu,KB Pasca Persalinan,KB Pasca Persalinan MOP,peserta,puskesmas
+kesehatan_ibu,KB Pasca Persalinan,KB Pasca Persalinan MOW,peserta,puskesmas
+kesehatan_ibu,KB Pasca Persalinan,KB Pasca Persalinan Implan,peserta,puskesmas
+kesehatan_ibu,KB Pasca Persalinan,KB Pasca Persalinan MAL,peserta,puskesmas
+kesehatan_ibu,KB Aktif Metode Modern,KB Aktif Kondom,peserta,puskesmas
+kesehatan_ibu,KB Aktif Metode Modern,KB Aktif Suntik,peserta,puskesmas
+kesehatan_ibu,KB Aktif Metode Modern,KB Aktif Pil,peserta,puskesmas
+kesehatan_ibu,KB Aktif Metode Modern,KB Aktif AKDR,peserta,puskesmas
+kesehatan_ibu,KB Aktif Metode Modern,KB Aktif MOP,peserta,puskesmas
+kesehatan_ibu,KB Aktif Metode Modern,KB Aktif MOW,peserta,puskesmas
+kesehatan_ibu,KB Aktif Metode Modern,KB Aktif Implan,peserta,puskesmas
+kesehatan_ibu,KB Aktif Metode Modern,KB Aktif MAL,peserta,puskesmas
+kesehatan_ibu,Masalah Peserta KB Aktif,KB Aktif Mengalami Efek Samping,peserta,puskesmas
+kesehatan_ibu,Masalah Peserta KB Aktif,KB Aktif Mengalami Kegagalan,peserta,puskesmas
+usia_produktif_lanjut,Usia Produktif,Penduduk Usia Produktif (15–59 Tahun),orang,puskesmas
+usia_produktif_lanjut,Usia Produktif,Usia Produktif Mendapat Skrining Kesehatan,orang,puskesmas
+usia_produktif_lanjut,Usia Produktif,Usia Produktif Berisiko,orang,puskesmas
+usia_produktif_lanjut,Usia Lanjut,Penduduk Usia Lanjut (60+ Tahun),orang,puskesmas
+usia_produktif_lanjut,Usia Lanjut,Usia Lanjut Mendapat Skrining Kesehatan,orang,puskesmas
+usia_produktif_lanjut,Calon Pengantin (Catin),Catin Terdaftar di KUA/Lembaga Lain,orang,puskesmas
+usia_produktif_lanjut,Calon Pengantin (Catin),Catin Mendapat Layanan Kesehatan,orang,puskesmas
+usia_produktif_lanjut,Calon Pengantin (Catin),Catin Perempuan Anemia,orang,puskesmas
+usia_produktif_lanjut,Calon Pengantin (Catin),Catin Perempuan Kurang Gizi,orang,puskesmas
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Rumah Sakit Umum,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Rumah Sakit Khusus,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Puskesmas Rawat Inap,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Puskesmas Non Rawat Inap,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Puskesmas Pembantu,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Klinik Pratama,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Klinik Utama,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Tempat Praktik Mandiri Dokter,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Tempat Praktik Mandiri Dokter Gigi,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Tempat Praktik Mandiri Dokter Spesialis,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Tempat Praktik Mandiri Bidan,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Tempat Praktik Mandiri Perawat,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Panti Sehat,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Unit Transfusi Darah,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Laboratorium Kesehatan,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Usaha Kecil/Mikro Obat Tradisional (UKOT/UMOT),unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Produksi Perbekalan Kesehatan Rumah Tangga (PKRT),unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Apotek,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Toko Obat,unit,kota
+sarana_kesehatan,Jumlah Fasilitas Kesehatan,Toko Alkes,unit,kota
+sarana_kesehatan,Kunjungan Fasilitas Kesehatan,Kunjungan Rawat Jalan,kunjungan,kota
+sarana_kesehatan,Kunjungan Puskesmas,Kunjungan Rawat Jalan Puskesmas,kunjungan,puskesmas
+sarana_kesehatan,Kunjungan Fasilitas Kesehatan,Kunjungan Rawat Inap,kunjungan,kota
+sarana_kesehatan,Kunjungan Puskesmas,Kunjungan Rawat Inap Puskesmas,kunjungan,puskesmas
+sarana_kesehatan,Posyandu dan Posbindu,Posyandu Aktif,unit,puskesmas
+sarana_kesehatan,Posyandu dan Posbindu,Posbindu PTM,unit,puskesmas
+pembiayaan_kesehatan,Alokasi Anggaran menurut Sumber,Anggaran APBD Kab/Kota,rupiah,kota
+pembiayaan_kesehatan,Alokasi Anggaran menurut Jenis Belanja,Belanja Operasi,rupiah,kota
+pembiayaan_kesehatan,Alokasi Anggaran menurut Jenis Belanja,Belanja Modal,rupiah,kota
+pembiayaan_kesehatan,Alokasi Anggaran menurut Sumber,Anggaran APBD Provinsi,rupiah,kota
+pembiayaan_kesehatan,Alokasi Anggaran menurut Sumber,Anggaran APBN,rupiah,kota
+pembiayaan_kesehatan,Alokasi Anggaran menurut Jenis Belanja,Belanja Pegawai,rupiah,kota
+pembiayaan_kesehatan,Alokasi Anggaran menurut Jenis Belanja,Belanja Barang dan Jasa,rupiah,kota
+pembiayaan_kesehatan,Alokasi Anggaran menurut Jenis Belanja,"Lain-lain (DAK, DAU, DIF)",rupiah,kota
+pembiayaan_kesehatan,Kepesertaan JKN,Peserta PBI APBN,jiwa,kota
+pembiayaan_kesehatan,Kepesertaan JKN,Peserta PBI APBD,jiwa,kota
+pembiayaan_kesehatan,Kepesertaan JKN,Peserta Non PBI PPU,jiwa,kota
+pembiayaan_kesehatan,Kepesertaan JKN,Peserta Non PBI PBPU,jiwa,kota
+pembiayaan_kesehatan,Kepesertaan JKN,Peserta Non PBI BP,jiwa,kota
+gambaran_umum,Wilayah dan Penduduk,Luas Wilayah,km²,kota
+gambaran_umum,Wilayah dan Penduduk,Jumlah Kelurahan,kelurahan,kota
+gambaran_umum,Wilayah dan Penduduk,Jumlah Penduduk,jiwa,kota
+gambaran_umum,Wilayah dan Penduduk,Jumlah Rumah Tangga,rumah tangga,kota
+gambaran_umum,Wilayah dan Penduduk,Kepadatan Penduduk,jiwa/km²,kota
+gambaran_umum,Wilayah dan Penduduk,Rata-Rata Jiwa per Rumah Tangga,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Semarang Tengah,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Semarang Utara,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Semarang Timur,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Semarang Selatan,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Semarang Barat,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Gayamsari,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Candisari,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Gajahmungkur,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Genuk,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Pedurungan,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Tembalang,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Banyumanik,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Gunungpati,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Mijen,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Ngaliyan,jiwa,kota
+gambaran_umum,Jumlah Penduduk menurut Kecamatan,Kecamatan Tugu,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 0–4 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 5–9 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 10–14 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 15–19 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 20–24 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 25–29 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 30–34 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 35–39 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 40–44 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 45–49 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 50–54 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 55–59 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 60–64 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 65–69 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 70–74 Tahun,jiwa,kota
+gambaran_umum,Penduduk Laki-Laki menurut Kelompok Umur,Laki-Laki 75+ Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 0–4 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 5–9 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 10–14 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 15–19 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 20–24 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 25–29 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 30–34 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 35–39 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 40–44 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 45–49 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 50–54 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 55–59 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 60–64 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 65–69 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 70–74 Tahun,jiwa,kota
+gambaran_umum,Penduduk Perempuan menurut Kelompok Umur,Perempuan 75+ Tahun,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Laki-Laki,Laki-Laki: SD/MI,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Laki-Laki,Laki-Laki: SMP/MTs,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Laki-Laki,Laki-Laki: SMA/MA,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Laki-Laki,Laki-Laki: Diploma I/Diploma II,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Laki-Laki,Laki-Laki: Akademi/Diploma III,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Laki-Laki,Laki-Laki: S1/Diploma IV,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Laki-Laki,Laki-Laki: S2/S3 (Master/Doktor),jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Perempuan,Perempuan: SD/MI,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Perempuan,Perempuan: SMP/MTs,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Perempuan,Perempuan: SMA/MA,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Perempuan,Perempuan: Diploma I/Diploma II,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Perempuan,Perempuan: Akademi/Diploma III,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Perempuan,Perempuan: S1/Diploma IV,jiwa,kota
+gambaran_umum,Pendidikan Tertinggi Penduduk Perempuan,Perempuan: S2/S3 (Master/Doktor),jiwa,kota
+kesehatan_lingkungan,Akses Sanitasi,KK dengan Akses Fasilitas Sanitasi,KK,puskesmas
+kesehatan_lingkungan,Sanitasi Total Berbasis Masyarakat (STBM),KK Stop Buang Air Besar Sembarangan (SBS),KK,puskesmas
+kesehatan_lingkungan,Sanitasi Total Berbasis Masyarakat (STBM),KK Cuci Tangan Pakai Sabun (CTPS),KK,puskesmas
+kesehatan_lingkungan,Sanitasi Total Berbasis Masyarakat (STBM),KK Pengelolaan Air Minum dan Makanan RT (PAMMRT),KK,puskesmas
+kesehatan_lingkungan,Sanitasi Total Berbasis Masyarakat (STBM),KK Pengelolaan Sampah RT (PSRT),KK,puskesmas
+kesehatan_lingkungan,Sanitasi Total Berbasis Masyarakat (STBM),KK Pengelolaan Limbah Cair RT (PALDRT),KK,puskesmas
+kesehatan_lingkungan,Sanitasi Total Berbasis Masyarakat (STBM),Kelurahan 5 Pilar STBM,kelurahan,puskesmas
+pengendalian_penyakit,Kasus Tuberkulosis (Semua Kasus),Kasus TBC Laki-Laki,kasus,puskesmas
+pengendalian_penyakit,Kasus Tuberkulosis (Semua Kasus),Kasus TBC Perempuan,kasus,puskesmas
+pengendalian_penyakit,Keberhasilan Pengobatan Tuberkulosis,TBC Berhasil Diobati Laki-Laki,kasus,puskesmas
+pengendalian_penyakit,Keberhasilan Pengobatan Tuberkulosis,TBC Berhasil Diobati Perempuan,kasus,puskesmas
+pengendalian_penyakit,Penemuan Kasus Pneumonia,Pneumonia Laki-Laki,kasus,puskesmas
+pengendalian_penyakit,Penemuan Kasus Pneumonia,Pneumonia Perempuan,kasus,puskesmas
+pengendalian_penyakit,Penemuan Kasus Pneumonia,Pneumonia Berat Laki-Laki,kasus,puskesmas
+pengendalian_penyakit,Penemuan Kasus Pneumonia,Pneumonia Berat Perempuan,kasus,puskesmas
+pengendalian_penyakit,Penderita Diare yang Dilayani,Diare Semua Umur Dilayani,penderita,puskesmas
+pengendalian_penyakit,Penderita Diare yang Dilayani,Diare Balita Dilayani,penderita,puskesmas
+pengendalian_penyakit,Penderita Diare yang Dilayani,Diare Semua Umur Mendapat Oralit,penderita,puskesmas
+pengendalian_penyakit,Penderita Diare yang Dilayani,Diare Balita Mendapat Oralit,penderita,puskesmas
+pengendalian_penyakit,Kasus Baru Kusta,Kasus Baru Kusta Laki-Laki,kasus,puskesmas
+pengendalian_penyakit,Kasus Baru Kusta,Kasus Baru Kusta Perempuan,kasus,puskesmas
+pengendalian_penyakit,Penderita Kusta Selesai Berobat (RFT),Kusta PB Selesai Berobat,penderita,puskesmas
+pengendalian_penyakit,Penderita Kusta Selesai Berobat (RFT),Kusta MB Selesai Berobat,penderita,puskesmas
+pengendalian_penyakit,Kasus HIV pada Laki-Laki menurut Kelompok Umur,HIV Laki-Laki ≤4 Tahun,kasus,kota
+pengendalian_penyakit,Kasus HIV pada Laki-Laki menurut Kelompok Umur,HIV Laki-Laki 5–14 Tahun,kasus,kota
+pengendalian_penyakit,Kasus HIV pada Laki-Laki menurut Kelompok Umur,HIV Laki-Laki 15–19 Tahun,kasus,kota
+pengendalian_penyakit,Kasus HIV pada Laki-Laki menurut Kelompok Umur,HIV Laki-Laki 20–24 Tahun,kasus,kota
+pengendalian_penyakit,Kasus HIV pada Laki-Laki menurut Kelompok Umur,HIV Laki-Laki 25–49 Tahun,kasus,kota
+pengendalian_penyakit,Kasus HIV pada Laki-Laki menurut Kelompok Umur,HIV Laki-Laki ≥50 Tahun,kasus,kota
+pengendalian_penyakit,Kasus HIV pada Perempuan menurut Kelompok Umur,HIV Perempuan ≤4 Tahun,kasus,kota
+pengendalian_penyakit,Kasus HIV pada Perempuan menurut Kelompok Umur,HIV Perempuan 5–14 Tahun,kasus,kota
+pengendalian_penyakit,Kasus HIV pada Perempuan menurut Kelompok Umur,HIV Perempuan 15–19 Tahun,kasus,kota
+pengendalian_penyakit,Kasus HIV pada Perempuan menurut Kelompok Umur,HIV Perempuan 20–24 Tahun,kasus,kota
+pengendalian_penyakit,Kasus HIV pada Perempuan menurut Kelompok Umur,HIV Perempuan 25–49 Tahun,kasus,kota
+pengendalian_penyakit,Kasus HIV pada Perempuan menurut Kelompok Umur,HIV Perempuan ≥50 Tahun,kasus,kota
+pengendalian_penyakit,Pemeriksaan Hepatitis pada Ibu Hamil,Ibu Hamil Diperiksa Hepatitis,orang,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Dokter,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Dokter Gigi,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Tenaga Keperawatan,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Tenaga Kebidanan,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Tenaga Kesehatan Masyarakat,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Tenaga Kesehatan Lingkungan,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Tenaga Gizi,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Ahli Teknologi Laboratorium Medik,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Tenaga Teknik Biomedika Lainnya,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Keterapian Fisik,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Keteknisian Medis,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Tenaga Teknis Kefarmasian,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Puskesmas,Apoteker,tenaga,puskesmas
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Dokter Spesialis di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Dokter di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Dokter Gigi di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Dokter Gigi Spesialis di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Tenaga Keperawatan di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Tenaga Kebidanan di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Tenaga Kesehatan Masyarakat di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Tenaga Kesehatan Lingkungan di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Tenaga Gizi di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Ahli Teknologi Laboratorium Medik di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Tenaga Teknik Biomedika Lainnya di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Keterapian Fisik di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Keteknisian Medis di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Tenaga Teknis Kefarmasian di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Apoteker di Rumah Sakit,tenaga,kota
+sdm_kesehatan,Tenaga Kesehatan di Rumah Sakit,Tenaga Psikologi Klinis di Rumah Sakit,tenaga,kota

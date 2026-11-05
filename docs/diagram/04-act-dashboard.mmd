@@ -1,0 +1,19 @@
+flowchart TD
+    subgraph Pengunjung
+        P1([Mulai]) --> P2[Membuka halaman SIPROKES]
+        P4[Melihat kartu angka, grafik,<br/>dan perubahan dari tahun lalu]
+        P4 --> P5{Ingin melihat data lain?}
+        P5 -- Ganti tahun/menu --> P6[Memilih tahun atau menu]
+        P5 -- Pilih indikator puskesmas --> P7[Memilih indikator pada<br/>grafik per puskesmas]
+        P5 -- Tidak --> P8([Selesai])
+    end
+    subgraph Sistem
+        S1[Mengambil tahun terbaru<br/>dan menu pertama]
+        S1 --> S2[Menjumlahkan nilai per indikator<br/>untuk tahun dipilih dan tahun lalu]
+        S2 --> S3[Menghitung persentase perubahan<br/>dan total per kelompok]
+        S3 --> S4[Menyusun grafik batang/donat<br/>dan grafik per puskesmas]
+    end
+    P2 --> S1
+    S4 --> P4
+    P6 --> S2
+    P7 --> S2

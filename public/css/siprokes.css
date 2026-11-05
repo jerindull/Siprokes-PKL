@@ -1,0 +1,137 @@
+/* =========================================================
+   SIPROKES – tampilan dashboard publik
+   CSS biasa tanpa framework, jadi tidak perlu npm / build
+   dan tetap jalan tanpa internet.
+   ========================================================= */
+:root {
+    --merah: #dc2626;
+    --merah-tua: #b91c1c;
+    --abu-batang: #cbd5e1;
+    --teks: #0f172a;
+    --teks-2: #475569;
+    --teks-3: #94a3b8;
+    --garis: #e2e8f0;
+    --latar: #f8fafc;
+    --kartu: #ffffff;
+    --radius: 16px;
+    --bayang: 0 1px 2px rgba(15, 23, 42, .06);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--latar);
+    color: var(--teks);
+    font-size: 15px;
+    line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+.wadah { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.angka { font-variant-numeric: tabular-nums; }
+
+/* ---------- Header ---------- */
+.header { background: linear-gradient(100deg, #b91c1c, #dc2626 55%, #f43f5e); color: #fff; padding: 22px 0 88px; }
+.header-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-ikon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); display: grid; place-items: center; font-size: 26px; font-weight: 700; line-height: 1; }
+.logo-nama { display: block; font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
+.logo-sub { display: block; font-size: 12px; color: #fee2e2; }
+.header-kanan { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.header-kanan label { font-size: 13px; color: #fee2e2; }
+.pilih { appearance: auto; border: 1px solid var(--garis); background: #fff; color: var(--teks); border-radius: 10px; padding: 7px 10px; font: inherit; font-size: 14px; font-weight: 600; }
+.tombol-terang { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.14); padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; }
+.tombol-terang:hover { background: rgba(255,255,255,.24); }
+.judul { margin: 30px 0 4px; font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -.02em; }
+.sub-judul { margin: 0; font-size: 14px; color: #fee2e2; }
+
+/* ---------- Tab menu ---------- */
+.utama { margin-top: -56px; padding-bottom: 64px; }
+.tab { display: flex; gap: 6px; overflow-x: auto; background: var(--kartu); padding: 8px; border-radius: var(--radius); border: 1px solid var(--garis); box-shadow: 0 4px 16px rgba(15,23,42,.06); }
+.tab a { display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 10px 16px; border-radius: 11px; font-weight: 600; font-size: 14px; color: var(--teks-2); }
+.tab a:hover { background: #f1f5f9; }
+.tab a.aktif { background: var(--merah); color: #fff; }
+.tab svg { width: 20px; height: 20px; }
+
+.catatan { margin-top: 16px; border: 1px solid #fde68a; background: #fffbeb; color: #92400e; border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+
+/* ---------- Bagian & kartu ---------- */
+.bagian { margin-top: 32px; }
+.bagian-kepala { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.bagian-kepala h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.ket { font-size: 12px; color: var(--teks-3); }
+.kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--radius); box-shadow: var(--bayang); padding: 18px; }
+.kisi-kpi { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.kpi-nama { margin: 0; min-height: 38px; font-size: 12.5px; font-weight: 500; color: var(--teks-2); line-height: 1.4; }
+.kpi-nilai { margin: 6px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.kpi-satuan { margin: 0; font-size: 12px; color: var(--teks-3); }
+.ubah { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--teks-2); }
+.ubah.kosong { font-weight: 400; color: var(--teks-3); }
+
+.kisi-total { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .kisi-total { grid-template-columns: 1fr 2fr; } }
+.total-label { margin: 0; font-size: 14px; font-weight: 500; color: var(--teks-2); }
+.total-nilai { margin: 6px 0 2px; font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+.rincian { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid #f1f5f9; display: grid; gap: 8px; font-size: 14px; }
+.rincian li { display: flex; justify-content: space-between; gap: 12px; }
+.rincian span:first-child { color: var(--teks-2); }
+.rincian span:last-child { font-weight: 600; }
+.grafik-judul { margin: 0 0 14px; font-size: 14px; font-weight: 600; color: var(--teks); }
+
+/* ---------- Grafik batang (HTML/CSS) ---------- */
+.legenda { display: flex; gap: 16px; justify-content: flex-end; font-size: 12px; color: var(--teks-2); margin-bottom: 10px; }
+.legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.batang-daftar { display: grid; gap: 9px; }
+.batang-baris { display: grid; grid-template-columns: minmax(110px, 190px) 1fr; gap: 12px; align-items: center; }
+.batang-label { font-size: 13px; color: var(--teks-2); text-align: right; line-height: 1.25; }
+.batang-isi { display: grid; gap: 3px; }
+.batang-isi div { display: flex; align-items: center; gap: 8px; min-height: 12px; }
+.batang { height: 12px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.batang.ini { background: var(--merah); }
+.batang.lalu { background: var(--abu-batang); height: 7px; }
+.batang-angka { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.batang-isi .lalu + .batang-angka { font-weight: 400; color: var(--teks-3); font-size: 11px; }
+@media (max-width: 560px) {
+    .batang-baris { grid-template-columns: 1fr; gap: 4px; }
+    .batang-label { text-align: left; }
+}
+
+/* ---------- Grafik donat (conic-gradient) ---------- */
+.donat-wadah { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+.donat { width: 200px; height: 200px; border-radius: 50%; position: relative; flex: none; }
+.donat::after { content: ""; position: absolute; inset: 26%; background: var(--kartu); border-radius: 50%; }
+.donat-legenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; flex: 1; min-width: 220px; }
+.donat-legenda li { display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; }
+.donat-legenda i { width: 12px; height: 12px; border-radius: 3px; }
+.donat-legenda b { font-weight: 700; }
+
+/* ---------- Per puskesmas ---------- */
+.puskesmas-kepala { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+.puskesmas-kepala h2 { margin: 0; font-size: 18px; }
+.puskesmas-kepala p { margin: 2px 0 0; font-size: 13px; color: var(--teks-2); }
+.puskesmas-kepala form { display: flex; align-items: center; gap: 8px; }
+.puskesmas-kepala label { font-size: 13px; color: var(--teks-2); }
+.puskesmas-kepala .pilih { max-width: 300px; }
+details { margin-top: 18px; border-top: 1px solid #f1f5f9; padding-top: 14px; }
+summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--merah); }
+.tabel-wadah { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--teks-3); padding: 8px 10px 8px 0; border-bottom: 1px solid var(--garis); }
+td { padding: 7px 10px 7px 0; border-bottom: 1px solid #f1f5f9; }
+.kanan { text-align: right; }
+.redup { color: var(--teks-3); }
+.tebal { font-weight: 600; }
+
+.kosong-besar { margin-top: 24px; text-align: center; color: var(--teks-2); padding: 40px; }
+.footer { border-top: 1px solid var(--garis); background: #fff; padding: 22px 0; text-align: center; font-size: 12px; color: var(--teks-3); }
+
+/* Layar ponsel: pilihan indikator per puskesmas mengikuti lebar layar (tidak melebar ke samping) */
+@media (max-width: 560px) {
+    .puskesmas-kepala form { width: 100%; }
+    .puskesmas-kepala .pilih { flex: 1; min-width: 0; max-width: none; width: 100%; }
+}
+
+/* Sembilan menu: di layar lebar tab turun ke baris berikutnya, di ponsel tetap digeser ke samping */
+@media (min-width: 900px) {
+    .tab { flex-wrap: wrap; overflow-x: visible; }
+}
