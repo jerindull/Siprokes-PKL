@@ -4,8 +4,14 @@
    dan tetap jalan tanpa internet.
    ========================================================= */
 :root {
+    /* Warna tema: berubah sesuai menu (lihat bagian "Tema warna per menu" di bawah) */
     --merah: #dc2626;
     --merah-tua: #b91c1c;
+    --tema-terang: #f43f5e;
+    --tema-muda: #fee2e2;
+    --tema-pucat: #fef2f2;
+    --tema-garis: #fecaca;
+    --tema-gelap: #991b1b;
     --abu-batang: #cbd5e1;
     --teks: #0f172a;
     --teks-2: #475569;
@@ -31,19 +37,19 @@ a { color: inherit; text-decoration: none; }
 .angka { font-variant-numeric: tabular-nums; }
 
 /* ---------- Header ---------- */
-.header { background: linear-gradient(100deg, #b91c1c, #dc2626 55%, #f43f5e); color: #fff; padding: 22px 0 88px; }
+.header { background: linear-gradient(100deg, var(--merah-tua), var(--merah) 55%, var(--tema-terang)); transition: background .3s; color: #fff; padding: 22px 0 88px; }
 .header-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: flex; align-items: center; gap: 12px; }
 .logo-ikon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); display: grid; place-items: center; font-size: 26px; font-weight: 700; line-height: 1; }
 .logo-nama { display: block; font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
-.logo-sub { display: block; font-size: 12px; color: #fee2e2; }
+.logo-sub { display: block; font-size: 12px; color: var(--tema-muda); }
 .header-kanan { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.header-kanan label { font-size: 13px; color: #fee2e2; }
+.header-kanan label { font-size: 13px; color: var(--tema-muda); }
 .pilih { appearance: auto; border: 1px solid var(--garis); background: #fff; color: var(--teks); border-radius: 10px; padding: 7px 10px; font: inherit; font-size: 14px; font-weight: 600; }
 .tombol-terang { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.14); padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; }
 .tombol-terang:hover { background: rgba(255,255,255,.24); }
 .judul { margin: 30px 0 4px; font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -.02em; }
-.sub-judul { margin: 0; font-size: 14px; color: #fee2e2; }
+.sub-judul { margin: 0; font-size: 14px; color: var(--tema-muda); }
 
 /* ---------- Tab menu ---------- */
 .utama { margin-top: -56px; padding-bottom: 64px; }
@@ -54,6 +60,24 @@ a { color: inherit; text-decoration: none; }
 .tab svg { width: 20px; height: 20px; }
 
 .catatan { margin-top: 16px; border: 1px solid #fde68a; background: #fffbeb; color: #92400e; border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+
+/* ---------- Tema warna per menu ----------
+   Setiap menu punya warna sendiri. Atribut data-tema="<kode menu>" dipasang di <body>
+   (dashboard) atau di bagian/tombol tertentu (profil puskesmas). */
+[data-tema="gambaran_umum"]         { --merah:#dc2626; --merah-tua:#b91c1c; --tema-terang:#f43f5e; --tema-muda:#fee2e2; --tema-pucat:#fef2f2; --tema-garis:#fecaca; --tema-gelap:#991b1b; }
+[data-tema="kesehatan_anak"]        { --merah:#0284c7; --merah-tua:#0369a1; --tema-terang:#38bdf8; --tema-muda:#e0f2fe; --tema-pucat:#f0f9ff; --tema-garis:#bae6fd; --tema-gelap:#075985; }
+[data-tema="kesehatan_ibu"]         { --merah:#db2777; --merah-tua:#be185d; --tema-terang:#f472b6; --tema-muda:#fce7f3; --tema-pucat:#fdf2f8; --tema-garis:#fbcfe8; --tema-gelap:#9d174d; }
+[data-tema="usia_produktif_lanjut"] { --merah:#ea580c; --merah-tua:#c2410c; --tema-terang:#fb923c; --tema-muda:#ffedd5; --tema-pucat:#fff7ed; --tema-garis:#fed7aa; --tema-gelap:#9a3412; }
+[data-tema="pengendalian_penyakit"] { --merah:#7c3aed; --merah-tua:#6d28d9; --tema-terang:#a78bfa; --tema-muda:#ede9fe; --tema-pucat:#f5f3ff; --tema-garis:#ddd6fe; --tema-gelap:#5b21b6; }
+[data-tema="kesehatan_lingkungan"]  { --merah:#16a34a; --merah-tua:#15803d; --tema-terang:#4ade80; --tema-muda:#dcfce7; --tema-pucat:#f0fdf4; --tema-garis:#bbf7d0; --tema-gelap:#166534; }
+[data-tema="sarana_kesehatan"]      { --merah:#0d9488; --merah-tua:#0f766e; --tema-terang:#2dd4bf; --tema-muda:#ccfbf1; --tema-pucat:#f0fdfa; --tema-garis:#99f6e4; --tema-gelap:#115e59; }
+[data-tema="sdm_kesehatan"]         { --merah:#4f46e5; --merah-tua:#4338ca; --tema-terang:#818cf8; --tema-muda:#e0e7ff; --tema-pucat:#eef2ff; --tema-garis:#c7d2fe; --tema-gelap:#3730a3; }
+[data-tema="pembiayaan_kesehatan"]  { --merah:#b45309; --merah-tua:#92400e; --tema-terang:#f59e0b; --tema-muda:#fef3c7; --tema-pucat:#fffbeb; --tema-garis:#fde68a; --tema-gelap:#78350f; }
+/* Ikon di tombol menu memakai warna menunya, supaya pengunjung langsung tahu warnanya */
+.tab a[data-tema] svg { color: var(--merah); }
+.tab a[data-tema].aktif svg { color: #fff; }
+.tab a[data-tema]:hover { background: var(--tema-pucat); color: var(--tema-gelap); }
+.tab a[data-tema].aktif:hover { background: var(--merah); color: #fff; }
 
 /* ---------- Bagian & kartu ---------- */
 .bagian { margin-top: 32px; }
@@ -141,7 +165,7 @@ td { padding: 7px 10px 7px 0; border-bottom: 1px solid #f1f5f9; }
 .tautan:hover { text-decoration: underline; }
 .footer a { color: var(--teks-2); }
 .footer a:hover { color: var(--merah); }
-.kembali { display: inline-block; margin-top: 24px; font-size: 13px; color: #fee2e2; }
+.kembali { display: inline-block; margin-top: 24px; font-size: 13px; color: var(--tema-muda); }
 .kembali:hover { color: #fff; }
 .kembali + .judul { margin-top: 6px; }
 
@@ -151,7 +175,7 @@ td { padding: 7px 10px 7px 0; border-bottom: 1px solid #f1f5f9; }
 .cari-puskesmas input { width: 100%; max-width: 420px; font-weight: 500; padding: 9px 12px; }
 .kisi-puskesmas { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .kartu-puskesmas { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; transition: border-color .15s, box-shadow .15s; }
-.kartu-puskesmas:hover { border-color: #fca5a5; box-shadow: 0 4px 14px rgba(220, 38, 38, .1); }
+.kartu-puskesmas:hover { border-color: var(--tema-garis); box-shadow: 0 4px 14px rgba(15, 23, 42, .08); }
 .kartu-puskesmas-nama { font-weight: 700; font-size: 15px; }
 
 /* ---------- Profil puskesmas ---------- */
@@ -161,7 +185,7 @@ td { padding: 7px 10px 7px 0; border-bottom: 1px solid #f1f5f9; }
 .kisi-sorotan .ket { margin: 0 0 12px; }
 .sorotan-catatan { grid-column: 1 / -1; margin: -4px 0 0 !important; }
 .cip { display: inline-flex; align-items: baseline; gap: 6px; margin: 0 6px 8px 0; padding: 5px 10px; border-radius: 999px; font-size: 13px; border: 1px solid; }
-.cip-tinggi { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.cip-tinggi { background: var(--tema-pucat); border-color: var(--tema-garis); color: var(--tema-gelap); }
 .cip-rendah { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
 .cip:hover { filter: brightness(.97); }
 .judul-menu h2 { display: flex; align-items: center; gap: 8px; }

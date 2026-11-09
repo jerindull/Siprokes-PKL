@@ -7,6 +7,7 @@
 @endphp
 
 @section('judul', 'Profil Kesehatan Kota Semarang ' . $tahun)
+@section('tema', $menu)
 
 @section('header-kanan')
     <form method="GET" class="header-kanan">
@@ -38,7 +39,7 @@
 @section('isi')
     <nav class="tab">
         @foreach(Indikator::MENU as $kode => $label)
-            <a href="{{ route('dashboard', ['menu' => $kode, 'tahun' => $tahun]) }}" class="{{ $menu === $kode ? 'aktif' : '' }}">
+            <a href="{{ route('dashboard', ['menu' => $kode, 'tahun' => $tahun]) }}" class="{{ $menu === $kode ? 'aktif' : '' }}" data-tema="{{ $kode }}">
                 {!! IkonMenu::svg($kode) !!}
                 {{ $label }}
             </a>

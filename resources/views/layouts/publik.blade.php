@@ -11,9 +11,9 @@
     {{-- Font dari Google (opsional). Kalau offline, otomatis memakai font bawaan sistem. --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/siprokes.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/siprokes.css') }}?v=5">
 </head>
-<body class="{{ request('mode') === 'expo' ? 'mode-expo' : '' }}">
+<body class="{{ request('mode') === 'expo' ? 'mode-expo' : '' }}" data-tema="@yield('tema', 'gambaran_umum')">
 
 <header class="header">
     <div class="wadah">
@@ -35,12 +35,6 @@
 </header>
 
 <main class="wadah utama">
-    @if(config('app.data_contoh'))
-        <div class="catatan">
-            <strong>Data contoh.</strong> Angka pada dashboard ini adalah data dummy untuk demonstrasi, bukan data resmi Dinas Kesehatan Kota Semarang.
-        </div>
-    @endif
-
     @yield('isi')
 </main>
 

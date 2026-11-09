@@ -37,7 +37,7 @@
     {{-- Lompat ke menu --}}
     <nav class="tab">
         @foreach($perMenu as $menu => $kelompok)
-            <a href="#{{ $menu }}">{!! IkonMenu::svg($menu) !!} {{ Indikator::MENU[$menu] }}</a>
+            <a href="#{{ $menu }}" data-tema="{{ $menu }}">{!! IkonMenu::svg($menu) !!} {{ Indikator::MENU[$menu] }}</a>
         @endforeach
     </nav>
 
@@ -109,7 +109,7 @@
 
     {{-- Rincian per menu --}}
     @foreach($perMenu as $menu => $kelompok)
-        <section class="bagian" id="{{ $menu }}">
+        <section class="bagian" id="{{ $menu }}" data-tema="{{ $menu }}">
             <div class="bagian-kepala judul-menu">
                 <h2>{!! IkonMenu::svg($menu) !!} {{ Indikator::MENU[$menu] }}</h2>
                 <a href="{{ route('dashboard', ['menu' => $menu, 'tahun' => $tahun]) }}" class="ket sembunyi-expo">Lihat data kota →</a>
@@ -161,6 +161,6 @@
 
     <p class="ket keterangan-posisi">
         <span class="posisi posisi-contoh"><span class="posisi-isi" style="width:60%"></span><span class="posisi-rata" style="left:40%"></span></span>
-        Batang merah = nilai puskesmas ini dibanding puskesmas dengan nilai tertinggi · garis gelap = rata-rata semua puskesmas
+        Batang berwarna = nilai puskesmas ini dibanding puskesmas dengan nilai tertinggi · garis gelap = rata-rata semua puskesmas
     </p>
 @endsection
