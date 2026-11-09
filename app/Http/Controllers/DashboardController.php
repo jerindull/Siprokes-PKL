@@ -72,6 +72,7 @@ class DashboardController extends Controller
 
             $baris = Puskesmas::orderBy('nama')->get()
                 ->map(fn ($p) => [
+                    'id' => $p->id,
                     'puskesmas' => $p->nama,
                     'kecamatan' => $p->kecamatan,
                     'ini' => isset($ini[$p->id]) ? (float) $ini[$p->id] : null,

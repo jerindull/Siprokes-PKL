@@ -41,4 +41,19 @@ class Angka
 
         return ($sekarang - $sebelum) / $sebelum * 100;
     }
+
+    /** Keterangan perubahan dari tahun lalu dalam HTML, misalnya "▲ 3,2% dari 2024". */
+    public static function ubahHtml(?float $ini, ?float $lalu, int $tahun, int $tahunLalu): string
+    {
+        if ($ini === null) {
+            return '<span class="ubah kosong">belum ada data ' . $tahun . '</span>';
+        }
+        $p = self::perubahan($ini, $lalu);
+        if ($p === null) {
+            return '<span class="ubah kosong">belum ada data ' . $tahunLalu . '</span>';
+        }
+        $panah = $p > 0.05 ? '▲' : ($p < -0.05 ? '▼' : '=');
+
+        return '<span class="ubah">' . $panah . ' ' . str_replace('.', ',', number_format(abs($p), 1)) . '% dari ' . $tahunLalu . '</span>';
+    }
 }

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\BlackBox;
 
+use App\Filament\Pages\PemeriksaanKualitasData;
 use App\Filament\Resources\DataKesehatanResource\Pages\ManageDataKesehatans;
 use App\Filament\Resources\IndikatorResource\Pages\ManageIndikators;
 use App\Filament\Resources\PuskesmasResource\Pages\ManagePuskesmas;
@@ -11,6 +12,7 @@ use App\Models\DataKesehatan;
 use App\Models\Indikator;
 use App\Models\Puskesmas;
 use App\Models\User;
+use App\Support\PemeriksaanData;
 use Filament\Actions\Exports\Models\Export;
 use Filament\Actions\Imports\Models\FailedImportRow;
 use Filament\Actions\Imports\Models\Import;
@@ -571,5 +573,121 @@ class BlackBoxTest extends TestCase
         $html = $this->get('/')->getContent();
         $this->assertDoesNotMatchRegularExpression('/<script[^>]+src="https?:/i', $html);
         $this->assertStringNotContainsString('cdn.', $html);
+    }
+
+    // ===================================================== Profil puskesmas
+
+    private function idPuskesmas(string $nama): int
+    {
+        return Puskesmas::where('nama', $nama)->value('id');
+    }
+
+    public function test_uj60_daftar_puskesmas(): void
+    {
+        $res = $this->get('/puskesmas')->assertOk()->assertSee('Kecamatan Tembalang')->assertSee('Puskesmas Kedungmundu');
+        $this->assertSame(39, substr_count($res->getContent(), 'class="kartu kartu-puskesmas"'));
+        $this->assertSame(16, substr_count($res->getContent(), 'class="bagian kelompok-kecamatan"'));
+    }
+
+    public function test_uj61_profil_puskesmas(): void
+    {
+        // Lahir hidup Kedungmundu 2025 = 1.326, tertinggi dari 39 puskesmas (sama dengan grafik per puskesmas di dashboard)
+        $this->get('/puskesmas/' . $this->idPuskesmas('Kedungmundu') . '?tahun=2025')->assertOk()
+            ->assertSee('Puskesmas Kedungmundu')->assertSee('Kecamatan Tembalang')
+            ->assertSee('Lahir Hidup')->assertSee('1.326')->assertSee('urutan 1 dari 39')
+            ->assertSee('Tertinggi dari 39 puskesmas')->assertSee('Kesehatan Lingkungan')->assertSee('SDM Kesehatan');
+    }
+
+    public function test_uj62_profil_puskesmas_tidak_ada(): void
+    {
+        $this->get('/puskesmas/99999')->assertNotFound();
+    }
+
+    public function test_uj63_tautan_dari_dashboard_ke_profil(): void
+    {
+        $id = $this->idPuskesmas('Tlogosari Kulon');
+        $indikator = Indikator::where('nama', 'Bayi Berat Badan Lahir Rendah (BBLR)')->value('id');
+        $this->get('/?menu=kesehatan_anak&tahun=2025&indikator=' . $indikator)->assertOk()
+            ->assertSee(route('puskesmas.show', ['puskesmas' => $id, 'tahun' => 2025]), false)
+            ->assertSee(route('puskesmas.index', ['tahun' => 2025]), false);
+    }
+
+    public function test_uj64_profil_puskesmas_tahun_lain(): void
+    {
+        $this->get('/puskesmas/' . $this->idPuskesmas('Kedungmundu') . '?tahun=2024')->assertOk()
+            ->assertSee('Profil Kesehatan 2024, dibandingkan dengan 2023');
+    }
+
+    // ===================================================== Pemeriksaan kualitas data
+
+    public function test_uj65_pemeriksaan_menemukan_pola_tidak_wajar(): void
+    {
+        $t2025 = (new PemeriksaanData)->periksa(2025);
+        $t2024 = (new PemeriksaanData)->periksa(2024);
+        $ada = fn ($temuan, $jenis, $kata) => $temuan->contains(fn ($t) => $t['jenis'] === $jenis && str_contains($t['indikator'], $kata));
+
+        $this->assertTrue($ada($t2025, 'lonjakan', 'Ibu Hamil Diperiksa Hepatitis'));        // 215 menjadi 19.075
+        $this->assertTrue($ada($t2025, 'semua_nol', 'Ibu Hamil K4'));                         // 18.104 menjadi 0
+        $this->assertTrue($ada($t2025, 'indikator_kembar', 'Diare Semua Umur Mendapat Oralit'));
+        $this->assertTrue($ada($t2024, 'sama_tahun_lalu', 'Jumlah Penduduk menurut Kecamatan'));
+        $this->assertTrue($ada($t2024, 'indikator_kembar', 'KK Cuci Tangan Pakai Sabun (CTPS)'));
+        $this->assertSame(30, $t2025->count());
+        $this->assertSame(19, $t2024->count());
+    }
+
+    public function test_uj66_halaman_pemeriksaan_data(): void
+    {
+        $this->get('/admin/pemeriksaan-data')->assertRedirect('/admin/login');
+        $this->admin();
+        $this->get('/admin/pemeriksaan-data')->assertOk()
+            ->assertSee('Pemeriksaan Kualitas Data')->assertSee('Total temuan 2025')
+            ->assertSee('Ibu Hamil Diperiksa Hepatitis')->assertSee('Naik 8.772% dari 215 (2024) menjadi 19.075.');
+        $this->assertSame('16', PemeriksaanKualitasData::getNavigationBadge());
+    }
+
+    public function test_uj67_filter_pemeriksaan_data(): void
+    {
+        $this->admin();
+        Livewire::test(PemeriksaanKualitasData::class)
+            ->assertSee('Menampilkan 30 dari 30 temuan')
+            ->set('jenis', 'semua_nol')->assertSee('Menampilkan 12 dari 30 temuan')->assertDontSee('Ibu Hamil Diperiksa Hepatitis')
+            ->set('jenis', '')->set('tahun', 2024)->assertSee('Menampilkan 19 dari 19 temuan');
+    }
+
+    public function test_uj68_temuan_hilang_setelah_data_diperbaiki(): void
+    {
+        $this->admin();
+        $this->assertTrue(PemeriksaanKualitasData::temuan(2025)->contains('indikator', 'Ibu Hamil K4'));
+
+        // Admin mengisi ulang data K4 2025 yang semuanya 0 (di sini memakai angka 2024 sebagai contoh perbaikan);
+        // temuan untuk K4 harus hilang dan angka di menu samping berkurang satu
+        $k4 = Indikator::where('nama', 'Ibu Hamil K4')->value('id');
+        $angka2024 = DataKesehatan::where('indikator_id', $k4)->where('tahun', 2024)->pluck('nilai', 'puskesmas_id');
+        DataKesehatan::where('indikator_id', $k4)->where('tahun', 2025)->get()
+            ->each(fn ($d) => $d->update(['nilai' => $angka2024[$d->puskesmas_id] + 1]));
+
+        $this->assertFalse(PemeriksaanKualitasData::temuan(2025)->contains('indikator', 'Ibu Hamil K4'));
+        $this->assertSame('15', PemeriksaanKualitasData::getNavigationBadge());
+    }
+
+    // ===================================================== Mode expo
+
+    public function test_uj69_mode_expo_menu_berikutnya(): void
+    {
+        $this->get('/?mode=expo')->assertOk()
+            ->assertSee('id="expo-pil"', false)->assertSee('Berikutnya: Kesehatan Anak')
+            ->assertSee('menu=kesehatan_anak', false)->assertSee('langkah=1', false);
+        $this->get('/')->assertOk()->assertDontSee('id="expo-pil"', false);
+    }
+
+    public function test_uj70_mode_expo_berputar(): void
+    {
+        // Setelah menu terakhir (langkah 8) tampil profil puskesmas acak, lalu kembali ke menu pertama
+        $this->get('/?mode=expo&menu=pembiayaan_kesehatan&langkah=8')->assertOk()
+            ->assertSee('Berikutnya: Profil puskesmas pilihan acak')->assertSee('data-berikut="' . url('/puskesmas') . '/', false);
+        $id = $this->idPuskesmas('Kedungmundu');
+        $this->get('/puskesmas/' . $id . '?mode=expo&langkah=9')->assertOk()
+            ->assertSee('href="' . url('/puskesmas/' . $id) . '" class="expo-keluar"', false) // tombol Keluar membuang mode expo
+            ->assertSee('Berikutnya: Gambaran Umum')->assertSee('data-berikut="' . e(route('dashboard', ['menu' => 'gambaran_umum', 'mode' => 'expo', 'langkah' => 0])) . '"', false);
     }
 }

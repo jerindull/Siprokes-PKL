@@ -18,7 +18,10 @@ hasil konversi 67 spreadsheet Dinkes dari tiga anggota tim. Proses dan catatan d
 | Bagian | Fitur |
 | --- | --- |
 | **Dashboard publik** (`/`) | Sembilan menu: Gambaran Umum, Kesehatan Anak, Kesehatan Ibu, Usia Produktif & Lanjut (bagian Kesehatan Keluarga), Pengendalian Penyakit, Kesehatan Lingkungan, Sarana Kesehatan, SDM Kesehatan, Pembiayaan Kesehatan · filter tahun 2023–2025 · kartu angka dengan perubahan dari tahun lalu · grafik batang & donat · grafik per puskesmas dengan pilihan indikator · tabel rincian |
+| **Profil puskesmas** (`/puskesmas`) | Daftar 39 puskesmas per kecamatan · profil satu puskesmas berisi semua indikatornya dari seluruh menu, perubahan dari tahun lalu, urutan dari 39 puskesmas, rata-rata kota, serta indikator tertinggi/terendah |
+| **Mode Expo** (`/?mode=expo`) | Dashboard bergulir sendiri dan berganti menu, diselingi profil puskesmas acak · berhenti 20 detik saat disentuh · Esc untuk keluar |
 | **Panel admin** (`/admin`) | Login · kelola data kesehatan, puskesmas, indikator · **Import CSV** dengan validasi per baris · **Ekspor** ke Excel/CSV · widget kelengkapan data |
+| **Pemeriksaan Data** (`/admin/pemeriksaan-data`) | Pemeriksaan kualitas data otomatis: semua bernilai 0, sama persis dengan tahun lalu, perubahan tidak wajar, dua indikator yang isinya sama, data kurang lengkap · tautan langsung ke data terkait · jumlah temuan tampil di menu samping |
 | **Validasi import** | Indikator dan puskesmas harus terdaftar · nilai harus angka ≥ 0 · indikator per puskesmas wajib diisi nama puskesmas · upload ulang = **update**, bukan data dobel · terima format angka Indonesia (`1.950`) dan pemisah `;` dari Excel Indonesia |
 | **Bisa jalan offline** | Dashboard publik tidak memakai CDN, jadi tetap tampil tanpa internet (aman untuk expo) |
 
@@ -26,7 +29,7 @@ hasil konversi 67 spreadsheet Dinkes dari tiga anggota tim. Proses dan catatan d
 
 ## Cara Menjalankan (Laragon / XAMPP)
 
-Kebutuhan: **PHP 8.2+**, **Composer**, **MySQL**. Ekstensi PHP `intl` dan `zip` harus aktif.
+Kebutuhan: **PHP 8.3+**, **Composer**, **MySQL**. Ekstensi PHP `intl` dan `zip` harus aktif.
 Di XAMPP, aktifkan dengan menghapus tanda `;` di depan `extension=intl` dan `extension=zip` pada `php.ini`.
 
 ```bash
@@ -98,6 +101,10 @@ Perintah ini mengosongkan database, lalu mengisinya dengan data **2023–2024 sa
 3. Sekitar 8 detik kemudian muncul notifikasi "4.983 baris berhasil diimpor".
 4. Kembali ke dashboard publik dan pilih **Tahun 2025**. Semua menu langsung menampilkan data 2025 beserta perbandingannya dengan 2024.
 5. Bonus: upload `contoh-data-salah.csv`, lalu tunjukkan baris yang ditolak beserta alasannya (fitur validasi).
+6. Buka **Pemeriksaan Data** di admin untuk menunjukkan data yang perlu dikonfirmasi, lalu **Profil Puskesmas** di dashboard.
+
+Saat stand tidak dioperasikan, buka `http://localhost:8000/?mode=expo` lalu tekan **F11** (layar penuh).
+Dashboard akan bergulir dan berganti menu sendiri. Tekan **Esc** untuk keluar.
 
 Untuk kembali ke data lengkap 2023–2025: `php artisan migrate:fresh --seed`.
 
@@ -109,13 +116,16 @@ Untuk kembali ke data lengkap 2023–2025: `php artisan migrate:fresh --seed`.
 app/
 ├── Models/                      Puskesmas, Indikator, DataKesehatan
 ├── Http/Controllers/
-│   └── DashboardController.php  Logika dashboard publik (filter tahun, menu, total, perubahan)
+│   ├── DashboardController.php  Logika dashboard publik (filter tahun, menu, total, perubahan)
+│   └── ProfilPuskesmasController.php  Daftar dan profil puskesmas
 ├── Filament/
 │   ├── Resources/               Halaman admin: DataKesehatan, Puskesmas, Indikator
 │   ├── Imports/                 DataKesehatanImporter: aturan import CSV & validasi
 │   ├── Exports/                 DataKesehatanExporter: ekspor Excel/CSV
+│   ├── Pages/                   Halaman Pemeriksaan Data
 │   └── Widgets/                 Kartu ringkasan & grafik kelengkapan data
 ├── Support/Angka.php            Format angka Indonesia (1.950 · Rp1,3 triliun)
+├── Support/PemeriksaanData.php  Aturan pemeriksaan kualitas data otomatis
 └── Jobs/                        Penyesuaian job import/ekspor (lihat catatan teknis)
 database/
 ├── migrations/                  Struktur tabel
@@ -126,10 +136,12 @@ tools/
 ├── laporan_konversi.md          Perbaikan yang dilakukan + data yang perlu dikonfirmasi
 └── perbaikan_titik_ribuan.txt   Daftar 84 angka yang diperbaiki
 resources/views/
+├── layouts/publik.blade.php     Kerangka halaman publik (kepala, kaki)
 ├── dashboard.blade.php          Tampilan dashboard publik
-└── partials/                    Grafik batang & donat (HTML/CSS, tanpa library)
+├── puskesmas/                   Daftar & profil puskesmas
+└── partials/                    Grafik batang & donat, Mode Expo (HTML/CSS/JS, tanpa library)
 public/css/siprokes.css          Gaya tampilan dashboard publik
-tests/                           76 pengujian otomatis, termasuk 59 skenario Black Box (php artisan test)
+tests/                           87 pengujian otomatis, termasuk 70 skenario Black Box (php artisan test)
 ```
 
 ### Desain Database
@@ -181,6 +193,7 @@ Pengujian yang tersedia:
 - Total di dashboard sama dengan jumlah data per puskesmas.
 - Import: baris valid tersimpan, upload ulang memperbarui data, format angka Indonesia terbaca,
   dan baris salah (indikator salah ketik, nilai negatif, puskesmas kosong/tidak sesuai) ditolak.
+- Profil puskesmas, pemeriksaan kualitas data (contoh: hepatitis ibu hamil 2025 naik dari 215 ke 19.075 terdeteksi), dan Mode Expo.
 
 ---
 
@@ -200,4 +213,5 @@ Pengujian yang tersedia:
 - Menambahkan data rumah sakit (BOR, ALOS, dan lainnya).
 - Membuat peta sebaran per kecamatan (Leaflet + GeoJSON kecamatan Kota Semarang).
 - Menambahkan target/capaian SPM per indikator dengan warna merah–kuning–hijau.
+- Menambahkan aturan pemeriksaan data antarindikator (misalnya cakupan melebihi sasaran).
 - Menambahkan ekspor dashboard ke PDF.

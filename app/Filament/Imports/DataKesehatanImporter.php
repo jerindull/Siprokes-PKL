@@ -116,6 +116,7 @@ class DataKesehatanImporter extends Importer
             $body .= ' ' . number_format($gagal, 0, ',', '.') . ' baris gagal, unduh file baris gagal untuk melihat alasannya.';
         }
 
-        return $body;
+        // Ingatkan admin untuk memeriksa pola data yang tidak wajar setelah data baru masuk
+        return $body . ' Buka menu Pemeriksaan Data untuk melihat data yang perlu dikonfirmasi.';
     }
 }
