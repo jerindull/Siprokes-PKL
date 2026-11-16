@@ -31,6 +31,9 @@
     <a href="{{ route('puskesmas.index', ['tahun' => $tahun]) }}" class="kembali sembunyi-expo">← Semua puskesmas</a>
     <h1 class="judul">Puskesmas {{ $puskesmas->nama }}</h1>
     <p class="sub-judul">Kecamatan {{ $puskesmas->kecamatan }} · Profil Kesehatan {{ $tahun }}, dibandingkan dengan {{ $tahunLalu }}</p>
+    @if(\Illuminate\Support\Facades\Route::has('peta'))
+        <a href="{{ route('peta', ['tahun' => $tahun, 'kecamatan' => $puskesmas->kecamatan]) }}#detail" class="kembali sembunyi-expo">Lihat Kecamatan {{ $puskesmas->kecamatan }} di peta →</a>
+    @endif
 @endsection
 
 @section('isi')
@@ -39,6 +42,13 @@
         @foreach($perMenu as $menu => $kelompok)
             <a href="#{{ $menu }}" data-tema="{{ $menu }}">{!! IkonMenu::svg($menu) !!} {{ Indikator::MENU[$menu] }}</a>
         @endforeach
+        @if($perMenu->count() % 5 !== 0)
+            {{-- Pengisi kotak kosong di baris terakhir --}}
+            <a href="{{ route('dashboard', ['tahun' => $tahun]) }}" class="tab-tambahan sembunyi-expo" style="grid-column: span {{ 5 - $perMenu->count() % 5 }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>
+                Dashboard Kota →
+            </a>
+        @endif
     </nav>
 
     {{-- Ringkasan --}}

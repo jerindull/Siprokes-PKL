@@ -11,7 +11,7 @@
     {{-- Font dari Google (opsional). Kalau offline, otomatis memakai font bawaan sistem. --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/siprokes.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/siprokes.css') }}?v=8">
 </head>
 <body class="{{ request('mode') === 'expo' ? 'mode-expo' : '' }}" data-tema="@yield('tema', 'gambaran_umum')">
 

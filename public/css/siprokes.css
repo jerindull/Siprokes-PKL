@@ -155,9 +155,19 @@ td { padding: 7px 10px 7px 0; border-bottom: 1px solid #f1f5f9; }
     .puskesmas-kepala .pilih { flex: 1; min-width: 0; max-width: none; width: 100%; }
 }
 
-/* Sembilan menu: di layar lebar tab turun ke baris berikutnya, di ponsel tetap digeser ke samping */
+/* Sembilan menu dalam 2 baris x 5 kolom yang lurus atas-bawah (kotak ke-10 berisi tautan Profil Puskesmas).
+   Di ponsel tetap satu baris yang bisa digeser ke samping. */
+.tab .tab-tambahan { display: none; }
 @media (min-width: 900px) {
-    .tab { flex-wrap: wrap; overflow-x: visible; }
+    .tab { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow-x: visible; }
+    .tab a { white-space: normal; line-height: 1.3; padding: 10px 12px; border: 1.5px solid transparent; }
+    .tab svg { flex-shrink: 0; }
+    .tab .tab-tambahan { display: flex; border: 1.5px dashed var(--garis); color: var(--teks-3); }
+    .tab .tab-tambahan:hover { border-color: var(--merah); color: var(--merah); background: var(--tema-pucat); }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+    .tab a { font-size: 13px; gap: 6px; padding: 9px 8px; }
+    .tab svg { width: 18px; height: 18px; }
 }
 
 /* ---------- Tautan ---------- */
@@ -228,4 +238,77 @@ tr:target td { background: #fef9c3; }
     .kisi-ringkas { grid-template-columns: 1fr 1fr; }
     .kisi-ringkas .kpi-nama { min-height: 0; }
     .kisi-ringkas .kpi-nilai { font-size: 22px; }
+}
+
+/* ---------- Peta kecamatan ---------- */
+.peta-pilihan { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: end; }
+.peta-pilihan label, .peta-tampil legend { display: block; font-size: 13px; font-weight: 600; color: var(--teks-2); margin-bottom: 6px; }
+.peta-pilihan-indikator { flex: 1 1 320px; }
+.peta-pilihan-indikator .pilih { width: 100%; }
+.peta-tampil { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.peta-tampil legend { width: 100%; }
+.peta-tampil label { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 7px 12px; border: 1px solid var(--garis); border-radius: 10px; font-size: 14px; color: var(--teks); cursor: pointer; background: #fff; }
+.peta-tampil label:has(input:checked) { border-color: var(--merah); background: var(--tema-pucat); color: var(--tema-gelap); }
+.peta-tampil input { accent-color: var(--merah); margin: 0; }
+.peta-kisi { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 20px; margin-top: 20px; align-items: start; }
+.peta-kepala { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.peta-kepala h2 { margin: 0; font-size: 18px; }
+.peta-kepala .ket { margin: 2px 0 0; }
+.peta-kota { text-align: right; flex-shrink: 0; }
+.peta-kota .ket { display: block; }
+.peta-kota b { font-size: 22px; color: var(--tema-gelap); }
+.peta-wadah { position: relative; margin-top: 12px; }
+.peta { display: block; width: 100%; height: auto; }
+.peta .kec path { stroke: #fff; stroke-width: 2; stroke-linejoin: round; transition: fill-opacity .15s; cursor: pointer; }
+.peta .kec:hover path { stroke: var(--teks); stroke-width: 2.5; }
+.peta .kec.terpilih path { stroke: var(--teks); stroke-width: 4; }
+.peta .kec:focus-visible path { stroke: var(--teks); stroke-width: 4; outline: none; }
+.peta-label { pointer-events: none; font-family: inherit; }
+.peta-label text { text-anchor: middle; fill: var(--teks); paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 4px; stroke-linejoin: round; }
+.peta-label text.label-terang { fill: #fff; stroke: rgba(15,23,42,.35); }
+.peta-label .label-nama { font-size: 17px; font-weight: 600; }
+.peta-label .label-nilai { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.peta-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--teks); color: #fff; padding: 8px 10px; border-radius: 8px; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 18px rgba(15,23,42,.2); white-space: nowrap; }
+.peta-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; font-size: 13px; }
+.legenda-kotak { display: inline-flex; align-items: center; gap: 6px; }
+.legenda-kotak i { display: inline-block; width: 26px; height: 14px; border-radius: 4px; border: 1px solid rgba(15,23,42,.08); }
+.peta-catatan { margin: 10px 0 0; font-size: 12px; }
+.peta-detail { position: sticky; top: 16px; }
+.detail-kec .ket { margin: 0; }
+.detail-nama { margin: 2px 0 10px; font-size: 22px; }
+.detail-nilai { margin: 0; font-size: 34px; font-weight: 800; color: var(--merah); line-height: 1.1; }
+.detail-baris { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; font-size: 13px; }
+.detail-baris .cip { margin: 0; }
+.detail-angka { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 16px; }
+.detail-angka div { background: var(--latar); border-radius: 10px; padding: 8px 10px; }
+.detail-angka dt { font-size: 12px; color: var(--teks-2); }
+.detail-angka dd { margin: 0; font-weight: 700; }
+.detail-sub { font-size: 14px; margin: 0 0 6px; }
+.detail-puskesmas { list-style: none; margin: 0 0 8px; padding: 0; }
+.detail-puskesmas a { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 7px 8px; border-radius: 8px; font-size: 14px; }
+.detail-puskesmas a:hover { background: var(--tema-pucat); }
+.detail-p-nama { font-weight: 600; }
+.detail-p-batang, .urutan-batang { grid-column: 1 / -1; height: 6px; background: #f1f5f9; border-radius: 3px; overflow: hidden; }
+.detail-p-batang i, .urutan-batang i { display: block; height: 100%; background: var(--merah); border-radius: 3px; }
+.peta-urutan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2px 24px; }
+.kec-baris { display: grid; grid-template-columns: 26px 140px 1fr 80px; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 8px; font-size: 14px; }
+.kec-baris:hover { background: var(--tema-pucat); }
+.kec-baris.terpilih { background: var(--tema-pucat); box-shadow: inset 3px 0 0 var(--merah); }
+.kec-baris .urutan-batang { grid-column: auto; height: 8px; }
+.urutan-no { color: var(--teks-3); font-weight: 700; text-align: right; }
+.urutan-nama { font-weight: 600; }
+.urutan-nilai { text-align: right; font-weight: 700; }
+.mode-expo .peta-label .label-nama { font-size: 19px; }
+@media (max-width: 900px) {
+    .peta-kisi { grid-template-columns: 1fr; }
+    .peta-detail { position: static; }
+}
+@media (max-width: 560px) {
+    .peta-kepala { flex-direction: column; }
+    .peta-kota { text-align: left; }
+    .peta-label .label-nama { font-size: 22px; }
+    .peta-label .label-nilai, .peta-label .label-sempit { display: none; }
+    .peta-label text { stroke-width: 5px; }
+    .kec-baris { grid-template-columns: 22px 1fr 70px; }
+    .kec-baris .urutan-batang { grid-column: 2 / -1; grid-row: 2; }
 }

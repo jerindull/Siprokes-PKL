@@ -23,6 +23,9 @@
         </select>
         <noscript><button class="tombol-terang">Tampilkan</button></noscript>
     </form>
+@if(\Illuminate\Support\Facades\Route::has('peta'))
+        <a href="{{ route('peta', ['tahun' => $tahun]) }}" class="tombol-terang sembunyi-expo">Peta Kecamatan</a>
+    @endif
     <a href="{{ route('puskesmas.index', ['tahun' => $tahun]) }}" class="tombol-terang sembunyi-expo">Profil Puskesmas</a>
 @endsection
 
@@ -44,6 +47,11 @@
                 {{ $label }}
             </a>
         @endforeach
+        {{-- Kotak ke-10 supaya baris kedua penuh (9 menu dalam 5 kolom) --}}
+        <a href="{{ route('puskesmas.index', ['tahun' => $tahun]) }}" class="tab-tambahan sembunyi-expo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M10 9h4M12 7v4"/></svg>
+            Profil Puskesmas →
+        </a>
     </nav>
     {{-- Di ponsel tab bisa digeser; geser otomatis supaya menu yang aktif terlihat --}}
     <script>

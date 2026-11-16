@@ -4,6 +4,9 @@
 
 @section('header-kanan')
     <a href="{{ route('dashboard', ['tahun' => $tahun]) }}" class="tombol-terang">← Dashboard Kota</a>
+@if(\Illuminate\Support\Facades\Route::has('peta'))
+        <a href="{{ route('peta', ['tahun' => $tahun]) }}" class="tombol-terang">Peta Kecamatan</a>
+    @endif
 @endsection
 
 @section('header-judul')
