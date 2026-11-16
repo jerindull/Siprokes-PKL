@@ -4,7 +4,8 @@ Web untuk menyajikan **Profil Kesehatan Kota Semarang** dalam bentuk dashboard.
 Data diperbarui oleh admin cukup dengan **upload file CSV** (bisa disimpan dari Excel),
 tanpa perlu mengedit dashboard secara manual seperti di Tableau.
 
-Dibuat dengan **Laravel 12** dan **Filament 3** (panel admin).
+Dibuat dengan **Laravel 12** dan **Filament 3** (panel admin) sebagai luaran Praktik Kerja Lapangan (PKL)
+Informatika Universitas Diponegoro di Dinas Kesehatan Kota Semarang, Juli–Agustus 2026.
 
 Data yang dimuat adalah **Profil Kesehatan Kota Semarang 2023–2025** (39 puskesmas, 285 indikator, 12.687 baris data)
 hasil konversi 67 spreadsheet Dinkes dari tiga anggota tim. Proses dan catatan datanya ada di [`tools/laporan_konversi.md`](tools/laporan_konversi.md).
@@ -13,24 +14,69 @@ hasil konversi 67 spreadsheet Dinkes dari tiga anggota tim. Proses dan catatan d
 
 ---
 
+## Daftar Isi
+
+- [Fitur](#fitur)
+- [Tampilan](#tampilan)
+- [Cara Menjalankan](#cara-menjalankan)
+- [Kalau Ada Masalah](#kalau-ada-masalah)
+- [Format File CSV untuk Import](#format-file-csv-untuk-import)
+- [Skenario Demo Expo](#skenario-demo-expo--2-menit)
+- [Struktur Kode Penting](#struktur-kode-penting)
+- [Sumber Data & Cara Memperbarui](#sumber-data--cara-memperbarui)
+- [Pengujian](#pengujian)
+- [Catatan Teknis](#catatan-teknis)
+- [Tim & Cara Kerja Bersama](#tim--cara-kerja-bersama)
+- [Rencana Pengembangan](#rencana-pengembangan)
+
+---
+
 ## Fitur
 
 | Bagian | Fitur |
 | --- | --- |
 | **Dashboard publik** (`/`) | Sembilan menu: Gambaran Umum, Kesehatan Anak, Kesehatan Ibu, Usia Produktif & Lanjut (bagian Kesehatan Keluarga), Pengendalian Penyakit, Kesehatan Lingkungan, Sarana Kesehatan, SDM Kesehatan, Pembiayaan Kesehatan · filter tahun 2023–2025 · kartu angka dengan perubahan dari tahun lalu · grafik batang & donat · grafik per puskesmas dengan pilihan indikator · tabel rincian |
-| **Profil puskesmas** (`/puskesmas`) | Daftar 39 puskesmas per kecamatan · profil satu puskesmas berisi semua indikatornya dari seluruh menu, perubahan dari tahun lalu, urutan dari 39 puskesmas, rata-rata kota, serta indikator tertinggi/terendah |
+| **Warna per menu** | Setiap menu punya warna sendiri (kepala halaman, tombol menu, dan grafik ikut berganti) · tombol menu tersusun 2 baris × 5 kolom yang sama besar |
+| **Profil puskesmas** (`/puskesmas`) | Daftar 39 puskesmas per kecamatan dengan pencarian · profil satu puskesmas berisi semua indikatornya dari seluruh menu, perubahan dari tahun lalu, urutan dari 39 puskesmas, rata-rata kota, serta indikator tertinggi/terendah |
 | **Mode Expo** (`/?mode=expo`) | Dashboard bergulir sendiri dan berganti menu, diselingi profil puskesmas acak · berhenti 20 detik saat disentuh · Esc untuk keluar |
 | **Panel admin** (`/admin`) | Login · kelola data kesehatan, puskesmas, indikator · **Import CSV** dengan validasi per baris · **Ekspor** ke Excel/CSV · widget kelengkapan data |
 | **Pemeriksaan Data** (`/admin/pemeriksaan-data`) | Pemeriksaan kualitas data otomatis: semua bernilai 0, sama persis dengan tahun lalu, perubahan tidak wajar, dua indikator yang isinya sama, data kurang lengkap · tautan langsung ke data terkait · jumlah temuan tampil di menu samping |
 | **Validasi import** | Indikator dan puskesmas harus terdaftar · nilai harus angka ≥ 0 · indikator per puskesmas wajib diisi nama puskesmas · upload ulang = **update**, bukan data dobel · terima format angka Indonesia (`1.950`) dan pemisah `;` dari Excel Indonesia |
 | **Bisa jalan offline** | Dashboard publik tidak memakai CDN, jadi tetap tampil tanpa internet (aman untuk expo) |
+| **Tampilan ponsel** | Semua halaman publik menyesuaikan layar HP; tombol menu bisa digeser ke samping |
 
 ---
 
-## Cara Menjalankan (Laragon / XAMPP)
+## Tampilan
 
-Kebutuhan: **PHP 8.3+**, **Composer**, **MySQL**. Ekstensi PHP `intl` dan `zip` harus aktif.
-Di XAMPP, aktifkan dengan menghapus tanda `;` di depan `extension=intl` dan `extension=zip` pada `php.ini`.
+**Warna tiap menu dashboard**
+
+| Menu | Warna | Menu | Warna |
+| --- | --- | --- | --- |
+| Gambaran Umum | Merah | Pengendalian Penyakit | Ungu |
+| Kesehatan Anak | Biru langit | Kesehatan Lingkungan | Hijau |
+| Kesehatan Ibu | Merah muda | Sarana Kesehatan | Hijau toska |
+| Usia Produktif & Lanjut | Oranye | SDM Kesehatan | Biru nila |
+| | | Pembiayaan Kesehatan | Cokelat keemasan |
+
+![Sembilan menu dengan warnanya masing-masing](docs/screenshots/tema-warna.png)
+
+| Profil puskesmas | Pemeriksaan Data (admin) |
+| --- | --- |
+| ![Profil puskesmas](docs/screenshots/fitur-profil.png) | ![Pemeriksaan data](docs/screenshots/fitur-pemeriksaan.png) |
+| **Mode Expo** | **Tampilan HP** |
+| ![Mode Expo](docs/screenshots/fitur-expo.png) | <img src="docs/screenshots/pub-hp.png" alt="Tampilan HP" width="260"> |
+
+---
+
+## Cara Menjalankan
+
+Panduan lengkap bergambar: [`docs/Panduan Menjalankan SIPROKES.pdf`](docs/Panduan%20Menjalankan%20SIPROKES.pdf).
+
+**Kebutuhan:**
+- **PHP 8.3** atau lebih baru. PHP 8.0 bawaan XAMPP dan PHP 8.1 bawaan Laragon 6 **tidak bisa** dipakai.
+- **Composer** dan **MySQL** (dari Laragon atau XAMPP).
+- Ekstensi PHP `intl`, `zip`, `gd`, `fileinfo`, `pdo_mysql` aktif.
 
 ```bash
 # 1. Masuk ke folder proyek lalu install dependensi
@@ -40,7 +86,8 @@ composer install
 cp .env.example .env          # Windows CMD: copy .env.example .env
 php artisan key:generate
 
-# 3. Buat database bernama "siprokes" di phpMyAdmin, lalu sesuaikan DB_USERNAME/DB_PASSWORD di .env
+# 3. Buat database bernama "siprokes" di phpMyAdmin / HeidiSQL
+#    (bawaan .env: user root tanpa password, sama dengan Laragon dan XAMPP)
 
 # 4. Buat tabel + isi data Profil Kesehatan 2023–2025 + akun admin
 php artisan migrate --seed
@@ -55,9 +102,24 @@ Buka:
   - Email: `admin@siprokes.test`
   - Password: `password`
 
-> **Ganti password admin** sebelum dipakai di luar laptop sendiri.
+> **Ganti password admin** sebelum web dipakai di expo atau dibuka orang lain.
 
 Tidak perlu `npm install`, karena dashboard memakai CSS biasa di `public/css/siprokes.css`.
+Apache juga tidak dipakai; web dijalankan dengan `php artisan serve`.
+
+---
+
+## Kalau Ada Masalah
+
+| Pesan / gejala | Penyebab & cara mengatasi |
+| --- | --- |
+| `Your Composer dependencies require a PHP version ">= 8.3.0". You are running 8.0.30` (atau 8.1.x) | Terminal memakai PHP lama. Pasang **PHP 8.3 VS16 x64 Thread Safe (zip)** dari windows.php.net, ekstrak ke `C:\laragon\bin\php\`, lalu pilih di Laragon: *klik kanan → PHP → Version*. Tutup terminal, buka yang baru, cek `php -v`. |
+| Terminal VS Code masih memakai PHP XAMPP | Buat `.vscode/settings.json` berisi `"terminal.integrated.env.windows": { "PATH": "C:\\laragon\\bin\\php\\php-8.3.xx-Win32-vs16-x64;${env:PATH}" }`, lalu buka terminal baru. |
+| Laragon 7 meminta lisensi | Pakai **Laragon 6.0.0** (versi gratis terakhir) dari [rilis resmi di GitHub](https://github.com/leokhoa/laragon/releases/tag/6.0.0), lalu tambahkan PHP 8.3 seperti di atas. |
+| `httpd.exe – Entry Point Not Found ... php_curl.dll` | Apache bawaan Laragon 6 tidak cocok dengan PHP 8.3. Aman diabaikan karena SIPROKES tidak memakai Apache. Nyalakan **MySQL saja**, jangan *Start All*. |
+| Login admin: *These credentials do not match* | Database belum diisi. Jalankan `php artisan migrate:fresh --seed`. |
+| Tampilan tidak berubah setelah update | Tekan **Ctrl+F5** dan jalankan `php artisan view:clear`. |
+| Tes UJ-29 gagal: *impor satu tahun < 30 detik* | Impornya tetap benar; komputer sedang lambat menjalankan PHP. Aktifkan OPcache di `php.ini` (`zend_extension=opcache` dan `opcache.enable_cli=1`), tambahkan `C:\laragon` ke pengecualian Windows Defender, colokkan charger, lalu jalankan ulang `php artisan test --filter=uj29`. |
 
 ---
 
@@ -98,7 +160,7 @@ Perintah ini mengosongkan database, lalu mengisinya dengan data **2023–2024 sa
 **Saat demo:**
 1. Buka dashboard publik. Tunjukkan bahwa tahun terbaru masih **2024**.
 2. Masuk **/admin → Data Kesehatan → Import CSV**, lalu upload `contoh-csv/profil-kesehatan-2025.csv`.
-3. Sekitar 8 detik kemudian muncul notifikasi "4.983 baris berhasil diimpor".
+3. Beberapa detik kemudian muncul notifikasi "4.983 baris berhasil diimpor".
 4. Kembali ke dashboard publik dan pilih **Tahun 2025**. Semua menu langsung menampilkan data 2025 beserta perbandingannya dengan 2024.
 5. Bonus: upload `contoh-data-salah.csv`, lalu tunjukkan baris yang ditolak beserta alasannya (fitur validasi).
 6. Buka **Pemeriksaan Data** di admin untuk menunjukkan data yang perlu dikonfirmasi, lalu **Profil Puskesmas** di dashboard.
@@ -125,6 +187,7 @@ app/
 │   ├── Pages/                   Halaman Pemeriksaan Data
 │   └── Widgets/                 Kartu ringkasan & grafik kelengkapan data
 ├── Support/Angka.php            Format angka Indonesia (1.950 · Rp1,3 triliun)
+├── Support/IkonMenu.php         Ikon sembilan menu
 ├── Support/PemeriksaanData.php  Aturan pemeriksaan kualitas data otomatis
 └── Jobs/                        Penyesuaian job import/ekspor (lihat catatan teknis)
 database/
@@ -136,11 +199,12 @@ tools/
 ├── laporan_konversi.md          Perbaikan yang dilakukan + data yang perlu dikonfirmasi
 └── perbaikan_titik_ribuan.txt   Daftar 84 angka yang diperbaiki
 resources/views/
-├── layouts/publik.blade.php     Kerangka halaman publik (kepala, kaki)
+├── layouts/publik.blade.php     Kerangka halaman publik (kepala, kaki, warna menu)
 ├── dashboard.blade.php          Tampilan dashboard publik
 ├── puskesmas/                   Daftar & profil puskesmas
 └── partials/                    Grafik batang & donat, Mode Expo (HTML/CSS/JS, tanpa library)
-public/css/siprokes.css          Gaya tampilan dashboard publik
+public/css/siprokes.css          Gaya tampilan dashboard publik, termasuk warna tiap menu
+docs/                            Panduan menjalankan (PDF), diagram, tangkapan layar
 tests/                           87 pengujian otomatis, termasuk 70 skenario Black Box (php artisan test)
 ```
 
@@ -173,8 +237,8 @@ php artisan migrate:fresh --seed
 ```
 
 **Sebelum ditampilkan di expo:**
-- Baca `tools/laporan_konversi.md` bagian B dan konfirmasi temuan datanya ke pembimbing lapangan.
-- Pastikan sudah ada izin dari Dinas Kesehatan untuk memakai data ini.
+- Baca `tools/laporan_konversi.md` bagian B dan menu **Pemeriksaan Data** di admin, lalu konfirmasi temuannya ke pembimbing lapangan.
+- Pastikan sudah ada izin dari Dinas Kesehatan untuk memakai data ini. Karena memuat data asli, **repo ini tetap private**.
 
 Data rumah sakit (BOR, BTO, TOI, ALOS, GDR, NDR) belum dimasukkan, karena datanya per rumah sakit, bukan per puskesmas.
 
@@ -183,7 +247,8 @@ Data rumah sakit (BOR, BTO, TOI, ALOS, GDR, NDR) belum dimasukkan, karena datany
 ## Pengujian
 
 ```bash
-php artisan test
+php artisan test                    # semua pengujian (± 1–6 menit, tergantung kecepatan komputer)
+php artisan test --filter=BlackBox  # 70 skenario Black Box saja
 ```
 
 Pengujian yang tersedia:
@@ -193,7 +258,10 @@ Pengujian yang tersedia:
 - Total di dashboard sama dengan jumlah data per puskesmas.
 - Import: baris valid tersimpan, upload ulang memperbarui data, format angka Indonesia terbaca,
   dan baris salah (indikator salah ketik, nilai negatif, puskesmas kosong/tidak sesuai) ditolak.
+- Kecepatan: dashboard tampil < 2 detik dan impor satu tahun (4.983 baris) < 30 detik.
 - Profil puskesmas, pemeriksaan kualitas data (contoh: hepatitis ibu hamil 2025 naik dari 215 ke 19.075 terdeteksi), dan Mode Expo.
+
+Sebelum `git push`, pastikan semua pengujian lulus.
 
 ---
 
@@ -205,13 +273,31 @@ Pengujian yang tersedia:
   bisa memunculkan error **419 Page Expired**. Masalah ini diatasi dengan `app/Jobs/TanpaGantiSesi.php`.
 - Avatar admin memakai inisial buatan sendiri (`app/Filament/AvatarInisial.php`), jadi tidak bergantung pada internet.
 - Font Plus Jakarta Sans diambil dari Google Fonts. Kalau offline, otomatis memakai font bawaan sistem.
+- Warna menu diatur lewat atribut `data-tema` dan variabel CSS di `public/css/siprokes.css`
+  (bagian *Tema warna per menu*). Untuk mengganti warna satu menu, cukup ubah baris menu itu.
 
 ---
 
-## Ide Pengembangan Lanjutan
+## Tim & Cara Kerja Bersama
 
+| Anggota | Menu yang dipegang |
+| --- | --- |
+| Jerico | Kesehatan Keluarga (Kesehatan Anak, Kesehatan Ibu, Usia Produktif & Lanjut), Sarana Kesehatan, Pembiayaan Kesehatan |
+| Gherald | Gambaran Umum, Kesehatan Lingkungan |
+| Benjamin | Pengendalian Penyakit, SDM Kesehatan |
+
+Aturan kerja bersama:
+1. Sebelum mulai: `git pull`.
+2. Setelah selesai: `php artisan test` (harus lulus semua), lalu `git add .`, `git commit -m "pesan yang jelas"`, `git push`.
+3. Catat keputusan dan perubahan penting di `CATATAN-TIM.txt`.
+
+---
+
+## Rencana Pengembangan
+
+- **Peta interaktif 16 kecamatan** (sedang dikerjakan, belum digabung): kecamatan diwarnai menurut indikator pilihan,
+  per 10.000 penduduk atau jumlah, tanpa perlu internet.
 - Menambahkan data rumah sakit (BOR, ALOS, dan lainnya).
-- Membuat peta sebaran per kecamatan (Leaflet + GeoJSON kecamatan Kota Semarang).
 - Menambahkan target/capaian SPM per indikator dengan warna merah–kuning–hijau.
 - Menambahkan aturan pemeriksaan data antarindikator (misalnya cakupan melebihi sasaran).
 - Menambahkan ekspor dashboard ke PDF.
