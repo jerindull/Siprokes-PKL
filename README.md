@@ -1,3 +1,5 @@
+<p align="center"><img src="public/img/logo-siprokes.svg" alt="Logo SIPROKES" width="96"></p>
+
 # SIPROKES – Sistem Informasi Profil Kesehatan Kota Semarang
 
 Web untuk menyajikan **Profil Kesehatan Kota Semarang** dalam bentuk dashboard.
@@ -272,6 +274,8 @@ Sebelum `git push`, pastikan semua pengujian lulus.
 - Job import/ekspor bawaan Filament melakukan login ulang yang mengganti sesi. Pada mode `sync`, hal ini
   bisa memunculkan error **419 Page Expired**. Masalah ini diatasi dengan `app/Jobs/TanpaGantiSesi.php`.
 - Avatar admin memakai inisial buatan sendiri (`app/Filament/AvatarInisial.php`), jadi tidak bergantung pada internet.
+- Logo SIPROKES (palang kesehatan + grafik batang naik) ada di `public/img/` dalam format SVG: `logo-siprokes.svg` (ikon),
+  `logo-siprokes-admin.svg` dan `-gelap.svg` (logo + tulisan untuk panel admin). Ikon tab browser: `public/favicon.svg` dan `favicon.ico`.
 - Font Plus Jakarta Sans diambil dari Google Fonts. Kalau offline, otomatis memakai font bawaan sistem.
 - Warna menu diatur lewat atribut `data-tema` dan variabel CSS di `public/css/siprokes.css`
   (bagian *Tema warna per menu*). Untuk mengganti warna satu menu, cukup ubah baris menu itu.

@@ -29,6 +29,11 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('SIPROKES Admin')
+            // Logo SIPROKES (palang kesehatan + grafik batang) di pojok kiri atas dan halaman login
+            ->brandLogo(asset('img/logo-siprokes-admin.svg'))
+            ->darkModeBrandLogo(asset('img/logo-siprokes-admin-gelap.svg'))
+            ->brandLogoHeight('2.5rem')
+            ->favicon(asset('favicon.svg'))
             ->defaultAvatarProvider(\App\Filament\AvatarInisial::class)
             ->colors([
                 'primary' => Color::Red,

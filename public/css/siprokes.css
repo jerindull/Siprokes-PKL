@@ -40,7 +40,7 @@ a { color: inherit; text-decoration: none; }
 .header { background: linear-gradient(100deg, var(--merah-tua), var(--merah) 55%, var(--tema-terang)); transition: background .3s; color: #fff; padding: 22px 0 88px; }
 .header-atas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: flex; align-items: center; gap: 12px; }
-.logo-ikon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); display: grid; place-items: center; font-size: 26px; font-weight: 700; line-height: 1; }
+.logo-ikon { width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(15, 23, 42, .18); }
 .logo-nama { display: block; font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
 .logo-sub { display: block; font-size: 12px; color: var(--tema-muda); }
 .header-kanan { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

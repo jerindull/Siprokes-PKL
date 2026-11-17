@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logo SIPROKES: palang kesehatan + grafik batang naik (kesehatan + data) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 64">
+<g><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.5" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/><g><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b91c1c"/><stop offset="1" stop-color="#f43f5e"/></linearGradient></defs><path d="M23 8h14v15h15v14H37v15H23V37H8V23h15z" fill="url(#sg)"/><rect x="41" y="48" width="4.5" height="8" rx="1.5" fill="#b91c1c"/><rect x="47.5" y="44" width="4.5" height="12" rx="1.5" fill="#dc2626"/><rect x="54" y="40" width="4.5" height="16" rx="1.5" fill="#f43f5e"/></g></g>
+<text x="76" y="38" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="27" font-weight="800" fill="#ffffff" letter-spacing="-0.3">SIPROKES</text>
+<text x="77" y="56" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#94a3b8" letter-spacing="1.5">PANEL ADMIN</text>
+</svg>
