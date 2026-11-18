@@ -336,7 +336,10 @@ tr:target td { background: #fef9c3; }
 .cek input { width: 16px; height: 16px; accent-color: var(--merah); }
 
 .lokasi-baris { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.lokasi-status { margin: 0; font-size: 13px; color: var(--teks-2); }
+.pilih-kec { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--teks-2); }
+.pilih-kec select { font: inherit; font-size: 14px; padding: 9px 10px; border: 1px solid var(--garis); border-radius: 10px; background: #fff; color: var(--teks); }
+.pilih-kec select:focus { outline: 0; border-color: var(--merah); box-shadow: 0 0 0 3px rgba(220,38,38,.12); }
+.lokasi-status { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--teks-2); }
 .lokasi-status.berhasil { color: #15803d; }
 .lokasi-status.gagal { color: var(--merah-tua); }
 

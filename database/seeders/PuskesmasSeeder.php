@@ -10,8 +10,11 @@ use Illuminate\Database\Seeder;
  * dan status layanan (dari database/data/puskesmas.csv).
  *
  * Sumber lokasi: Google Maps & OpenStreetMap (dicek November 2026).
+ * Telepon: Google Maps; yang kosong diisi dari daftar telepon puskesmas PPID Kota Semarang (2022).
  * Status rawat inap: puskesmas yang mencatat kunjungan rawat inap di data Profil Kesehatan 2023–2025.
- * Layanan 24 jam: sementara disamakan dengan status rawat inap — konfirmasi ke Dinkes, lalu ubah di panel admin.
+ * Buka 24 jam: 10 puskesmas rawat inap yang diumumkan Dinkes Kota Semarang tetap buka 24 jam
+ * (dinkes.semarangkota.go.id/content/post/309, April 2022). Data yang masih perlu dikonfirmasi
+ * ada di docs/cek-data-puskesmas.xlsx; hasilnya diperbaiki lewat panel admin.
  */
 class PuskesmasSeeder extends Seeder
 {

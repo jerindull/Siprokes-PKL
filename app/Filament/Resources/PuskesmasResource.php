@@ -65,7 +65,7 @@ class PuskesmasResource extends Resource
                         ->placeholder('(024) 1234567'),
                     Forms\Components\Group::make([
                         Forms\Components\Toggle::make('rawat_inap')->label('Puskesmas rawat inap'),
-                        Forms\Components\Toggle::make('layanan_24_jam')->label('Layanan gawat darurat 24 jam'),
+                        Forms\Components\Toggle::make('layanan_24_jam')->label('Buka 24 jam'),
                     ]),
                 ]),
         ]);
@@ -93,7 +93,7 @@ class PuskesmasResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('kecamatan')
                     ->options(fn () => Puskesmas::distinct()->orderBy('kecamatan')->pluck('kecamatan', 'kecamatan')->all()),
-                Tables\Filters\TernaryFilter::make('layanan_24_jam')->label('Layanan 24 jam'),
+                Tables\Filters\TernaryFilter::make('layanan_24_jam')->label('Buka 24 jam'),
                 Tables\Filters\Filter::make('tanpa_koordinat')
                     ->label('Belum ada koordinat')
                     ->query(fn ($query) => $query->where(fn ($q) => $q->whereNull('latitude')->orWhereNull('longitude'))),

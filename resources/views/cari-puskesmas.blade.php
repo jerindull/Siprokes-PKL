@@ -1,6 +1,7 @@
 {{--
     Cari Puskesmas: pencarian nama/kecamatan/jalan, puskesmas terdekat dari lokasi pengguna,
-    tombol rute Google Maps, telepon, dan filter layanan 24 jam. Memakai kerangka layouts.publik.
+    tombol rute Google Maps, telepon, dan filter buka 24 jam. Kalau GPS tidak bisa dipakai (misalnya dibuka dari HP
+    lewat http://IP-laptop), pengunjung memilih kecamatannya sebagai titik awal. Memakai kerangka layouts.publik.
 --}}
 @extends('layouts.publik')
 
@@ -25,10 +26,12 @@
                 <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
                 <input type="search" id="q" name="q" value="{{ $q }}" placeholder="Ketik nama puskesmas, kecamatan, atau jalan…" autocomplete="off">
             </div>
-            <label class="cek">
-                <input type="checkbox" name="24jam" value="1" id="filter-24" @checked($hanya24Jam)>
-                Hanya layanan 24 jam <span class="redup">({{ $jumlah24Jam }})</span>
-            </label>
+            @if($jumlah24Jam > 0)
+                <label class="cek">
+                    <input type="checkbox" name="24jam" value="1" id="filter-24" @checked($hanya24Jam)>
+                    Hanya yang buka 24 jam <span class="redup">({{ $jumlah24Jam }})</span>
+                </label>
+            @endif
             <noscript><button class="tombol tombol-utama">Cari</button></noscript>
         </form>
 
@@ -37,6 +40,15 @@
                 <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
                 Puskesmas terdekat dari lokasi saya
             </button>
+            <label class="pilih-kec">
+                <span id="label-kec">atau pilih kecamatan Anda</span>
+                <select id="pilih-kec" aria-labelledby="label-kec">
+                    <option value="">— Kecamatan —</option>
+                    @foreach($pusatKecamatan as $namaKec => [$latKec, $lngKec])
+                        <option value="{{ $namaKec }}" data-lat="{{ $latKec }}" data-lng="{{ $lngKec }}">{{ $namaKec }}</option>
+                    @endforeach
+                </select>
+            </label>
             <p class="lokasi-status" id="lokasi-status" role="status" aria-live="polite"></p>
         </div>
     </section>
@@ -64,7 +76,7 @@
 
                     @if($p->layanan_24_jam || $p->rawat_inap)
                         <div class="lencana-baris">
-                            @if($p->layanan_24_jam)<span class="lencana lencana-merah">Gawat darurat 24 jam</span>@endif
+                            @if($p->layanan_24_jam)<span class="lencana lencana-merah">Buka 24 jam</span>@endif
                             @if($p->rawat_inap)<span class="lencana">Rawat inap</span>@endif
                         </div>
                     @endif
@@ -97,9 +109,10 @@
         </div>
 
         <p class="ket catatan-jarak">
-            Jarak dihitung lurus dari lokasi Anda (bukan jarak tempuh). Rute dan perkiraan waktu perjalanan dibuka di Google Maps.
-            Status layanan 24 jam dan nomor telepon sebaiknya dikonfirmasi ke puskesmas.
-            Data lokasi: Dinas Kesehatan Kota Semarang, Google Maps &amp; OpenStreetMap (diolah).
+            Jarak dihitung lurus dari lokasi Anda, atau dari titik tengah kecamatan yang dipilih (bukan jarak tempuh).
+            Rute dan perkiraan waktu perjalanan dibuka di Google Maps, yang memakai lokasi HP Anda sendiri.
+            Status buka 24 jam mengikuti pengumuman Dinas Kesehatan Kota Semarang untuk puskesmas rawat inap; sebaiknya telepon dulu sebelum datang.
+            Data lokasi dan telepon: Dinas Kesehatan Kota Semarang, PPID Kota Semarang, Google Maps &amp; OpenStreetMap (diolah).
         </p>
     </section>
 
@@ -110,6 +123,7 @@
     var inputCari = document.getElementById('q');
     var filter24 = document.getElementById('filter-24');
     var tombolLokasi = document.getElementById('tombol-lokasi');
+    var pilihKec = document.getElementById('pilih-kec');
     var status = document.getElementById('lokasi-status');
     var judul = document.getElementById('judul-hasil');
     var jumlah = document.getElementById('jumlah-hasil');
@@ -119,7 +133,10 @@
     // Dengan JavaScript aktif, pencarian langsung menyaring tanpa memuat ulang halaman.
     document.getElementById('form-cari').addEventListener('submit', function (e) { e.preventDefault(); terapkan(); });
     inputCari.addEventListener('input', terapkan);
-    filter24.addEventListener('change', terapkan);
+    if (filter24) filter24.addEventListener('change', terapkan);
+
+    // Simpan tautan rute asli, supaya titik awal bisa diganti / dilepas lagi.
+    kartu.forEach(function (k) { var r = k.querySelector('.aksi-rute'); r.dataset.asli = r.href; });
 
     // Jarak garis lurus antara dua titik di bumi (rumus haversine), dalam km.
     function jarakKm(lat1, lng1, lat2, lng2) {
@@ -136,7 +153,7 @@
 
     function terapkan() {
         var kata = inputCari.value.trim().toLowerCase();
-        var hanya24 = filter24.checked;
+        var hanya24 = filter24 ? filter24.checked : false;
         var tampil = 0;
 
         kartu.forEach(function (k) {
@@ -156,7 +173,7 @@
         }
 
         judul.textContent = lokasiSaya
-            ? (kata ? 'Hasil "' + inputCari.value.trim() + '", dari yang terdekat' : 'Puskesmas terdekat dari lokasi Anda')
+            ? (kata ? 'Hasil "' + inputCari.value.trim() + '", dari yang terdekat' : 'Puskesmas terdekat dari ' + lokasiSaya.nama)
             : (kata ? 'Hasil pencarian "' + inputCari.value.trim() + '"' : 'Semua puskesmas');
         jumlah.textContent = tampil + ' puskesmas';
         kosong.hidden = tampil > 0;
@@ -168,8 +185,9 @@
         history.replaceState(null, '', url);
     }
 
-    function pakaiLokasi(lat, lng, akurasi) {
-        lokasiSaya = { lat: lat, lng: lng };
+    // dariGps = true: titik dari GPS perangkat. false: titik tengah kecamatan pilihan pengunjung.
+    function pakaiLokasi(lat, lng, akurasi, dariGps, namaKec) {
+        lokasiSaya = { lat: lat, lng: lng, nama: dariGps ? 'lokasi Anda' : 'Kec. ' + namaKec };
         kartu.forEach(function (k) {
             var label = k.querySelector('.pkm-jarak');
             var rute = k.querySelector('.aksi-rute');
@@ -178,14 +196,17 @@
                 k.dataset.km = km;
                 label.textContent = formatJarak(km);
                 label.hidden = false;
-                // Rute dimulai dari titik pengguna saat ini.
-                var u = new URL(rute.href);
-                u.searchParams.set('origin', lat + ',' + lng);
+                // Dari GPS: rute dimulai dari titik pengguna. Dari kecamatan: titik awal dibiarkan kosong,
+                // supaya Google Maps memakai lokasi HP sendiri (titik tengah kecamatan hanya perkiraan).
+                var u = new URL(rute.dataset.asli);
+                if (dariGps) u.searchParams.set('origin', lat + ',' + lng);
                 rute.href = u.toString();
             }
         });
-        status.textContent = 'Lokasi ditemukan' + (akurasi ? ' (ketepatan ±' + Math.round(akurasi) + ' m)' : '') +
-            '. Daftar diurutkan dari yang terdekat.';
+        status.textContent = dariGps
+            ? 'Lokasi ditemukan' + (akurasi ? ' (ketepatan ±' + Math.round(akurasi) + ' m)' : '') + '. Daftar diurutkan dari yang terdekat.'
+            : 'Diurutkan dari titik tengah Kec. ' + namaKec + ' (perkiraan). Puskesmas di kecamatan sebelah bisa saja lebih dekat.';
+        if (dariGps) pilihKec.value = '';
         status.className = 'lokasi-status berhasil';
         tombolLokasi.disabled = false;
         terapkan();
@@ -193,11 +214,19 @@
         if (pertama) pertama.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
+    // Kalau GPS gagal, arahkan ke pilihan kecamatan sebagai jalan keluar.
     function gagal(pesan) {
-        status.textContent = pesan;
+        status.textContent = pesan + ' Sementara itu, pilih kecamatan Anda di kolom kecamatan.';
         status.className = 'lokasi-status gagal';
         tombolLokasi.disabled = false;
+        pilihKec.focus();
     }
+
+    pilihKec.addEventListener('change', function () {
+        var o = pilihKec.options[pilihKec.selectedIndex];
+        if (!o.value) return;
+        pakaiLokasi(parseFloat(o.dataset.lat), parseFloat(o.dataset.lng), null, false, o.value);
+    });
 
     // Tombol lokasi hanya muncul kalau browser mendukung geolokasi.
     if ('geolocation' in navigator) {
@@ -205,22 +234,21 @@
         tombolLokasi.addEventListener('click', function () {
             // Browser hanya mengizinkan lokasi di https:// atau localhost.
             if (!window.isSecureContext) {
-                gagal('Lokasi tidak bisa diambil karena halaman ini tidak dibuka lewat https:// atau localhost. ' +
-                      'Buka SIPROKES lewat alamat https, lalu coba lagi.');
+                gagal('Lokasi GPS tidak bisa diambil karena halaman ini tidak dibuka lewat https:// atau localhost.');
                 return;
             }
             tombolLokasi.disabled = true;
             status.textContent = 'Mencari lokasi Anda…';
             status.className = 'lokasi-status';
             navigator.geolocation.getCurrentPosition(
-                function (pos) { pakaiLokasi(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy); },
+                function (pos) { pakaiLokasi(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy, true); },
                 function (err) {
                     if (err.code === err.PERMISSION_DENIED) {
-                        gagal('Izin lokasi ditolak. Aktifkan izin lokasi untuk situs ini di pengaturan browser, lalu coba lagi.');
+                        gagal('Izin lokasi ditolak. Aktifkan izin lokasi untuk situs ini di pengaturan browser.');
                     } else if (err.code === err.TIMEOUT) {
-                        gagal('Lokasi terlalu lama ditemukan. Pastikan GPS / lokasi perangkat aktif, lalu coba lagi.');
+                        gagal('Lokasi terlalu lama ditemukan. Pastikan GPS / lokasi perangkat aktif.');
                     } else {
-                        gagal('Lokasi tidak bisa ditemukan. Pastikan GPS / lokasi perangkat aktif, lalu coba lagi.');
+                        gagal('Lokasi tidak bisa ditemukan. Pastikan GPS / lokasi perangkat aktif.');
                     }
                 },
                 { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }

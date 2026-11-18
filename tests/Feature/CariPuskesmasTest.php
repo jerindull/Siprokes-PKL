@@ -54,6 +54,48 @@ class CariPuskesmasTest extends TestCase
             ->assertDontSee('Puskesmas Miroto'); // bukan rawat inap
     }
 
+    public function test_label_buka_24_jam_mengikuti_daftar_dinkes(): void
+    {
+        // 10 puskesmas rawat inap yang diumumkan Dinkes Kota Semarang tetap buka 24 jam
+        $daftar = ['Bangetayu', 'Gunungpati', 'Halmahera', 'Karangdoro', 'Karangmalang', 'Mangkang', 'Ngaliyan', 'Ngesrep', 'Srondol', 'Tlogosari Kulon'];
+        $this->assertSame($daftar, Puskesmas::where('layanan_24_jam', true)->orderBy('nama')->pluck('nama')->all());
+
+        $this->get('/cari-puskesmas')
+            ->assertSee('Buka 24 jam')
+            ->assertSee('Hanya yang buka 24 jam')
+            ->assertDontSee('Gawat darurat 24 jam');
+    }
+
+    public function test_filter_24_jam_disembunyikan_kalau_belum_ada_data(): void
+    {
+        Puskesmas::query()->update(['layanan_24_jam' => false]);
+
+        $this->get('/cari-puskesmas')
+            ->assertOk()
+            ->assertDontSee('Hanya yang buka 24 jam')
+            ->assertDontSee('Buka 24 jam');
+    }
+
+    public function test_pilihan_kecamatan_tersedia_sebagai_cadangan_gps(): void
+    {
+        // Setiap kecamatan puskesmas punya titik tengah, dan titik itu berada di Kota Semarang
+        foreach (Puskesmas::pluck('kecamatan')->unique() as $kec) {
+            $this->assertArrayHasKey($kec, Puskesmas::PUSAT_KECAMATAN, "titik tengah Kec. {$kec} belum ada");
+        }
+        $this->assertCount(16, Puskesmas::PUSAT_KECAMATAN);
+
+        $halaman = $this->get('/cari-puskesmas')->assertOk()->assertSee('atau pilih kecamatan Anda');
+        foreach (Puskesmas::PUSAT_KECAMATAN as $kec => [$lat, $lng]) {
+            $this->assertTrue($lat > -7.2 && $lat < -6.9 && $lng > 110.2 && $lng < 110.6, "{$kec} di luar Semarang");
+            $halaman->assertSee('<option value="' . $kec . '" data-lat="' . $lat . '" data-lng="' . $lng . '">', escape: false);
+        }
+    }
+
+    public function test_semua_puskesmas_punya_nomor_telepon(): void
+    {
+        $this->assertSame([], Puskesmas::whereNull('telepon')->pluck('nama')->all());
+    }
+
     public function test_tombol_rute_mengarah_ke_google_maps_dengan_koordinat(): void
     {
         $p = Puskesmas::where('nama', 'Ngesrep')->first();

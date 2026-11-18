@@ -45,7 +45,7 @@ hasil konversi 67 spreadsheet Dinkes dari tiga anggota tim. Proses dan catatan d
 | **Panel admin** (`/admin`) | Login · kelola data kesehatan, puskesmas, indikator · **Import CSV** dengan validasi per baris · **Ekspor** ke Excel/CSV · widget kelengkapan data |
 | **Pemeriksaan Data** (`/admin/pemeriksaan-data`) | Pemeriksaan kualitas data otomatis: semua bernilai 0, sama persis dengan tahun lalu, perubahan tidak wajar, dua indikator yang isinya sama, data kurang lengkap · tautan langsung ke data terkait · jumlah temuan tampil di menu samping |
 | **Validasi import** | Indikator dan puskesmas harus terdaftar · nilai harus angka ≥ 0 · indikator per puskesmas wajib diisi nama puskesmas · upload ulang = **update**, bukan data dobel · terima format angka Indonesia (`1.950`) dan pemisah `;` dari Excel Indonesia |
-| **Cari Puskesmas** (`/cari-puskesmas`) | Cari puskesmas berdasarkan nama/kecamatan/jalan · tombol **Puskesmas terdekat dari lokasi saya** (pakai GPS HP/laptop, diurutkan dari yang terdekat) · tombol **Rute** ke Google Maps · tombol **Telepon** · filter **layanan 24 jam** · data lokasi bisa diubah admin di menu Puskesmas |
+| **Cari Puskesmas** (`/cari-puskesmas`) | Cari puskesmas berdasarkan nama/kecamatan/jalan · tombol **Puskesmas terdekat dari lokasi saya** (pakai GPS HP/laptop, diurutkan dari yang terdekat) · cadangan **pilih kecamatan** kalau GPS tidak bisa dipakai · tombol **Rute** ke Google Maps · tombol **Telepon** · filter **buka 24 jam** · data lokasi bisa diubah admin di menu Puskesmas |
 | **Bisa jalan offline** | Dashboard publik tidak memakai CDN, jadi tetap tampil tanpa internet (aman untuk expo) |
 | **Tampilan ponsel** | Semua halaman publik menyesuaikan layar HP; tombol menu bisa digeser ke samping |
 
@@ -58,11 +58,13 @@ Halaman `/cari-puskesmas` (tombol **Cari Puskesmas** di header dashboard) memban
 1. **Cari nama** puskesmas, kecamatan, atau nama jalan. Daftar tersaring langsung saat mengetik.
 2. Klik **Puskesmas terdekat dari lokasi saya**. Browser meminta izin lokasi, lalu daftar diurutkan dari yang terdekat (jarak garis lurus, rumus haversine) dan puskesmas terdekat ditandai.
 3. Klik **Rute**: Google Maps terbuka dengan rute dari lokasi Anda ke puskesmas itu (tanpa API key).
-4. Centang **Hanya layanan 24 jam** untuk keadaan darurat.
+4. Kalau lokasi GPS tidak bisa diambil, **pilih kecamatan** di samping (atau di bawah) tombol. Daftar diurutkan dari titik tengah kecamatan itu (perkiraan).
+5. Centang **Hanya yang buka 24 jam** untuk keadaan darurat.
 
 Catatan penting:
-- **Lokasi hanya bisa diambil di `https://` atau `localhost`** (aturan keamanan browser). Di laptop sendiri (`http://localhost:8000`) langsung jalan. Kalau dibuka dari HP lewat IP laptop (`http://192.168.x.x:8000`), browser **menolak** memberi lokasi. Untuk demo dari HP, gunakan alamat https (misalnya hosting, atau tunnel seperti `ngrok http 8000`). Pencarian nama dan tombol rute tetap jalan tanpa https.
-- Data lokasi ada di `database/data/puskesmas.csv` (kolom `alamat, latitude, longitude, telepon, rawat_inap, layanan_24_jam`). Koordinat dan telepon diambil dari Google Maps & OpenStreetMap (November 2026). **Status 24 jam sementara disamakan dengan status rawat inap** (10 puskesmas yang mencatat kunjungan rawat inap di data Profil Kesehatan). Konfirmasi ke Dinkes lalu perbaiki lewat **Admin → Puskesmas → Ubah**.
+- **Lokasi hanya bisa diambil di `https://` atau `localhost`** (aturan keamanan browser). Di laptop sendiri (`http://localhost:8000`) langsung jalan. Kalau dibuka dari HP lewat IP laptop (`http://192.168.x.x:8000`), browser **menolak** memberi lokasi. Halaman otomatis mengarahkan pengunjung ke **pilihan kecamatan**, dan tombol **Rute** tetap memakai GPS HP sendiri karena rutenya dibuka di aplikasi Google Maps. Kalau ingin tombol lokasi tetap jalan di HP, buka lewat alamat https, misalnya tunnel `cloudflared tunnel --url http://localhost:8000` atau `ngrok http 8000`. Tunnel membuat situs bisa dibuka siapa saja yang tahu alamatnya, jadi matikan setelah demo.
+- Data lokasi ada di `database/data/puskesmas.csv` (kolom `alamat, latitude, longitude, telepon, rawat_inap, layanan_24_jam`). Koordinat dan telepon diambil dari Google Maps & OpenStreetMap (November 2026); telepon yang kosong diisi dari [daftar telepon puskesmas PPID Kota Semarang](https://ppid.semarangkota.go.id/kb/daftar-puskesmas-di-kota-semarang/) (2022). **Buka 24 jam** = 10 puskesmas rawat inap yang [diumumkan Dinkes Kota Semarang](https://dinkes.semarangkota.go.id/content/post/309) tetap buka 24 jam (2022).
+- Data yang sumbernya berbeda-beda (telepon dan alamat) tercatat di **`docs/cek-data-puskesmas.xlsx`**. Bawa ke Dinkes, isi kolom kuning, lalu perbaiki lewat **Admin → Puskesmas → Ubah**.
 - Database yang sudah ada cukup diperbarui dengan:
   ```bash
   php artisan migrate

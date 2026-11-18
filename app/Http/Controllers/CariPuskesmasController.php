@@ -9,7 +9,8 @@ use Illuminate\Http\Request;
 /**
  * Halaman publik "Cari Puskesmas":
  * - cari puskesmas berdasarkan nama / kecamatan / alamat, lalu buka rute di Google Maps
- * - cari puskesmas terdekat dari lokasi pengguna (dihitung di browser, lihat view)
+ * - cari puskesmas terdekat dari lokasi pengguna (dihitung di browser, lihat view);
+ *   kalau GPS tidak bisa dipakai, pengunjung memilih kecamatannya sebagai titik awal
  *
  * Pencarian juga dikerjakan di server (?q=...) supaya halaman tetap berfungsi
  * walaupun JavaScript mati. Kalau JavaScript aktif, daftar disaring langsung saat mengetik.
@@ -41,6 +42,7 @@ class CariPuskesmasController extends Controller
             'hanya24Jam' => $hanya24Jam,
             'jumlahSemua' => Puskesmas::count(),
             'jumlah24Jam' => Puskesmas::where('layanan_24_jam', true)->count(),
+            'pusatKecamatan' => Puskesmas::PUSAT_KECAMATAN,
         ]);
     }
 }
