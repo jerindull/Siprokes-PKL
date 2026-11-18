@@ -1,40 +1,40 @@
-nama,kecamatan
-Ngesrep,Banyumanik
-Padangsari,Banyumanik
-Pudak Payung,Banyumanik
-Srondol,Banyumanik
-Candilama,Candisari
-Kagok,Candisari
-Pegandan,Gajahmungkur
-Gayamsari,Gayamsari
-Bangetayu,Genuk
-Genuk,Genuk
-Gunungpati,Gunungpati
-Sekaran,Gunungpati
-Karangmalang,Mijen
-Mijen,Mijen
-Ngaliyan,Ngaliyan
-Purwoyoso,Ngaliyan
-Tambakaji,Ngaliyan
-Plamongan Sari,Pedurungan
-Tlogosari Kulon,Pedurungan
-Tlogosari Wetan,Pedurungan
-Karangayu,Semarang Barat
-Krobokan,Semarang Barat
-Lebdosari,Semarang Barat
-Manyaran,Semarang Barat
-Ngemplak Simongan,Semarang Barat
-Lamper Tengah,Semarang Selatan
-Pandanaran,Semarang Selatan
-Miroto,Semarang Tengah
-Poncol,Semarang Tengah
-Bugangan,Semarang Timur
-Halmahera,Semarang Timur
-Karangdoro,Semarang Timur
-Bandarharjo,Semarang Utara
-Bulu Lor,Semarang Utara
-Bulusan,Tembalang
-Kedungmundu,Tembalang
-Rowosari,Tembalang
-Karanganyar,Tugu
-Mangkang,Tugu
+nama,kecamatan,alamat,latitude,longitude,telepon,rawat_inap,layanan_24_jam
+Ngesrep,Banyumanik,"Jl. Teuku Umar No.271, Ngesrep, Kec. Banyumanik, Kota Semarang, Jawa Tengah 50262",-7.0335979,110.4184921,(024) 7474113,1,1
+Padangsari,Banyumanik,"Jl. Meranti Raya No.389, Padangsari, Kec. Banyumanik, Kota Semarang, Jawa Tengah 50263",-7.0705237,110.4217239,(024) 7472460,0,0
+Pudak Payung,Banyumanik,"Jl. Payung Mas Raya, Pudakpayung, Kec. Banyumanik, Kota Semarang, Jawa Tengah 50265",-7.0912837,110.414377,(024) 7462711,0,0
+Srondol,Banyumanik,"Jl. Setia Budi No.209, Srondol Kulon, Kec. Banyumanik, Kota Semarang, Jawa Tengah 50263",-7.0588873,110.4141692,0895-3329-47444,1,1
+Candilama,Candisari,"Jl. Dr. Wahidin No.22, Jomblang, Kec. Candisari, Kota Semarang, Jawa Tengah 50257",-7.0133408,110.4317098,(024) 8310515,0,0
+Kagok,Candisari,"Jl. Telomoyo No.3, Wonotingal, Kec. Candisari, Kota Semarang, Jawa Tengah 50252",-7.0084814,110.4172468,(024) 8312573,0,0
+Pegandan,Gajahmungkur,"Jl. Lamongan Barat I, Bendan Ngisor, Kec. Gajahmungkur, Kota Semarang, Jawa Tengah",-7.0128778,110.3947066,0811-2821-590,0,0
+Gayamsari,Gayamsari,"Jl. Slamet Riyadi No.4A, Gayamsari, Kec. Gayamsari, Kota Semarang, Jawa Tengah 50248",-6.9998759,110.4489114,0822-4100-3299,0,0
+Bangetayu,Genuk,"Jl. Banget Ayu Raya, Bangetayu Wetan, Kec. Genuk, Kota Semarang, Jawa Tengah 50115",-6.9829767,110.4765208,0812-4141-5533,1,1
+Genuk,Genuk,"Jl. Genuksari No.33, Genuksari, Kec. Genuk, Kota Semarang, Jawa Tengah",-6.9662242,110.4775648,(024) 6584188,0,0
+Gunungpati,Gunungpati,"Jl. Mr. Wuryanto No.38, Plalangan, Kec. Gunungpati, Kota Semarang, Jawa Tengah 50221",-7.0864368,110.3657006,(024) 6932140,1,1
+Sekaran,Gunungpati,"Gg. Rambutan No.44, Sekaran, Kec. Gunungpati, Kota Semarang, Jawa Tengah 50229",-7.0520254,110.3934601,0895-0503-0003,0,0
+Karangmalang,Mijen,"Jl. RM. Hadisoebeno Sosrowardoyo, Karangmalang, Kec. Mijen, Kota Semarang, Jawa Tengah 50122",-7.0941504,110.3340978,(024) 76671710,1,1
+Mijen,Mijen,"Jl. RM. Hadisoebeno No.5, Tambangan, Kec. Mijen, Kota Semarang, Jawa Tengah 50215",-7.0818729,110.3096411,0813-9094-2001,0,0
+Ngaliyan,Ngaliyan,"Jl. Wismasari Raya No.18D, Ngaliyan, Kec. Ngaliyan, Kota Semarang, Jawa Tengah 50181",-6.9980969,110.3474334,(024) 7608795,1,1
+Purwoyoso,Ngaliyan,"Jl. Siliwangi No.572, Purwoyoso, Kec. Ngaliyan, Kota Semarang, Jawa Tengah 50145",-6.9882519,110.3672144,(024) 7612927,0,0
+Tambakaji,Ngaliyan,"Jl. Walisongo KM 9, Tambakaji, Kec. Ngaliyan, Kota Semarang, Jawa Tengah 50182",-6.983494,110.350327,(024) 8661743,0,0
+Plamongan Sari,Pedurungan,"Jl. Plamongansari V, Plamongan Sari, Kec. Pedurungan, Kota Semarang, Jawa Tengah 50192",-7.0242055,110.4865873,0811-2700-8945,0,0
+Tlogosari Kulon,Pedurungan,"Jl. Taman Satrio Manah No.2, Tlogosari Kulon, Kec. Pedurungan, Kota Semarang, Jawa Tengah 50196",-6.9809224,110.4572699,(024) 6717051,1,1
+Tlogosari Wetan,Pedurungan,"Jl. Soekarno Hatta No.6, Tlogosari Kulon, Kec. Pedurungan, Kota Semarang, Jawa Tengah 50246",-6.9966943,110.4644148,(024) 6713083,0,0
+Karangayu,Semarang Barat,"Jl. Kenconowungu Selatan III No.28, Karangayu, Kec. Semarang Barat, Kota Semarang, Jawa Tengah 50149",-6.9803542,110.3926613,(024) 7606065,0,0
+Krobokan,Semarang Barat,"Jl. Tri Tunggal, Krobokan, Kec. Semarang Barat, Kota Semarang, Jawa Tengah",-6.9707371,110.3964428,0811-2666-639,0,0
+Lebdosari,Semarang Barat,"Jl. Taman Lebdosari, Kalibanteng Kulon, Kec. Semarang Barat, Kota Semarang, Jawa Tengah 50145",-6.9938797,110.3792928,(024) 7610207,0,0
+Manyaran,Semarang Barat,"Jl. Abdulrahman Saleh No.267, Kembangarum, Kec. Semarang Barat, Kota Semarang, Jawa Tengah 50183",-7.00581,110.379342,0813-2930-0079,0,0
+Ngemplak Simongan,Semarang Barat,"Jl. Srinindito IV, Ngemplak Simongan, Kec. Semarang Barat, Kota Semarang, Jawa Tengah 50148",-7.0008103,110.3931282,0823-7460-7676,0,0
+Lamper Tengah,Semarang Selatan,"Jl. Lamper Tengah Gg. XV No.18, Lamper Tengah, Kec. Semarang Selatan, Kota Semarang, Jawa Tengah 50248",-7.0052309,110.4472873,(024) 8444808,0,0
+Pandanaran,Semarang Selatan,"Jl. Pandanaran No.79, Mugassari, Kec. Semarang Selatan, Kota Semarang, Jawa Tengah 50244",-6.986901,110.4148653,(024) 8311470,0,0
+Miroto,Semarang Tengah,"Jl. Taman Seteran Selatan Barat No.3, Miroto, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah 50134",-6.9839029,110.4190191,(024) 3552542,0,0
+Poncol,Semarang Tengah,"Jl. Imam Bonjol No.114, Sekayu, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah 50132",-6.9739391,110.4146955,0822-2624-2789,0,0
+Bugangan,Semarang Timur,"Jl. Musi Raya No.22, Bugangan, Kec. Semarang Timur, Kota Semarang, Jawa Tengah 50126",-6.9718467,110.4365226,(024) 3546061,0,0
+Halmahera,Semarang Timur,"Jl. Halmahera Raya No.38, Karangtempel, Kec. Semarang Timur, Kota Semarang, Jawa Tengah 50232",-6.9948619,110.4376971,(024) 8414894,1,1
+Karangdoro,Semarang Timur,"Jl. Raden Patah No.178, Rejomulyo, Kec. Semarang Timur, Kota Semarang, Jawa Tengah 50227",-6.9637438,110.4357979,,1,1
+Bandarharjo,Semarang Utara,"Jl. Layur No.93, Dadapsari, Kec. Semarang Utara, Kota Semarang, Jawa Tengah",-6.9647937,110.4225547,,0,0
+Bulu Lor,Semarang Utara,"Jl. Banowati Selatan II No.14, Bulu Lor, Kec. Semarang Utara, Kota Semarang, Jawa Tengah 50179",-6.9751179,110.4067409,(024) 3548550,0,0
+Bulusan,Tembalang,"Jl. Timoho Raya, Bulusan, Kec. Tembalang, Kota Semarang, Jawa Tengah 50277",-7.0604111,110.4456542,(024) 35303034,0,0
+Kedungmundu,Tembalang,"Jl. Sambiroto Raya, Sambiroto, Kec. Tembalang, Kota Semarang, Jawa Tengah 50276",-7.0260364,110.4602154,(024) 6717053,0,0
+Rowosari,Tembalang,"Jl. Tunggu Raya, Rowosari, Kec. Tembalang, Kota Semarang, Jawa Tengah",-7.0555651,110.4715754,,0,0
+Karanganyar,Tugu,"Jl. Tirto No.29E, Karanganyar, Kec. Tugu, Kota Semarang, Jawa Tengah 50152",-6.9719222,110.3343725,0821-1818-4488,0,0
+Mangkang,Tugu,"Jl. Jend. Urip Sumoharjo KM 16, Mangkang Kulon, Kec. Tugu, Kota Semarang, Jawa Tengah 50155",-6.9720203,110.2978539,0823-3008-8800,1,1

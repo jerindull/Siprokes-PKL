@@ -19,6 +19,7 @@ hasil konversi 67 spreadsheet Dinkes dari tiga anggota tim. Proses dan catatan d
 ## Daftar Isi
 
 - [Fitur](#fitur)
+- [Cari Puskesmas Terdekat](#cari-puskesmas-terdekat)
 - [Tampilan](#tampilan)
 - [Cara Menjalankan](#cara-menjalankan)
 - [Kalau Ada Masalah](#kalau-ada-masalah)
@@ -44,8 +45,29 @@ hasil konversi 67 spreadsheet Dinkes dari tiga anggota tim. Proses dan catatan d
 | **Panel admin** (`/admin`) | Login · kelola data kesehatan, puskesmas, indikator · **Import CSV** dengan validasi per baris · **Ekspor** ke Excel/CSV · widget kelengkapan data |
 | **Pemeriksaan Data** (`/admin/pemeriksaan-data`) | Pemeriksaan kualitas data otomatis: semua bernilai 0, sama persis dengan tahun lalu, perubahan tidak wajar, dua indikator yang isinya sama, data kurang lengkap · tautan langsung ke data terkait · jumlah temuan tampil di menu samping |
 | **Validasi import** | Indikator dan puskesmas harus terdaftar · nilai harus angka ≥ 0 · indikator per puskesmas wajib diisi nama puskesmas · upload ulang = **update**, bukan data dobel · terima format angka Indonesia (`1.950`) dan pemisah `;` dari Excel Indonesia |
+| **Cari Puskesmas** (`/cari-puskesmas`) | Cari puskesmas berdasarkan nama/kecamatan/jalan · tombol **Puskesmas terdekat dari lokasi saya** (pakai GPS HP/laptop, diurutkan dari yang terdekat) · tombol **Rute** ke Google Maps · tombol **Telepon** · filter **layanan 24 jam** · data lokasi bisa diubah admin di menu Puskesmas |
 | **Bisa jalan offline** | Dashboard publik tidak memakai CDN, jadi tetap tampil tanpa internet (aman untuk expo) |
 | **Tampilan ponsel** | Semua halaman publik menyesuaikan layar HP; tombol menu bisa digeser ke samping |
+
+---
+
+## Cari Puskesmas Terdekat
+
+Halaman `/cari-puskesmas` (tombol **Cari Puskesmas** di header dashboard) membantu warga menemukan puskesmas, misalnya saat ada korban kecelakaan di jalan:
+
+1. **Cari nama** puskesmas, kecamatan, atau nama jalan. Daftar tersaring langsung saat mengetik.
+2. Klik **Puskesmas terdekat dari lokasi saya**. Browser meminta izin lokasi, lalu daftar diurutkan dari yang terdekat (jarak garis lurus, rumus haversine) dan puskesmas terdekat ditandai.
+3. Klik **Rute**: Google Maps terbuka dengan rute dari lokasi Anda ke puskesmas itu (tanpa API key).
+4. Centang **Hanya layanan 24 jam** untuk keadaan darurat.
+
+Catatan penting:
+- **Lokasi hanya bisa diambil di `https://` atau `localhost`** (aturan keamanan browser). Di laptop sendiri (`http://localhost:8000`) langsung jalan. Kalau dibuka dari HP lewat IP laptop (`http://192.168.x.x:8000`), browser **menolak** memberi lokasi. Untuk demo dari HP, gunakan alamat https (misalnya hosting, atau tunnel seperti `ngrok http 8000`). Pencarian nama dan tombol rute tetap jalan tanpa https.
+- Data lokasi ada di `database/data/puskesmas.csv` (kolom `alamat, latitude, longitude, telepon, rawat_inap, layanan_24_jam`). Koordinat dan telepon diambil dari Google Maps & OpenStreetMap (November 2026). **Status 24 jam sementara disamakan dengan status rawat inap** (10 puskesmas yang mencatat kunjungan rawat inap di data Profil Kesehatan). Konfirmasi ke Dinkes lalu perbaiki lewat **Admin → Puskesmas → Ubah**.
+- Database yang sudah ada cukup diperbarui dengan:
+  ```bash
+  php artisan migrate
+  php artisan db:seed --class=PuskesmasSeeder
+  ```
 
 ---
 
@@ -181,7 +203,8 @@ app/
 ├── Models/                      Puskesmas, Indikator, DataKesehatan
 ├── Http/Controllers/
 │   ├── DashboardController.php  Logika dashboard publik (filter tahun, menu, total, perubahan)
-│   └── ProfilPuskesmasController.php  Daftar dan profil puskesmas
+│   ├── ProfilPuskesmasController.php  Daftar dan profil puskesmas
+│   └── CariPuskesmasController.php    Cari puskesmas & puskesmas terdekat
 ├── Filament/
 │   ├── Resources/               Halaman admin: DataKesehatan, Puskesmas, Indikator
 │   ├── Imports/                 DataKesehatanImporter: aturan import CSV & validasi
@@ -204,16 +227,17 @@ resources/views/
 ├── layouts/publik.blade.php     Kerangka halaman publik (kepala, kaki, warna menu)
 ├── dashboard.blade.php          Tampilan dashboard publik
 ├── puskesmas/                   Daftar & profil puskesmas
+├── cari-puskesmas.blade.php     Cari puskesmas terdekat + rute Google Maps
 └── partials/                    Grafik batang & donat, Mode Expo (HTML/CSS/JS, tanpa library)
 public/css/siprokes.css          Gaya tampilan dashboard publik, termasuk warna tiap menu
 docs/                            Panduan menjalankan (PDF), diagram, tangkapan layar
-tests/                           87 pengujian otomatis, termasuk 70 skenario Black Box (php artisan test)
+tests/                           95 pengujian otomatis, termasuk 70 skenario Black Box (php artisan test)
 ```
 
 ### Desain Database
 
 ```
-puskesmas (id, nama, kecamatan)
+puskesmas (id, nama, kecamatan, alamat, latitude, longitude, telepon, rawat_inap, layanan_24_jam)
 indikators (id, menu, sub_menu, nama, satuan, tingkat, urutan)
 data_kesehatans (id, indikator_id → indikators, puskesmas_id → puskesmas [boleh kosong], tahun, nilai)
     unik: (indikator_id, puskesmas_id, tahun)

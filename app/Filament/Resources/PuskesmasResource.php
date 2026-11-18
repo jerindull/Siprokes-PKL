@@ -27,15 +27,47 @@ class PuskesmasResource extends Resource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\TextInput::make('nama')
-                ->label('Nama Puskesmas')
-                ->required()
-                ->unique(ignoreRecord: true)
-                ->maxLength(100),
-            Forms\Components\TextInput::make('kecamatan')
-                ->required()
-                ->maxLength(100)
-                ->datalist(fn () => Puskesmas::distinct()->orderBy('kecamatan')->pluck('kecamatan')->all()),
+            Forms\Components\Section::make('Identitas')
+                ->columns(2)
+                ->schema([
+                    Forms\Components\TextInput::make('nama')
+                        ->label('Nama Puskesmas')
+                        ->required()
+                        ->unique(ignoreRecord: true)
+                        ->maxLength(100),
+                    Forms\Components\TextInput::make('kecamatan')
+                        ->required()
+                        ->maxLength(100)
+                        ->datalist(fn () => Puskesmas::distinct()->orderBy('kecamatan')->pluck('kecamatan')->all()),
+                ]),
+            Forms\Components\Section::make('Lokasi & Kontak')
+                ->description('Dipakai di halaman publik "Cari Puskesmas" untuk menghitung jarak dan membuat rute Google Maps. '
+                    . 'Koordinat bisa disalin dari Google Maps: klik kanan titik puskesmas, lalu klik angka koordinatnya.')
+                ->columns(2)
+                ->schema([
+                    Forms\Components\Textarea::make('alamat')
+                        ->rows(2)
+                        ->maxLength(255)
+                        ->columnSpanFull(),
+                    Forms\Components\TextInput::make('latitude')
+                        ->numeric()
+                        ->minValue(-90)->maxValue(90)
+                        ->placeholder('-7.0512345')
+                        ->helperText('Semarang sekitar -6,9 s.d. -7,2'),
+                    Forms\Components\TextInput::make('longitude')
+                        ->numeric()
+                        ->minValue(-180)->maxValue(180)
+                        ->placeholder('110.4212345')
+                        ->helperText('Semarang sekitar 110,2 s.d. 110,6'),
+                    Forms\Components\TextInput::make('telepon')
+                        ->tel()
+                        ->maxLength(30)
+                        ->placeholder('(024) 1234567'),
+                    Forms\Components\Group::make([
+                        Forms\Components\Toggle::make('rawat_inap')->label('Puskesmas rawat inap'),
+                        Forms\Components\Toggle::make('layanan_24_jam')->label('Layanan gawat darurat 24 jam'),
+                    ]),
+                ]),
         ]);
     }
 
@@ -45,6 +77,13 @@ class PuskesmasResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('nama')->label('Puskesmas')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('kecamatan')->searchable()->sortable()->badge()->color('gray'),
+                Tables\Columns\IconColumn::make('layanan_24_jam')->label('24 jam')->boolean()->sortable(),
+                Tables\Columns\IconColumn::make('lokasi')
+                    ->label('Koordinat')
+                    ->state(fn (Puskesmas $r) => $r->punyaLokasi())
+                    ->boolean(),
+                Tables\Columns\TextColumn::make('telepon')->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('alamat')->limit(40)->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('data_kesehatan_count')
                     ->label('Jumlah Data')
                     ->counts('dataKesehatan')
@@ -54,6 +93,10 @@ class PuskesmasResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('kecamatan')
                     ->options(fn () => Puskesmas::distinct()->orderBy('kecamatan')->pluck('kecamatan', 'kecamatan')->all()),
+                Tables\Filters\TernaryFilter::make('layanan_24_jam')->label('Layanan 24 jam'),
+                Tables\Filters\Filter::make('tanpa_koordinat')
+                    ->label('Belum ada koordinat')
+                    ->query(fn ($query) => $query->where(fn ($q) => $q->whereNull('latitude')->orWhereNull('longitude'))),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

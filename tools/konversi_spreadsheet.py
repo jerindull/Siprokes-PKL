@@ -2,7 +2,7 @@
 Konversi spreadsheet Profil Kesehatan (format Tableau Dinkes) ke format SIPROKES.
 
 Hasil:
-  database/data/puskesmas.csv          nama, kecamatan
+  database/data/puskesmas.csv          nama, kecamatan (+ kolom lokasi yang sudah ada dipertahankan)
   database/data/indikator.csv          menu, sub_menu, nama, satuan, tingkat
   database/data/profil_kesehatan.csv   indikator, puskesmas, tahun, nilai   (semua tahun)
   contoh-csv/profil-kesehatan-<tahun>.csv  file per tahun untuk diupload lewat admin
@@ -418,11 +418,21 @@ indikator = [i for i in indikator if i[2] not in selalu_nol]
 os.makedirs(os.path.join(ROOT, 'database', 'data'), exist_ok=True)
 os.makedirs(os.path.join(ROOT, 'contoh-csv'), exist_ok=True)
 
-with open(os.path.join(ROOT, 'database', 'data', 'puskesmas.csv'), 'w', newline='', encoding='utf-8') as f:
+# Kolom lokasi (alamat, koordinat, telepon, layanan) diisi terpisah untuk fitur "Cari Puskesmas".
+# Kalau puskesmas.csv sudah ada, kolom itu dipertahankan supaya tidak hilang saat konversi diulang.
+KOLOM_LOKASI = ['alamat', 'latitude', 'longitude', 'telepon', 'rawat_inap', 'layanan_24_jam']
+path_pkm = os.path.join(ROOT, 'database', 'data', 'puskesmas.csv')
+lokasi_lama = {}
+if os.path.exists(path_pkm):
+    with open(path_pkm, newline='', encoding='utf-8-sig') as f:
+        lokasi_lama = {r['nama']: r for r in csv.DictReader(f)}
+
+with open(path_pkm, 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f)
-    w.writerow(['nama', 'kecamatan'])
+    w.writerow(['nama', 'kecamatan'] + KOLOM_LOKASI)
     for p, k in sorted(puskesmas.items(), key=lambda x: (x[1], x[0])):
-        w.writerow([p, k])
+        lama = lokasi_lama.get(p, {})
+        w.writerow([p, k] + [lama.get(c, '') for c in KOLOM_LOKASI])
 
 with open(os.path.join(ROOT, 'database', 'data', 'indikator.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f)

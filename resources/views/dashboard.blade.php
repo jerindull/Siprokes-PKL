@@ -27,6 +27,7 @@
         <a href="{{ route('peta', ['tahun' => $tahun]) }}" class="tombol-terang sembunyi-expo">Peta Kecamatan</a>
     @endif
     <a href="{{ route('puskesmas.index', ['tahun' => $tahun]) }}" class="tombol-terang sembunyi-expo">Profil Puskesmas</a>
+    <a href="{{ route('cari-puskesmas') }}" class="tombol-terang sembunyi-expo">Cari Puskesmas</a>
 @endsection
 
 @section('header-judul')
