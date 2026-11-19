@@ -49,13 +49,36 @@ class BlackBoxTest extends TestCase
             ->sum('nilai');
     }
 
-    /** Mengunggah CSV lewat tombol Import CSV yang sebenarnya, lalu mengembalikan catatan impornya. */
-    private function impor(string $isiCsv, string $namaFile = 'uji.csv'): Import
+    /**
+     * Membuat file Excel (.xlsx) dari teks tabel (kolom dipisah koma atau titik koma, tiap sel disimpan sebagai teks
+     * seperti yang diketik admin), lalu mengunggahnya lewat tombol Import Excel yang sebenarnya.
+     */
+    private function impor(string $tabel): Import
+    {
+        $path = tempnam(sys_get_temp_dir(), 'uji') . '.xlsx';
+        $writer = new \OpenSpout\Writer\XLSX\Writer;
+        $writer->openToFile($path);
+        $pemisah = str_contains(strtok($tabel, "\n"), ';') ? ';' : ',';
+        foreach (preg_split('/\R/', trim($tabel)) as $baris) {
+            $writer->addRow(\OpenSpout\Common\Entity\Row::fromValues(str_getcsv($baris, $pemisah, '"', '')));
+        }
+        $writer->close();
+
+        return $this->imporFile($path, 'uji.xlsx');
+    }
+
+    /** Mengunggah file lewat tombol Import Excel, lalu mengembalikan catatan impornya. */
+    private function imporFile(string $path, string $namaFile): Import
     {
         $this->admin();
-        Livewire::test(ManageDataKesehatans::class)
-            ->callAction('import', data: ['file' => UploadedFile::fake()->createWithContent($namaFile, $isiCsv)])
-            ->assertHasNoActionErrors();
+        $uji = Livewire::test(ManageDataKesehatans::class)
+            ->mountAction('import')
+            // Jenis file dibuat pendek: di mode tes Livewire menulis jenis file ke nama file sementara, dan jenis .xlsx
+            // yang panjang membuat path di Windows melebihi ±260 karakter. Jenis file tidak dipakai untuk validasi.
+            ->set('mountedActionsData.0.file', UploadedFile::fake()->createWithContent($namaFile, file_get_contents($path))->mimeType('application/zip'));
+        // Pesan penolakan asli ditampilkan kalau file ditolak (bukan hanya "Berkas wajib diisi")
+        $this->assertSame([], $uji->errors()->all(), 'File ditolak: ' . implode(' | ', $uji->errors()->all()));
+        $uji->callMountedAction()->assertHasNoActionErrors();
 
         return Import::latest('id')->first();
     }
@@ -291,7 +314,7 @@ class BlackBoxTest extends TestCase
     {
         DataKesehatan::where('tahun', 2025)->delete();
         $mulai = microtime(true);
-        $import = $this->impor(file_get_contents(base_path('contoh-csv/profil-kesehatan-2025.csv')), 'profil-kesehatan-2025.csv');
+        $import = $this->imporFile(base_path('contoh-excel/profil-kesehatan-2025.xlsx'), 'profil-kesehatan-2025.xlsx');
         $detik = microtime(true) - $mulai;
 
         $this->assertSame(4983, $import->total_rows);
@@ -301,11 +324,15 @@ class BlackBoxTest extends TestCase
         fwrite(STDERR, sprintf("[UJ-29] impor 4.983 baris: %.1f detik\n", $detik));
     }
 
-    public function test_uj30_impor_pemisah_titik_koma(): void
+    public function test_uj30_impor_file_csv_ditolak(): void
     {
-        $import = $this->impor("indikator;puskesmas;tahun;nilai\nLahir Hidup;Mijen;2026;700\nApotek;;2026;421\n");
-        $this->assertSame(2, $import->successful_rows);
-        $this->assertSame(700.0, $this->nilai('Lahir Hidup', 2026, 'Mijen'));
+        // Sejak versi ini hanya file Excel (.xlsx) yang diterima; file CSV ditolak dengan pesan yang jelas
+        $this->admin();
+        $uji = Livewire::test(ManageDataKesehatans::class)
+            ->mountAction('import')
+            ->set('mountedActionsData.0.file', UploadedFile::fake()->createWithContent('data.csv', "indikator,puskesmas,tahun,nilai\nLahir Hidup,Mijen,2026,700\n"));
+        $this->assertStringContainsString('File CSV tidak diterima lagi', implode(' | ', $uji->errors()->all()));
+        $this->assertSame(0, Import::count());
     }
 
     public function test_uj31_impor_indikator_tidak_terdaftar(): void
@@ -375,7 +402,7 @@ class BlackBoxTest extends TestCase
 
     public function test_uj40_impor_campuran_dan_baris_gagal(): void
     {
-        $import = $this->impor(file_get_contents(base_path('contoh-csv/contoh-data-salah.csv')), 'contoh-data-salah.csv');
+        $import = $this->imporFile(base_path('contoh-excel/contoh-data-salah.xlsx'), 'contoh-data-salah.xlsx');
         $this->assertSame(7, $import->total_rows);
         $this->assertSame(1, $import->successful_rows);
         $this->assertSame(6, $import->getFailedRowsCount());
@@ -408,14 +435,17 @@ class BlackBoxTest extends TestCase
         $export = Export::latest('id')->first();
         $this->assertNotNull($export->completed_at);
         $this->assertSame(4983, $export->successful_rows);
-        $this->get(route('filament.exports.download', ['export' => $export, 'format' => 'xlsx']))->assertOk()->assertDownload();
+        $xlsx = $this->get(route('filament.exports.download', ['export' => $export, 'format' => 'xlsx']))->assertOk()->assertDownload();
         $csv = $this->get(route('filament.exports.download', ['export' => $export, 'format' => 'csv']))->assertOk()->streamedContent();
         $this->assertStringContainsString('indikator,sub_menu,satuan,puskesmas,tahun,nilai', strtok($csv, "\n"));
         $this->assertSame(4984, substr_count(trim($csv), "\n") + 1); // header + 4.983 baris
 
-        // File hasil ekspor dapat diimpor kembali tanpa diubah
+        // File Excel hasil ekspor dapat diimpor kembali tanpa diubah
+        $path = tempnam(sys_get_temp_dir(), 'ekspor') . '.xlsx';
+        file_put_contents($path, $xlsx->baseResponse instanceof \Symfony\Component\HttpFoundation\BinaryFileResponse
+            ? file_get_contents($xlsx->baseResponse->getFile()->getPathname()) : $xlsx->streamedContent());
         DataKesehatan::where('tahun', 2025)->delete();
-        $import = $this->impor($csv, 'ekspor-2025.csv');
+        $import = $this->imporFile($path, 'ekspor-2025.xlsx');
         $this->assertSame(4983, $import->successful_rows);
         $this->assertSame(17531.0, $this->nilai('Lahir Hidup', 2025));
     }
@@ -565,7 +595,7 @@ class BlackBoxTest extends TestCase
     public function test_uj54_bahasa_indonesia(): void
     {
         $this->admin();
-        $this->get('/admin/data-kesehatans')->assertOk()->assertSee('Import CSV')->assertSee('Tambah Data')->assertSee('Cari');
+        $this->get('/admin/data-kesehatans')->assertOk()->assertSee('Import Excel')->assertSee('Tambah Data')->assertSee('Cari');
     }
 
     public function test_uj55_dashboard_tanpa_cdn(): void

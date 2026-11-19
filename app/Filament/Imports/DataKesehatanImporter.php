@@ -31,14 +31,14 @@ class DataKesehatanImporter extends Importer
         return [
             ImportColumn::make('indikator')
                 ->label('Indikator')
-                ->relationship(resolveUsing: 'nama')
+                ->relationship(resolveUsing: fn (?string $state) => self::cariIndikator($state))
                 ->requiredMapping()
                 ->rules(['required'])
                 ->example('Lahir Hidup'),
 
             ImportColumn::make('puskesmas')
                 ->label('Puskesmas')
-                ->relationship(resolveUsing: 'nama')
+                ->relationship(resolveUsing: fn (?string $state) => self::cariPuskesmas($state))
                 ->example('Kedungmundu'),
 
             ImportColumn::make('tahun')
@@ -66,12 +66,47 @@ class DataKesehatanImporter extends Importer
         ];
     }
 
+    /**
+     * Daftar indikator dan puskesmas dibaca sekali per import, bukan sekali per baris.
+     * Satu tahun data berisi ±5.000 baris, jadi ini menghemat ±17.000 query (NFR-01: impor satu tahun < 30 detik).
+     *
+     * @var array{indikator: array<string, Indikator>, puskesmas: array<string, Puskesmas>}|null
+     */
+    private static ?array $daftar = null;
+
+    private static function daftar(): array
+    {
+        return self::$daftar ??= [
+            'indikator' => Indikator::all()->keyBy(fn ($i) => mb_strtolower(trim($i->nama)))->all(),
+            'puskesmas' => Puskesmas::all()->keyBy(fn ($p) => mb_strtolower(trim($p->nama)))->all(),
+        ];
+    }
+
+    /** Pencarian nama tidak membedakan huruf besar/kecil, sama seperti pencarian database sebelumnya. */
+    public static function cariIndikator(?string $nama): ?Indikator
+    {
+        return self::daftar()['indikator'][mb_strtolower(trim((string) $nama))] ?? null;
+    }
+
+    public static function cariPuskesmas(?string $nama): ?Puskesmas
+    {
+        $nama = trim((string) $nama);
+
+        return $nama === '' ? null : (self::daftar()['puskesmas'][mb_strtolower($nama)] ?? null);
+    }
+
+    /** Daftar dibaca ulang di awal setiap potongan import, supaya indikator/puskesmas yang baru ditambah ikut dikenali. */
+    public function __construct(Import $import, array $columnMap, array $options)
+    {
+        parent::__construct($import, $columnMap, $options);
+        self::$daftar = null;
+    }
+
     /** Cari data lama (indikator + puskesmas + tahun) supaya upload ulang = update. */
     public function resolveRecord(): ?DataKesehatan
     {
-        $indikator = Indikator::where('nama', trim((string) ($this->data['indikator'] ?? '')))->first();
-        $puskesmasNama = trim((string) ($this->data['puskesmas'] ?? ''));
-        $puskesmas = $puskesmasNama !== '' ? Puskesmas::where('nama', $puskesmasNama)->first() : null;
+        $indikator = self::cariIndikator($this->data['indikator'] ?? null);
+        $puskesmas = self::cariPuskesmas($this->data['puskesmas'] ?? null);
 
         if (! $indikator || ! is_numeric($this->data['tahun'] ?? null)) {
             return new DataKesehatan(); // akan gagal di validasi dengan pesan yang jelas
@@ -87,7 +122,7 @@ class DataKesehatanImporter extends Importer
     /** Validasi tambahan: indikator per puskesmas wajib punya nama puskesmas, dan sebaliknya. */
     protected function afterValidate(): void
     {
-        $indikator = Indikator::where('nama', trim((string) $this->data['indikator']))->first();
+        $indikator = self::cariIndikator($this->data['indikator'] ?? null);
         $adaPuskesmas = filled($this->data['puskesmas'] ?? null);
 
         if ($indikator?->isPerPuskesmas() && ! $adaPuskesmas) {

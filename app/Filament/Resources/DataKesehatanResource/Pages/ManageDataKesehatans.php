@@ -16,8 +16,9 @@ class ManageDataKesehatans extends ManageRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\ImportAction::make()
-                ->label('Import CSV')
+            // Hanya menerima file Microsoft Excel (.xlsx): template 4 kolom atau spreadsheet asli Tableau Dinkes
+            \App\Filament\Actions\ImportExcelAction::make()
+                ->label('Import Excel')
                 ->icon('heroicon-o-arrow-up-tray')
                 ->color('primary')
                 ->importer(DataKesehatanImporter::class)

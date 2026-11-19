@@ -12,7 +12,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Upload file dengan nama panjang (spreadsheet Tableau) tetap bisa disimpan; lihat UnggahFileLivewire
+        $this->app->bind(\Livewire\Features\SupportFileUploads\FileUploadController::class, \App\Http\Controllers\UnggahFileLivewire::class);
     }
 
     /**

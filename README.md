@@ -3,7 +3,7 @@
 # SIPROKES – Sistem Informasi Profil Kesehatan Kota Semarang
 
 Web untuk menyajikan **Profil Kesehatan Kota Semarang** dalam bentuk dashboard.
-Data diperbarui oleh admin cukup dengan **upload file CSV** (bisa disimpan dari Excel),
+Data diperbarui oleh admin cukup dengan **upload file Microsoft Excel (.xlsx)**, bahkan langsung spreadsheet asli dari Tableau Dinkes,
 tanpa perlu mengedit dashboard secara manual seperti di Tableau.
 
 Dibuat dengan **Laravel 12** dan **Filament 3** (panel admin) sebagai luaran Praktik Kerja Lapangan (PKL)
@@ -23,7 +23,7 @@ hasil konversi 67 spreadsheet Dinkes dari tiga anggota tim. Proses dan catatan d
 - [Tampilan](#tampilan)
 - [Cara Menjalankan](#cara-menjalankan)
 - [Kalau Ada Masalah](#kalau-ada-masalah)
-- [Format File CSV untuk Import](#format-file-csv-untuk-import)
+- [Import Data dari Excel](#import-data-dari-excel)
 - [Skenario Demo Expo](#skenario-demo-expo--2-menit)
 - [Struktur Kode Penting](#struktur-kode-penting)
 - [Sumber Data & Cara Memperbarui](#sumber-data--cara-memperbarui)
@@ -42,9 +42,9 @@ hasil konversi 67 spreadsheet Dinkes dari tiga anggota tim. Proses dan catatan d
 | **Warna per menu** | Setiap menu punya warna sendiri (kepala halaman, tombol menu, dan grafik ikut berganti) · tombol menu tersusun 2 baris × 5 kolom yang sama besar |
 | **Profil puskesmas** (`/puskesmas`) | Daftar 39 puskesmas per kecamatan dengan pencarian · profil satu puskesmas berisi semua indikatornya dari seluruh menu, perubahan dari tahun lalu, urutan dari 39 puskesmas, rata-rata kota, serta indikator tertinggi/terendah |
 | **Mode Expo** (`/?mode=expo`) | Dashboard bergulir sendiri dan berganti menu, diselingi profil puskesmas acak · berhenti 20 detik saat disentuh · Esc untuk keluar |
-| **Panel admin** (`/admin`) | Login · kelola data kesehatan, puskesmas, indikator · **Import CSV** dengan validasi per baris · **Ekspor** ke Excel/CSV · widget kelengkapan data |
+| **Panel admin** (`/admin`) | Login · kelola data kesehatan, puskesmas, indikator · **Import Excel (.xlsx)**: template 4 kolom atau spreadsheet asli Tableau Dinkes, dengan validasi per baris · **Ekspor** ke Excel/CSV · widget kelengkapan data |
 | **Pemeriksaan Data** (`/admin/pemeriksaan-data`) | Pemeriksaan kualitas data otomatis: semua bernilai 0, sama persis dengan tahun lalu, perubahan tidak wajar, dua indikator yang isinya sama, data kurang lengkap · tautan langsung ke data terkait · jumlah temuan tampil di menu samping |
-| **Validasi import** | Indikator dan puskesmas harus terdaftar · nilai harus angka ≥ 0 · indikator per puskesmas wajib diisi nama puskesmas · upload ulang = **update**, bukan data dobel · terima format angka Indonesia (`1.950`) dan pemisah `;` dari Excel Indonesia |
+| **Validasi import** | Indikator dan puskesmas harus terdaftar · nilai harus angka ≥ 0 · indikator per puskesmas wajib diisi nama puskesmas · upload ulang = **update**, bukan data dobel · terima format angka Indonesia (`1.950`) · hanya file .xlsx (CSV dan .xls ditolak dengan pesan yang jelas) |
 | **Cari Puskesmas** (`/cari-puskesmas`) | Cari puskesmas berdasarkan nama/kecamatan/jalan · tombol **Puskesmas terdekat dari lokasi saya** (pakai GPS HP/laptop, diurutkan dari yang terdekat) · cadangan **pilih kecamatan** kalau GPS tidak bisa dipakai · tombol **Rute** ke Google Maps · tombol **Telepon** · filter **buka 24 jam** · data lokasi bisa diubah admin di menu Puskesmas |
 | **Bisa jalan offline** | Dashboard publik tidak memakai CDN, jadi tetap tampil tanpa internet (aman untuk expo) |
 | **Tampilan ponsel** | Semua halaman publik menyesuaikan layar HP; tombol menu bisa digeser ke samping |
@@ -149,7 +149,20 @@ Apache juga tidak dipakai; web dijalankan dengan `php artisan serve`.
 
 ---
 
-## Format File CSV untuk Import
+## Import Data dari Excel
+
+Tombol **Import Excel** di *Admin → Data Kesehatan* hanya menerima file **Microsoft Excel (.xlsx)**, dalam dua bentuk:
+
+**1. Spreadsheet asli dari Tableau Dinkes.** Upload apa adanya, satu per satu, **tanpa mengganti nama file**
+(misalnya `Sheet1 (JUMLAH KELAHIRAN BAYI MENURUT JENIS KELAMIN, KECAMATAN, DAN PUSKESMAS)_Sheet1.xlsx`).
+SIPROKES mengenali jenis file dari namanya, lalu mengubahnya ke indikator SIPROKES dengan aturan yang sama seperti
+konversi awal: nama puskesmas/kecamatan yang salah tulis diseragamkan, angka yang titik ribuannya terbaca sebagai
+desimal diperbaiki, kolom yang tertukar ditangani, dan laki-laki + perempuan dijumlahkan.
+- Ada 50 file yang dipakai. 16 file lain (total kota, data rumah sakit BOR/GDR, dan sebagainya) ditolak dengan alasannya.
+- File Kesehatan Lingkungan tidak punya kolom Tahun: blok data pertama dianggap tahun 2024, blok berikutnya 2025, dan seterusnya.
+- Hasil konversi ke-50 file diuji sama persis dengan data awal (12.687 baris, tidak ada yang berbeda).
+
+**2. Template 4 kolom** (bisa diunduh dari tautan *Unduh template Excel* di jendela import):
 
 | indikator | puskesmas | tahun | nilai |
 | --- | --- | --- | --- |
@@ -159,15 +172,20 @@ Apache juga tidak dipakai; web dijalankan dengan `php artisan serve`.
 
 - **indikator**: nama persis seperti di menu *Master Data → Indikator*.
 - **puskesmas**: nama puskesmas. **Kosongkan** untuk indikator tingkat kota, misalnya Apotek atau Anggaran APBN.
-- Dari Excel: *File → Save As → CSV (Comma delimited)*.
+- Sistem membaca sheet yang baris pertamanya berisi kolom `indikator`, jadi sheet catatan lain di file yang sama tidak mengganggu.
 
-Contoh file ada di folder `contoh-csv/`:
+Apa pun bentuknya, setiap baris diperiksa (indikator dan puskesmas terdaftar, nilai angka ≥ 0, tahun wajar) dan
+upload ulang memperbarui data, bukan menggandakan. File `.csv` dan `.xls` (Excel 97–2003) ditolak; buka di Excel lalu
+simpan sebagai *Excel Workbook (.xlsx)*.
+
+Contoh file ada di folder `contoh-excel/`:
 
 | File | Isi |
 | --- | --- |
-| `template-import.csv` | Template berisi beberapa contoh baris |
-| `profil-kesehatan-2023.csv`, `-2024.csv`, `-2025.csv` | Data lengkap per tahun, siap diupload |
-| `contoh-data-salah.csv` | Data dengan kesalahan, untuk demo validasi (1 berhasil, 6 ditolak beserta alasannya) |
+| `tableau/` | 66 spreadsheet asli Profil Kesehatan dari Tableau Dinkes (per menu), siap diupload. Nama filenya dipendekkan supaya tidak kena batas panjang path di Windows; nama aslinya ada di `tableau/daftar-nama-asli.csv`. SIPROKES mengenali file dari potongan namanya, jadi file dengan nama asli dari Tableau juga diterima. |
+| `template-import.xlsx` | Template 4 kolom berisi beberapa contoh baris |
+| `profil-kesehatan-2023.xlsx`, `-2024.xlsx`, `-2025.xlsx` | Data lengkap per tahun dalam template 4 kolom |
+| `contoh-data-salah.xlsx` | Data dengan kesalahan, untuk demo validasi (1 berhasil, 6 ditolak beserta alasannya) |
 
 ---
 
@@ -185,10 +203,11 @@ Perintah ini mengosongkan database, lalu mengisinya dengan data **2023–2024 sa
 
 **Saat demo:**
 1. Buka dashboard publik. Tunjukkan bahwa tahun terbaru masih **2024**.
-2. Masuk **/admin → Data Kesehatan → Import CSV**, lalu upload `contoh-csv/profil-kesehatan-2025.csv`.
+2. Masuk **/admin → Data Kesehatan → Import Excel**, lalu upload `contoh-excel/profil-kesehatan-2025.xlsx`.
+   Atau tunjukkan upload spreadsheet asli Tableau, misalnya `contoh-excel/tableau/anak/jumlah kelahiran bayi.xlsx`.
 3. Beberapa detik kemudian muncul notifikasi "4.983 baris berhasil diimpor".
 4. Kembali ke dashboard publik dan pilih **Tahun 2025**. Semua menu langsung menampilkan data 2025 beserta perbandingannya dengan 2024.
-5. Bonus: upload `contoh-data-salah.csv`, lalu tunjukkan baris yang ditolak beserta alasannya (fitur validasi).
+5. Bonus: upload `contoh-excel/contoh-data-salah.xlsx`, lalu tunjukkan baris yang ditolak beserta alasannya (fitur validasi).
 6. Buka **Pemeriksaan Data** di admin untuk menunjukkan data yang perlu dikonfirmasi, lalu **Profil Puskesmas** di dashboard.
 
 Saat stand tidak dioperasikan, buka `http://localhost:8000/?mode=expo` lalu tekan **F11** (layar penuh).
@@ -209,13 +228,17 @@ app/
 │   └── CariPuskesmasController.php    Cari puskesmas & puskesmas terdekat
 ├── Filament/
 │   ├── Resources/               Halaman admin: DataKesehatan, Puskesmas, Indikator
-│   ├── Imports/                 DataKesehatanImporter: aturan import CSV & validasi
+│   ├── Actions/                 ImportExcelAction: tombol Import Excel (hanya .xlsx)
+│   ├── Imports/                 DataKesehatanImporter: aturan validasi tiap baris
 │   ├── Exports/                 DataKesehatanExporter: ekspor Excel/CSV
 │   ├── Pages/                   Halaman Pemeriksaan Data
 │   └── Widgets/                 Kartu ringkasan & grafik kelengkapan data
 ├── Support/Angka.php            Format angka Indonesia (1.950 · Rp1,3 triliun)
 ├── Support/IkonMenu.php         Ikon sembilan menu
 ├── Support/PemeriksaanData.php  Aturan pemeriksaan kualitas data otomatis
+├── Support/BacaXlsx.php         Pembaca file Excel (.xlsx)
+├── Support/KonversiTableau.php  Aturan konversi spreadsheet asli Tableau Dinkes (padanan tools/konversi_spreadsheet.py)
+├── Http/Controllers/UnggahFileLivewire.php  Upload file bernama panjang (nama file Tableau sampai ±170 karakter)
 └── Jobs/                        Penyesuaian job import/ekspor (lihat catatan teknis)
 database/
 ├── migrations/                  Struktur tabel
@@ -233,7 +256,7 @@ resources/views/
 └── partials/                    Grafik batang & donat, Mode Expo (HTML/CSS/JS, tanpa library)
 public/css/siprokes.css          Gaya tampilan dashboard publik, termasuk warna tiap menu
 docs/                            Panduan menjalankan (PDF), diagram, tangkapan layar
-tests/                           95 pengujian otomatis, termasuk 70 skenario Black Box (php artisan test)
+tests/                           109 pengujian otomatis, termasuk 70 skenario Black Box (php artisan test)
 ```
 
 ### Desain Database
@@ -256,7 +279,9 @@ Data berasal dari 67 spreadsheet Profil Kesehatan (format Tableau) Dinas Kesehat
 dikonversi dengan `tools/konversi_spreadsheet.py`. Konversi ini sekaligus memperbaiki penulisan nama puskesmas
 dan kecamatan, serta angka yang titik ribuannya terbaca sebagai desimal.
 
-Kalau spreadsheet diperbarui, jalankan konversi ulang:
+Untuk memperbarui data, cukup upload spreadsheet Tableau yang baru lewat **Import Excel** (lihat
+[Import Data dari Excel](#import-data-dari-excel)). Konversi ulang seluruh database dengan skrip Python hanya
+diperlukan kalau ingin membangun ulang semua data dari awal:
 
 ```bash
 pip install openpyxl
@@ -284,8 +309,9 @@ Pengujian yang tersedia:
 - **Angka di database sama dengan dashboard Tableau Dinkes.** Contohnya lahir hidup 2025 = 17.531, BBLR Tlogosari Kulon = 48,
   IMD Bangetayu = 985, apotek = 420, kunjungan rawat jalan = 3.483.198.
 - Total di dashboard sama dengan jumlah data per puskesmas.
-- Import: baris valid tersimpan, upload ulang memperbarui data, format angka Indonesia terbaca,
-  dan baris salah (indikator salah ketik, nilai negatif, puskesmas kosong/tidak sesuai) ditolak.
+- Import Excel (.xlsx): baris valid tersimpan, upload ulang memperbarui data, format angka Indonesia terbaca,
+  baris salah (indikator salah ketik, nilai negatif, puskesmas kosong/tidak sesuai) ditolak, serta file CSV, .xls, dan file rusak ditolak.
+- Konversi 50 spreadsheet asli Tableau sama persis dengan data awal, termasuk upload file bernama panjang.
 - Kecepatan: dashboard tampil < 2 detik dan impor satu tahun (4.983 baris) < 30 detik.
 - Profil puskesmas, pemeriksaan kualitas data (contoh: hepatitis ibu hamil 2025 naik dari 215 ke 19.075 terdeteksi), dan Mode Expo.
 
@@ -295,6 +321,13 @@ Sebelum `git push`, pastikan semua pengujian lulus.
 
 ## Catatan Teknis
 
+- **Import Excel**: mesin import Filament hanya membaca CSV. `ImportExcelAction` membuka file .xlsx (arsip ZIP berisi XML)
+  dengan `BacaXlsx` (ZipArchive + DOM), mengonversi spreadsheet Tableau dengan `KonversiTableau`, lalu menyerahkan tabel
+  4 kolom di memori ke Filament, sehingga pencocokan kolom, validasi, dan notifikasinya tetap sama.
+  Angka desimal dari sel Excel diteruskan dengan koma (12,5) agar tidak terbaca sebagai format ribuan.
+- **Windows**: pemeriksaan jenis file (MIME) bawaan Filament dilepas, karena PHP di Windows sering salah mengenali file .xlsx.
+  Penggantinya: ekstensi harus .xlsx dan isinya harus bisa dibuka. Nama file upload sementara juga dibuat pendek
+  (`UnggahFileLivewire`), karena nama spreadsheet Tableau yang panjang membuat path melebihi batas ±260 karakter di Windows.
 - **Antrean (queue)** diatur `QUEUE_CONNECTION=sync`, jadi import langsung diproses tanpa perlu
   menjalankan `php artisan queue:work`. Ini cukup untuk file berukuran ratusan sampai beberapa ribu baris.
 - Job import/ekspor bawaan Filament melakukan login ulang yang mengganti sesi. Pada mode `sync`, hal ini
