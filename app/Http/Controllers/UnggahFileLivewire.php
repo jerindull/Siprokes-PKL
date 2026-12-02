@@ -40,7 +40,9 @@ class UnggahFileLivewire extends FileUploadController
             $simpan = $hash . str('-meta' . base64_encode($nama) . '-')->replace('/', '_') . '.' . $ekstensi;
 
             return $file->storeAs('/' . FileUploadConfiguration::path(), $simpan, ['disk' => $disk]);
-        })->map(fn ($path) => str_replace(FileUploadConfiguration::path('/'), '', $path))->all();
+        })->map(fn ($path) => str_replace(FileUploadConfiguration::path('/'), '', $path))
+          ->map(fn ($path) => TemporaryUploadedFile::signPath($path))
+          ->all();
     }
 
     /** Nama asli file yang diupload, termasuk nama panjang yang dipendekkan saat disimpan. */
