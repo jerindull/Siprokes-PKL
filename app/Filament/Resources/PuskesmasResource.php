@@ -51,12 +51,18 @@ class PuskesmasResource extends Resource
                         ->columnSpanFull(),
                     Forms\Components\TextInput::make('latitude')
                         ->numeric()
-                        ->minValue(-90)->maxValue(90)
+                        ->minValue(-7.2)->maxValue(-6.9)
+                        ->validationMessages([
+                            'min' => 'Koordinat harus berada di wilayah Kota Semarang (latitude -6,9 s.d. -7,2).',
+                            'max' => 'Koordinat harus berada di wilayah Kota Semarang (latitude -6,9 s.d. -7,2).', ])
                         ->placeholder('-7.0512345')
                         ->helperText('Semarang sekitar -6,9 s.d. -7,2'),
                     Forms\Components\TextInput::make('longitude')
                         ->numeric()
-                        ->minValue(-180)->maxValue(180)
+                        ->minValue(110.2)->maxValue(110.6)
+                        ->validationMessages([
+                            'min' => 'Koordinat harus berada di wilayah Kota Semarang (longitude 110,2 s.d. 110,6).',
+                            'max' => 'Koordinat harus berada di wilayah Kota Semarang (longitude 110,2 s.d. 110,6).', ])
                         ->placeholder('110.4212345')
                         ->helperText('Semarang sekitar 110,2 s.d. 110,6'),
                     Forms\Components\TextInput::make('telepon')
